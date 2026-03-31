@@ -1,0 +1,744 @@
+{
+    "login": {
+        "welcome": "Welcome Back",
+        "subtitle": "Login to your account",
+        "email": "Email",
+        "password": "Password",
+        "forgotPassword": "Forgot password?",
+        "loginButton": "Login",
+        "loggingIn": "Logging in...",
+        "newHere": "New Here?",
+        "createAccount": "Create your account and start shopping today!",
+        "createAccountButton": "Create an Account",
+        "backToDashboard": "Back to Dashboard",
+        "fillAllFields": "Please fill in all fields.",
+        "success": "Login successful",
+        "failed": "Login failed. Check email and password."
+    },
+    "register": {
+        "title": "Create Account",
+        "subtitle": "Join and get access to exclusive offers",
+        "name": "Full Name",
+        "email": "Email",
+        "phone": "Phone Number",
+        "birthdate": "Birthdate",
+        "gender": "Gender",
+        "language": "Language Preference",
+        "password": "Password",
+        "confirmPassword": "Confirm Password",
+        "signUpButton": "Sign Up",
+        "processing": "Processing...",
+        "alreadyMember": "Already a Member?",
+        "loginToContinue": "Log in to continue shopping with us.",
+        "continueToLogin": "Continue to Login",
+        "backToDashboard": "Back to Dashboard",
+        "fillAllFields": "Please fill in all fields.",
+        "passwordsNotMatch": "Passwords do not match.",
+        "success": "Registration successful. Please check your email to verify your account.",
+        "failed": "Registration failed",
+        "unexpectedError": "Something went wrong. Try again, or use another email."
+    },
+    "forgotPassword": {
+        "title": "Reset Your Password",
+        "description": "Enter your email address, and we'll send you a link to reset your password.",
+        "emailPlaceholder": "Enter your email",
+        "sendButton": "Send Reset Link",
+        "sending": "Sending...",
+        "invalidEmail": "Please enter a valid email address.",
+        "successMessage": "If that email is registered, a reset link has been sent."
+    },
+    "resetPassword": {
+        "checkingLink": "Checking your reset link...",
+        "tokenInvalid": "Invalid or expired token. Redirecting to login.",
+        "tokenInvalidTitle": "Link Invalid or Expired",
+        "redirecting": "Redirecting to login...",
+        "title": "Reset Your Password",
+        "description": "Enter your new password below.",
+        "passwordPlaceholder": "Enter a strong password",
+        "confirmPasswordPlaceholder": "Re-enter your password",
+        "resetButton": "Reset Password",
+        "resetting": "Resetting...",
+        "passwordsNotMatch": "Passwords do not match",
+        "missingToken": "Invalid or missing token.",
+        "resetSuccessToast": "Password reset successful! Redirecting to login.",
+        "resetSuccessTitle": "Password Reset Successful",
+        "resetFailed": "Failed to reset password. Please try again."
+    },
+    "verify": {
+        "verifying": "Verifying your account...",
+        "successTitle": "Verification Successful",
+        "successMessage": "Your email has been successfully verified!",
+        "gotoLogin": "Go to Login",
+        "errorTitle": "Verification Failed",
+        "errorMessage": "Verification link is invalid or expired.",
+        "gotoRegister": "Back to Register"
+    },
+    "home": {
+        "navbar": {
+            "products": "Products",
+            "categories": "Categories",
+            "brands": "Brands",
+            "faqs": "FAQs",
+            "emailSupport": "Email Support",
+            "supportEmailUrl": "mailto:articlehub@gmail.com?subject=Support Request&body=Hello, I need help with..."
+        },
+        "banner": {
+            "badge": "🎉 Get 10% Off Your First Order",
+            "title": "Fresh Groceries Delivered at Amazing Prices",
+            "description": "Enjoy the best deals on top-quality groceries, delivered right to your doorstep. Shop now and save 10% on your first order!",
+            "cta": "Shop Now & Save 10% →",
+            "imageAlt": "Delivery Hero",
+            "galeriMaduku": {
+                "badge": "Exclusive Brand",
+                "title": "Discover Galeri Maduku Collection",
+                "description": "Exclusive curated products from Galeri Maduku. Premium quality with a unique signature touch.",
+                "cta": "Explore Collection"
+            }
+        },
+        "categories": {
+            "title": "Shop by Categories",
+            "subtitle": "Explore a curated collection of top-quality products, tailored to your every need.",
+            "viewAll": "View All Categories",
+            "scrollLeft": "Scroll left",
+            "scrollRight": "Scroll right",
+            "galeriMaduku": {
+                "title": "Galeri Maduku",
+                "subtitle": "Exclusive brand"
+            },
+            "bread": {
+                "title": "Bread & Bakery",
+                "subtitle": "Freshly baked"
+            },
+            "beverages": {
+                "title": "Beverages",
+                "subtitle": "Refreshing drinks"
+            },
+            "instantFood": {
+                "title": "Instant Food",
+                "subtitle": "Quick meals"
+            },
+            "snacks": {
+                "title": "Snacks",
+                "subtitle": "Treat yourself"
+            },
+            "homeEssentials": {
+                "title": "Home Essentials",
+                "subtitle": "Daily essentials"
+            },
+            "personalCare": {
+                "title": "Personal Care",
+                "subtitle": "Feel fresh"
+            },
+            "dairyProducts": {
+                "title": "Dairy Products",
+                "subtitle": "Milk & cheese"
+            }
+        },
+        "products": {
+            "title": "Recommended Product",
+            "subtitle": "Explore our top picks of high-quality products just for you",
+            "viewAll": "View All Products"
+        },
+        "brands": {
+            "title": "Shop by Brands",
+            "subtitle": "Discover top brands and shop the best products from trusted brands.",
+            "viewAll": "View All Brands"
+        },
+        "faq": {
+            "items": [
+                {
+                    "question": "Are organic products available?",
+                    "answer": "Yes, there are various options of organic fruits and vegetables clearly marked in the product categories."
+                },
+                {
+                    "question": "How to place an order?",
+                    "answer": "Orders can be placed easily and quickly through the website or app."
+                },
+                {
+                    "question": "Is there a minimum purchase for delivery?",
+                    "answer": "Yes, the minimum purchase for delivery service is Rp 200,000."
+                },
+                {
+                    "question": "How long does delivery take?",
+                    "answer": "Delivery time depends on location, usually within 1-3 business days."
+                }
+            ]
+        }
+    },
+    "brands": {
+        "breadcrumb": {
+            "dashboard": "Dashboard",
+            "brands": "Brands"
+        },
+        "title": "All Brands",
+        "subtitle": "Browse through our extensive range of top-quality brands, designed to meet all your needs.",
+        "notfound": {
+            "title": "Oops! Nothing Here",
+            "description": "Looks like there are no brands matching your search. Try changing the filters or searching something else."
+        },
+        "sort": {
+            "az": "A-Z",
+            "za": "Z-A"
+        },
+        "filter": {
+            "sortLabel": "Sort",
+            "searchPlaceholder": "Search brand..."
+        }
+    },
+    "categories": {
+        "breadcrumb": {
+            "dashboard": "Dashboard",
+            "categories": "Categories"
+        },
+        "title": "All Categories",
+        "subtitle": "Browse through our wide range of categories to find the products you're looking for. From electronics to fashion, we've got it all!",
+        "tooltip": "Click to view products in this category"
+    },
+    "orders": {
+        "breadcrumb": {
+            "dashboard": "Dashboard",
+            "orders": "Orders"
+        },
+        "timeline": {
+            "updatedBy": "Updated by {name}"
+        },
+        "title": "Your Orders",
+        "subtitle": "Here are the details of your recent purchases. Track shipping, view receipts, and stay updated on your order status.",
+        "tabs": {
+            "pending": "Pending",
+            "paid": "Paid",
+            "processing": "Processing",
+            "shipping": "On Shipping",
+            "completed": "Completed",
+            "canceled": "Canceled"
+        },
+        "statusMessages": {
+            "PENDING": {
+                "title": "No Pending Orders",
+                "description": "You have no orders waiting for payment confirmation."
+            },
+            "PAID": {
+                "title": "No Paid Orders",
+                "description": "You haven't made any payments yet."
+            },
+            "PROCESSING": {
+                "title": "No Orders Being Processed",
+                "description": "You have no orders currently being prepared."
+            },
+            "SHIPPED": {
+                "title": "No Shipped Orders",
+                "description": "You have no orders that are currently being shipped."
+            },
+            "COMPLETED": {
+                "title": "No Completed Orders",
+                "description": "You haven't completed any orders yet."
+            },
+            "CANCELLED": {
+                "title": "No Cancelled Orders",
+                "description": "You haven't cancelled any orders."
+            }
+        },
+        "item": {
+            "priceLabel": {
+                "retail": "Retail Price",
+                "wholesale": "Wholesale Price",
+                "default": "Price"
+            },
+            "subtotal": "Subtotal",
+            "delete": "Remove product",
+            "unnamed": "Unnamed Product"
+        }
+    },
+    "orderDetail": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Dashboard",
+                "orders": "Orders"
+            },
+            "title": "Your Order Details",
+            "subtitle": "Review your order summary, payment status, and delivery information below."
+        },
+        "info": {
+            "title": "Order Information",
+            "orderNumber": "Order Number",
+            "orderDate": "Order Date",
+            "lastUpdated": "Last Updated",
+            "customerName": "Customer Name"
+        },
+        "history": {
+            "title": "Order History",
+            "completed": "Order completed successfully.",
+            "shipped": "Order has been shipped.",
+            "processing": "Order is being prepared.",
+            "readyForPickup": "Order is ready for pickup.",
+            "onDelivery": "Order is on the way.",
+            "delivered": "Order has been delivered.",
+            "deliveryFailed": "Delivery failed.",
+            "paid": "Payment has been confirmed.",
+            "pending": "Order was created. Awaiting payment.",
+            "cancelled": "Order has been cancelled.",
+            "paymentProofSubmitted": "Payment proof is submitted and waiting for verification."
+        },
+        "summary": {
+            "title": "Order Summary",
+            "totalPrice": "Total Price",
+            "deliveryFee": "Delivery Fee",
+            "couponDiscount": "Coupon Discount",
+            "tax": "Tax",
+            "total": "Total",
+            "orderAgain": "Order Again",
+            "leaveReview": "Leave a Review",
+            "updateReview": "Update Review",
+            "completePayment": "Complete Your Payment"
+        },
+        "modal": {
+            "reorderTitle": "Reorder Items",
+            "reorderMessage": "Reordering these items will replace everything in your cart. Are you sure you want to continue?",
+            "reorderConfirmButton": "Reorder"
+        },
+        "payment": {
+            "title": "Payment Information",
+            "method": {
+                "cod": "Cash on Delivery",
+                "bankTransfer": "Bank Transfer",
+                "qris": "QRIS"
+            },
+            "changeInfo": "* You can change your payment method only once every 5 minutes, with a maximum of 3 changes in total.",
+            "waitInfo": "* You can change your payment method again in {time}.",
+            "limitInfo": "* You can no longer change your payment method because it has been updated 3 times.",
+            "confirmTitle": "Confirm Payment Method Change",
+            "confirmMessage": "Are you sure you want to change your payment method?",
+            "confirmButton": "Confirm",
+            "cancelledTitle": "Payment cancelled",
+            "cancelledDesc": "You can no longer change your payment method.",
+            "pendingConfirmation": "Your payment has been received and is pending confirmation from the admin.",
+            "confirmed": "Payment confirmed. Your order is now being prepared.",
+            "rejected": "This payment has been rejected because the proof of payment provided could not be verified or was deemed invalid.",
+            "posPaid": "This order has been marked as paid, but no transaction record is linked because it was processed through the POS system.",
+            "transactionId": "Transaction ID",
+            "toast": {
+                "success": "Payment method updated successfully.",
+                "error": "Failed to update payment method."
+            }
+        },
+        "toast": {
+            "reorderSuccess": "Product reordered! Take a look at your cart to see it.",
+            "reorderFailed": "Failed to reorder!"
+        }
+    },
+    "products": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Dashboard",
+                "products": "Products"
+            },
+            "title": "All Products",
+            "subtitle": "Browse through our extensive range of top-quality products, designed to meet all your needs.",
+            "searching": "Searching for products with name",
+            "clearSearch": "Clear Search",
+            "notfound": {
+                "title": "Oops! Nothing Here",
+                "description": "Looks like there are no products matching your search. Try changing the filters or searching something else."
+            }
+        },
+        "filter": {
+            "category": "Category",
+            "brand": "Brand",
+            "priceRange": {
+                "label": "Price Range",
+                "under-10000": "Less than Rp 10,000",
+                "10000-50000": "Rp 10,000 - Rp 50,000",
+                "50000-100000": "Rp 50,000 - Rp 100,000",
+                "above-100000": "More than Rp 100,000"
+            },
+            "sort": {
+                "label": "Sort",
+                "DESC": "Newest",
+                "ASC": "Oldest"
+            },
+            "all": "All"
+        },
+        "detail": {
+            "breadcrumb": {
+                "dashboard": "Dashboard",
+                "products": "Products"
+            },
+            "imageAlt": "Product Image",
+            "off": "Off",
+            "stockInfo": "There are {remaining} items remaining",
+            "totalPrice": "Total Price:"
+        },
+        "button": {
+            "addCart": "Add to Cart",
+            "adding": "Adding...",
+            "addCartSuccess": "Product added to cart successfully!",
+            "addCartFail": "Failed to add product to cart.",
+            "buyNow": "Buy Now",
+            "loginRequired": "Login to Continue",
+            "loginRequiredMsg": "To continue, please sign in to your account. It only takes a moment.",
+            "login": "Sign In"
+        },
+        "review": {
+            "title": "See What Others Are Saying",
+            "subtitle": "Discover honest experiences and real insights shared by our valued customers.",
+            "filter": {
+                "title": "Filter Reviews",
+                "reset": "Reset Filter",
+                "review": "Review",
+                "withMedia": "With Review",
+                "rating": "Rating"
+            },
+            "ratingCount": "reviews",
+            "satisfactionLabel": {
+                "noRating": "No ratings yet",
+                "poor": "Poor quality",
+                "below": "Below expectations",
+                "average": "Average experience",
+                "good": "Good product",
+                "excellent": "Excellent product"
+            }
+        }
+    },
+    "profile": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Dashboard",
+                "profile": "Profile"
+            },
+            "title": "My Profile",
+            "subtitle": "View and update your personal information to keep your account accurate and secure."
+        },
+        "avatar": {
+            "alt": "User Avatar",
+            "upload": "Upload Avatar",
+            "updating": "Updating..."
+        },
+        "form": {
+            "general": "General Settings",
+            "personal": "Personal Details",
+            "language": "Language Preference",
+            "languagePlaceholder": "Select language",
+            "name": "Full Name",
+            "namePlaceholder": "Your name",
+            "email": "Email",
+            "emailPlaceholder": "you@example.com",
+            "phone": "Phone Number",
+            "phonePlaceholder": "81234567890",
+            "address": "Address",
+            "addressPlaceholder": "Enter your address",
+            "birthDate": "Birthdate",
+            "gender": "Gender",
+            "genderPlaceholder": "Select gender",
+            "gender_male": "Male",
+            "gender_female": "Female",
+            "gender_other": "Other"
+        },
+        "button": {
+            "save": "Save Changes",
+            "saving": "Saving...",
+            "updateSuccess": "User profile updated successfully.",
+            "updateFail": "Failed to update user profile.",
+            "avatarSuccess": "Avatar updated successfully.",
+            "avatarFail": "Failed to upload avatar."
+        },
+        "address": {
+            "title": "My Addresses",
+            "subtitle": "Manage your delivery addresses",
+            "addNew": "Add New Address",
+            "edit": "Edit",
+            "delete": "Delete",
+            "setDefault": "Set as Default",
+            "default": "Default",
+            "empty": "No saved addresses",
+            "emptyDesc": "Add a delivery address for faster checkout.",
+            "label": "Address Label",
+            "labelPlaceholder": "e.g. Home, Office, Apartment",
+            "recipientName": "Recipient Name",
+            "recipientNamePlaceholder": "Full name of recipient",
+            "phone": "Phone Number",
+            "phonePlaceholder": "08xxxxxxxxxx",
+            "address": "Address Details",
+            "addressPlaceholder": "Street name, number, district...",
+            "selectLocation": "Select Location on Map",
+            "locationRequired": "Location must be selected on the map",
+            "saveAddress": "Save Address",
+            "saving": "Saving...",
+            "addSuccess": "Address added successfully",
+            "addFail": "Failed to add address",
+            "updateSuccess": "Address updated successfully",
+            "updateFail": "Failed to update address",
+            "deleteSuccess": "Address deleted successfully",
+            "deleteFail": "Failed to delete address",
+            "deleteConfirm": "Are you sure you want to delete this address?",
+            "defaultSuccess": "Default address updated",
+            "defaultFail": "Failed to set default address",
+            "maxReached": "Maximum 5 addresses reached",
+            "verifyLocation": "Verify with Current Location",
+            "verifying": "Verifying...",
+            "locationMatch": "Location matches your current position",
+            "locationMismatch": "Location does not match your current position (distance: {distance} km)",
+            "editTitle": "Edit Address",
+            "addTitle": "Add New Address"
+        }
+    },
+    "loading": {
+        "title": "Please Wait, Loading...",
+        "desc": "We are preparing the best content for you. This process may take a few seconds. Thank you for your patience!"
+    },
+    "notFound": {
+        "imageAlt": "Not Found",
+        "title": "Oops! The page you're looking for cannot be found.",
+        "desc": "It seems like the page you were trying to reach doesn't exist or has been moved. Please check the URL or return to the homepage.",
+        "backToDashboard": "Back to Dashboard"
+    },
+    "header": {
+        "logoAlt": "Shop Logo",
+        "shipFromLabel": "Shipping from",
+        "shipFromCity": "Yogyakarta",
+        "orders": "My Orders"
+    },
+    "button": {
+        "login": "Login",
+        "register": "Register",
+        "cart": "Cart",
+        "profile": "Profile"
+    },
+    "searchBar": {
+        "placeholder": "Search your products, Categories or Brands",
+        "inputLabel": "Search input",
+        "search": "Search",
+        "clear": "Clear search"
+    },
+    "searchModal": {
+        "products": "Products",
+        "brands": "Brands",
+        "categories": "Categories"
+    },
+    "profileMenu": {
+        "profile": "Profile",
+        "orders": "Order List",
+        "logout": "Logout",
+        "logoutSuccess": "Logout successful"
+    },
+    "cart": {
+        "title": "Shopping Cart",
+        "emptyTitle": "Your cart is still empty",
+        "emptyDesc": "Let’s explore some awesome products and add them to your cart!",
+        "browseProducts": "Browse Products",
+        "cartEmpty": "Your cart is empty.",
+        "checkoutSuccess": "Checkout success!",
+        "checkoutFailed": "Failed to checkout.",
+        "updateFailed": "Failed to update cart.",
+        "deleteFailed": "Failed to delete cart.",
+        "exceedsStock": "Item quantity exceeds available stock"
+    },
+    "cartItem": {
+        "retail": "Retail Price",
+        "wholesale": "Wholesale Price",
+        "price": "Price",
+        "productImage": "Product Image",
+        "unnamed": "Unnamed Product",
+        "subtotal": "Subtotal",
+        "delete": "Delete",
+        "decrease": "Decrease quantity",
+        "increase": "Increase quantity",
+        "seeAll": "See All ({count})"
+    },
+    "cartPayment": {
+        "title": "Payment Details",
+        "methodLabel": "Payment Method",
+        "cod": "COD",
+        "bank": "Bank",
+        "qris": "QRIS",
+        "noteLabel": "Message",
+        "notePlaceholder": "Leave a note for the seller",
+        "originalPrice": "Original Price",
+        "discount": "Discount",
+        "deliveryFee": "Delivery Fee",
+        "free": "Free",
+        "total": "Total",
+        "checkout": "Checkout Now",
+        "processing": "Processing..."
+    },
+    "delivery": {
+        "orderType": "Order Type",
+        "pickup": "Pickup",
+        "delivery": "Delivery",
+        "phone": "Phone Number",
+        "address": "Delivery Address",
+        "addressPlaceholder": "e.g., Jl. Mawar No. 10, RT 02/03",
+        "deliveryNotes": "Notes for Driver",
+        "deliveryNotesPlaceholder": "e.g., House with black fence, next to the mosque",
+        "selectLocation": "Pin Your Location",
+        "useMyLocation": "Use My Location",
+        "detecting": "Detecting location...",
+        "tapToSelect": "Tap on the map to select location, or drag the marker",
+        "distanceToStore": "Distance to Store",
+        "tooFar": "Your location is outside the delivery area (max {radius} km)",
+        "minPurchaseNotMet": "Minimum purchase for delivery: {amount}",
+        "remaining": "You need {amount} more",
+        "eligible": "Your location is eligible for free delivery!",
+        "geolocationNotSupported": "Geolocation is not supported by your browser",
+        "geolocationDenied": "Location access denied. Please enable location in your browser settings.",
+        "selectSavedAddress": "Select Saved Address",
+        "selectAddressPlaceholder": "Choose delivery address...",
+        "noSavedAddress": "No saved addresses.",
+        "setupAddressFirst": "Set up address in Profile first",
+        "goToProfile": "Go to Profile",
+        "deliveryInfo": "Delivery Information",
+        "deliveryProof": "Delivery Proof",
+        "deliveredAt": "Delivered At"
+    },
+    "orderList": {
+        "hide": "Hide",
+        "seeAll": "See all ({count})",
+        "total": "Total",
+        "editReview": "Edit Review",
+        "writeReview": "Write Review",
+        "details": "Details",
+        "delivery": "Delivery",
+        "pickup": "Pickup"
+    },
+    "orderStatus": {
+        "pending": "Waiting for Payment",
+        "paid": "Paid",
+        "processing": "Processing",
+        "readyForPickup": "Ready for Pickup",
+        "shipped": "Shipped",
+        "onDelivery": "On Delivery",
+        "delivered": "Delivered",
+        "deliveryFailed": "Delivery Failed",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "verifying": "Verifying Payment"
+    },
+    "reviewModal": {
+        "updateTitle": "Update Your Review",
+        "reviewTitle": "Review Your Order",
+        "selectProduct": "Select Product",
+        "selectProductPlaceholder": "Select a Product",
+        "productImage": "Product Image",
+        "updateRating": "Update your rating for this product",
+        "rateProduct": "How would you rate this product?",
+        "review": "Review",
+        "reviewPlaceholder": "Write your product review...",
+        "shareProfile": "Share my profile with this review",
+        "updateBtn": "Update Review",
+        "submitBtn": "Submit Review",
+        "updating": "Updating...",
+        "submitting": "Submitting...",
+        "updateSuccess": "Review updated successfully",
+        "updateFailed": "Failed to update review",
+        "addSuccess": "Review added successfully",
+        "addFailed": "Failed to add review"
+    },
+    "orderFlow": {
+        "waitingPayment": "Waiting for Payment",
+        "verifyingPayment": "Payment Being Verified",
+        "preparingOrder": "Preparing Your Order",
+        "readyForPickup": "Ready for Pickup",
+        "onDelivery": "On Delivery",
+        "delivered": "Delivered",
+        "deliveryFailed": "Delivery Failed",
+        "completed": "Order Completed",
+        "cancelled": "Order Cancelled"
+    },
+    "confirmModal": {
+        "title": "Confirmation",
+        "message": "Are you sure you want to proceed?",
+        "confirmButton": "Yes, Change",
+        "processing": "Processing..."
+    },
+    "paymentProof": {
+        "qrisTitle": "QRIS Payment",
+        "bankTitle": "Bank Transfer",
+        "qrisAlt": "QRIS Code",
+        "accountNumber": "Account Number",
+        "accountName": "Account Name",
+        "uploadLabel": "Upload Payment Proof",
+        "cancel": "Cancel",
+        "submit": "Submit Payment",
+        "uploading": "Uploading...",
+        "fileRequired": "File is required",
+        "success": "Payment was submitted successfully!",
+        "failed": "Failed to submit your payment. Please try again.",
+        "noBankAccount": "No bank account available."
+    },
+    "feedback": {
+        "state": {
+            "loadingAlt": "Loading...",
+            "errorAlt": "Error illustration",
+            "errorTitle": "Something Went Wrong",
+            "errorDesc": "An unexpected error occurred. Please try again later or contact support if the issue persists."
+        },
+        "notFound": {
+            "alt": "Data Not Found",
+            "title": "Data Not Found",
+            "desc": "We couldn't find any data to display. Please try again later or return to the homepage."
+        },
+        "errorPage": {
+            "title": "Oops! Something Went Wrong",
+            "desc": "Sorry, there was an error while loading the page. Please try reloading to continue.",
+            "reload": "Reload Now"
+        }
+    },
+    "registerSuccess": {
+        "title": "Registration Successful",
+        "desc": "We’ve sent a verification link to your email. Please check your inbox or spam folder to activate your account.",
+        "login": "Continue to Login"
+    },
+    "groceryOffer": {
+        "regularPrice": "Buy at regular price",
+        "bulkTitle": "Buy {qty} or more",
+        "savePercent": "Save {percent}%",
+        "bulkBenefit": {
+            "discount": "Save more with bigger discounts",
+            "points": "Earn points with every purchase",
+            "deals": "Exclusive member-only deals"
+        },
+        "regularBenefit": {
+            "noDiscount": "No additional discounts available",
+            "noPoints": "No reward points available",
+            "noDeals": "No exclusive member deals"
+        },
+        "discountLabel": "(Product discount of {percent}%)",
+        "bulkDiscountLabel": "(Bulk discount of {percent}%)"
+    },
+    "buyNow": {
+        "title": "Buy Now",
+        "success": "Checkout success!",
+        "failed": "Failed to checkout.",
+        "exceedStock": "Item quantity exceeds available stock.",
+        "minQuantity": "Quantity must be at least 1."
+    },
+    "brandCard": {
+        "tooltip": "Click to view products in this brand"
+    },
+    "reviewView": {
+        "notFoundTitle": "No reviews yet",
+        "notFoundDesc": "Purchase this product and be the first to share your experience!"
+    },
+    "reviewCard": {
+        "report": "Report this review",
+        "reported": "Review reported!",
+        "edited": "(Edited)"
+    },
+    "footer": {
+        "description": "Shop your daily essentials easily and quickly. Quality products, affordable prices, reliable delivery.",
+        "quickLinks": "Quick Links",
+        "products": "Products",
+        "categories": "Categories",
+        "brands": "Brands",
+        "orders": "My Orders",
+        "support": "Support",
+        "faq": "FAQ",
+        "emailSupport": "Email Support",
+        "profile": "My Profile",
+        "contactUs": "Contact Us",
+        "contactEmail": "articlehub@gmail.com",
+        "contactPhone": "+62 812-3456-7890",
+        "contactAddress": "Yogyakarta, Indonesia",
+        "copyright": "Copyright © {year} All rights reserved.",
+        "madeWith": "Made with"
+    }
+}

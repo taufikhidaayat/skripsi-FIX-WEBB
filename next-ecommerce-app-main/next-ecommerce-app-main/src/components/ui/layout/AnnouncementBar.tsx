@@ -1,0 +1,91 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { apiClient } from "@/lib/client/axios-client";
+import { useState, useEffect } from "react";
+import { FaTimes } from "react-icons/fa";
+import { HiSpeakerphone } from "react-icons/hi";
+
+interface Announcement {
+    id: string;
+    title: string;
+    content: string;
+}
+
+interface AnnouncementsResponse {
+    status: string;
+    message: string;
+    data: Announcement[];
+}
+
+export default function AnnouncementBar() {
+    const [dismissed, setDismissed] = useState(false);
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    const { data, isLoading } = useQuery<AnnouncementsResponse>({
+        queryKey: ["active-announcements"],
+        queryFn: async () => {
+            const response = await apiClient.get<AnnouncementsResponse>("/announcements");
+            return response.data;
+        },
+        staleTime: 5 * 60 * 1000,
+    });
+
+    const announcements = data?.data || [];
+
+    useEffect(() => {
+        if (announcements.length <= 1) return;
+
+        const interval = setInterval(() => {
+            setCurrentIndex((prev) => (prev + 1) % announcements.length);
+        }, 5000);
+
+        return () => clearInterval(interval);
+    }, [announcements.length]);
+
+    if (dismissed || isLoading || announcements.length === 0) return null;
+
+    const current = announcements[currentIndex];
+
+    return (
+        <div className="w-full bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 text-white shadow-sm">
+            <div className="container mx-auto px-4 py-2 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                    <div className="flex-shrink-0 bg-white/15 rounded-full p-1.5">
+                        <HiSpeakerphone className="text-white text-xs" />
+                    </div>
+                    <div className="flex-1 min-w-0 overflow-hidden">
+                        <p className="text-[13px] leading-snug truncate">
+                            <span className="font-semibold">{current.title}</span>
+                            <span className="mx-1.5 text-white/50">|</span>
+                            <span className="text-white/90">{current.content}</span>
+                        </p>
+                    </div>
+                    {announcements.length > 1 && (
+                        <div className="flex-shrink-0 flex items-center gap-1 ml-2">
+                            {announcements.map((_, i) => (
+                                <button
+                                    key={i}
+                                    onClick={() => setCurrentIndex(i)}
+                                    className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                                        i === currentIndex
+                                            ? "bg-white w-4"
+                                            : "bg-white/40 hover:bg-white/60"
+                                    }`}
+                                    aria-label={`Pengumuman ${i + 1}`}
+                                />
+                            ))}
+                        </div>
+                    )}
+                </div>
+                <button
+                    onClick={() => setDismissed(true)}
+                    className="flex-shrink-0 text-white/60 hover:text-white p-1 rounded-full hover:bg-white/15 transition"
+                    aria-label="Tutup pengumuman"
+                >
+                    <FaTimes className="text-xs" />
+                </button>
+            </div>
+        </div>
+    );
+}

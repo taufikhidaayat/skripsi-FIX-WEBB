@@ -1,0 +1,713 @@
+{
+    "login": {
+        "welcome": "欢迎回来",
+        "subtitle": "登录您的账户",
+        "email": "邮箱",
+        "password": "密码",
+        "forgotPassword": "忘记密码？",
+        "loginButton": "登录",
+        "loggingIn": "正在登录...",
+        "newHere": "新用户？",
+        "createAccount": "创建账户，开启购物之旅！",
+        "createAccountButton": "注册账户",
+        "backToDashboard": "返回仪表盘",
+        "fillAllFields": "请填写所有字段。",
+        "success": "登录成功",
+        "failed": "登录失败。请检查邮箱和密码。"
+    },
+    "register": {
+        "title": "创建账户",
+        "subtitle": "加入我们，享受专属优惠",
+        "name": "姓名",
+        "email": "邮箱",
+        "phone": "手机号",
+        "birthdate": "出生日期",
+        "gender": "性别",
+        "language": "语言偏好",
+        "password": "密码",
+        "confirmPassword": "确认密码",
+        "signUpButton": "注册",
+        "processing": "正在处理...",
+        "alreadyMember": "已有账户？",
+        "loginToContinue": "登录继续购物。",
+        "continueToLogin": "继续登录",
+        "backToDashboard": "返回仪表盘",
+        "fillAllFields": "请填写所有字段。",
+        "passwordsNotMatch": "密码不匹配。",
+        "success": "注册成功。请查收邮件以验证您的账户。",
+        "failed": "注册失败",
+        "unexpectedError": "出现问题。请重试或更换邮箱。"
+    },
+    "forgotPassword": {
+        "title": "重置密码",
+        "description": "请输入您的邮箱地址，我们将发送重置密码的链接。",
+        "emailPlaceholder": "请输入邮箱",
+        "sendButton": "发送重置链接",
+        "sending": "正在发送...",
+        "invalidEmail": "请输入有效的邮箱地址。",
+        "successMessage": "如果该邮箱已注册，重置链接已发送。"
+    },
+    "resetPassword": {
+        "checkingLink": "正在检查重置链接...",
+        "tokenInvalid": "令牌无效或已过期。正在跳转到登录。",
+        "tokenInvalidTitle": "链接无效或已过期",
+        "redirecting": "正在跳转到登录...",
+        "title": "重置密码",
+        "description": "请输入新密码。",
+        "passwordPlaceholder": "请输入强密码",
+        "confirmPasswordPlaceholder": "请再次输入密码",
+        "resetButton": "重置密码",
+        "resetting": "正在重置...",
+        "passwordsNotMatch": "密码不匹配",
+        "missingToken": "令牌无效或缺失。",
+        "resetSuccessToast": "密码重置成功！正在跳转到登录。",
+        "resetSuccessTitle": "密码重置成功",
+        "resetFailed": "重置密码失败。请重试。"
+    },
+    "verify": {
+        "verifying": "正在验证您的账户...",
+        "successTitle": "验证成功",
+        "successMessage": "您的邮箱已成功验证！",
+        "gotoLogin": "前往登录",
+        "errorTitle": "验证失败",
+        "errorMessage": "验证链接无效或已过期。",
+        "gotoRegister": "返回注册"
+    },
+    "home": {
+        "navbar": {
+            "products": "商品",
+            "categories": "分类",
+            "brands": "品牌",
+            "faqs": "常见问题",
+            "emailSupport": "邮件支持",
+            "supportEmailUrl": "mailto:articlehub@gmail.com?subject=支持请求&body=您好，我需要帮助..."
+        },
+        "banner": {
+            "badge": "🎉 首单立减10%",
+            "title": "新鲜杂货，超值送达",
+            "description": "享受优质杂货的最佳优惠，直送到家。立即购物，首单立减10%！",
+            "cta": "立即购物，享受10%优惠 →",
+            "imageAlt": "配送英雄"
+        },
+        "categories": {
+            "title": "按分类购物",
+            "subtitle": "探索为您精心挑选的优质商品。",
+            "viewAll": "查看全部分类",
+            "scrollLeft": "向左滚动",
+            "scrollRight": "向右滚动",
+            "bread": {
+                "title": "面包与烘焙",
+                "subtitle": "新鲜烘焙"
+            },
+            "beverages": {
+                "title": "饮料",
+                "subtitle": "清爽饮品"
+            },
+            "instantFood": {
+                "title": "速食",
+                "subtitle": "快捷美食"
+            },
+            "snacks": {
+                "title": "零食",
+                "subtitle": "犒赏自己"
+            },
+            "homeEssentials": {
+                "title": "家居必需品",
+                "subtitle": "每日必备"
+            },
+            "personalCare": {
+                "title": "个人护理",
+                "subtitle": "清新感受"
+            },
+            "dairyProducts": {
+                "title": "乳制品",
+                "subtitle": "牛奶与奶酪"
+            }
+        },
+        "products": {
+            "title": "推荐商品",
+            "subtitle": "为您精选的高品质商品",
+            "viewAll": "查看全部商品"
+        },
+        "brands": {
+            "title": "按品牌购物",
+            "subtitle": "发现顶级品牌，选购值得信赖的产品。",
+            "viewAll": "查看全部品牌"
+        },
+        "faq": {
+            "items": [
+                {
+                    "question": "有有机产品吗？",
+                    "answer": "有，各类有机水果和蔬菜在分类中有明确标识。"
+                },
+                {
+                    "question": "如何下单？",
+                    "answer": "可通过网站或App轻松快捷下单。"
+                },
+                {
+                    "question": "配送有最低消费吗？",
+                    "answer": "有，配送服务最低消费为Rp 200,000。"
+                },
+                {
+                    "question": "配送需要多久？",
+                    "answer": "配送时间依地区而异，通常为1-3个工作日。"
+                }
+            ]
+        }
+    },
+    "brands": {
+        "breadcrumb": {
+            "dashboard": "仪表盘",
+            "brands": "品牌"
+        },
+        "title": "全部品牌",
+        "subtitle": "浏览丰富优质的品牌，满足您的各种需求。",
+        "notfound": {
+            "title": "哎呀！这里什么都没有",
+            "description": "没有符合您搜索条件的品牌。请尝试更改筛选或搜索其他内容。"
+        },
+        "sort": {
+            "az": "A-Z",
+            "za": "Z-A"
+        },
+        "filter": {
+            "sortLabel": "排序",
+            "searchPlaceholder": "搜索品牌..."
+        }
+    },
+    "categories": {
+        "breadcrumb": {
+            "dashboard": "仪表盘",
+            "categories": "分类"
+        },
+        "title": "全部分类",
+        "subtitle": "浏览丰富分类，找到您想要的商品。从电子产品到时尚，应有尽有！",
+        "tooltip": "点击查看此分类商品"
+    },
+    "orders": {
+        "breadcrumb": {
+            "dashboard": "仪表盘",
+            "orders": "订单"
+        },
+        "timeline": {
+            "updatedBy": "由{name}更新"
+        },
+        "title": "您的订单",
+        "subtitle": "查看最近购买详情。跟踪物流、查看收据、获取订单状态更新。",
+        "tabs": {
+            "pending": "待处理",
+            "paid": "已支付",
+            "shipping": "运输中",
+            "completed": "已完成",
+            "canceled": "已取消",
+            "processing": "处理中"
+        },
+        "statusMessages": {
+            "PENDING": {
+                "title": "没有待处理订单",
+                "description": "您没有等待付款确认的订单。"
+            },
+            "PAID": {
+                "title": "没有已支付订单",
+                "description": "您还未进行任何支付。"
+            },
+            "SHIPPED": {
+                "title": "没有运输中的订单",
+                "description": "您没有正在运输的订单。"
+            },
+            "COMPLETED": {
+                "title": "没有已完成订单",
+                "description": "您还未完成任何订单。"
+            },
+            "CANCELLED": {
+                "title": "没有已取消订单",
+                "description": "您还未取消任何订单。"
+            },
+            "PROCESSING": {
+                "title": "没有正在处理的订单",
+                "description": "您目前没有正在准备中的订单。"
+            }
+        },
+        "item": {
+            "priceLabel": {
+                "retail": "零售价",
+                "wholesale": "批发价",
+                "default": "价格"
+            },
+            "subtotal": "小计",
+            "delete": "移除商品",
+            "unnamed": "未命名商品"
+        }
+    },
+    "orderDetail": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "仪表盘",
+                "orders": "订单"
+            },
+            "title": "订单详情",
+            "subtitle": "查看订单摘要、付款状态和配送信息。"
+        },
+        "info": {
+            "title": "订单信息",
+            "orderNumber": "订单号",
+            "orderDate": "下单日期",
+            "lastUpdated": "最后更新",
+            "customerName": "客户姓名"
+        },
+        "history": {
+            "title": "订单历史",
+            "completed": "订单已成功完成。",
+            "shipped": "订单已发货。",
+            "paid": "付款已确认。",
+            "pending": "订单已创建，等待付款。",
+            "cancelled": "订单已取消。",
+            "paymentProofSubmitted": "已提交付款凭证，等待审核。",
+            "processing": "订单正在准备中。",
+            "readyForPickup": "订单已准备好取货。",
+            "onDelivery": "订单正在配送中。",
+            "delivered": "订单已送达。",
+            "deliveryFailed": "配送失败。"
+        },
+        "summary": {
+            "title": "订单摘要",
+            "totalPrice": "总价",
+            "deliveryFee": "配送费",
+            "couponDiscount": "优惠券折扣",
+            "tax": "税费",
+            "total": "合计",
+            "orderAgain": "再次购买",
+            "leaveReview": "留下评价",
+            "updateReview": "更新评价",
+            "completePayment": "完成付款"
+        },
+        "modal": {
+            "reorderTitle": "重新购买商品",
+            "reorderMessage": "重新购买将替换购物车所有商品。确定继续吗？",
+            "reorderConfirmButton": "重新购买"
+        },
+        "payment": {
+            "title": "支付信息",
+            "method": {
+                "cod": "货到付款",
+                "bankTransfer": "银行转账",
+                "qris": "QRIS"
+            },
+            "changeInfo": "* 每5分钟只能更改一次支付方式，最多可更改3次。",
+            "waitInfo": "* 您可以在{time}后再次更改支付方式。",
+            "limitInfo": "* 支付方式已更新3次，不能再更改。",
+            "confirmTitle": "确认更改支付方式",
+            "confirmMessage": "确定要更改支付方式吗？",
+            "confirmButton": "确认",
+            "cancelledTitle": "支付已取消",
+            "cancelledDesc": "您无法再更改支付方式。",
+            "pendingConfirmation": "您的付款已收到，等待管理员确认。",
+            "confirmed": "付款已确认，订单正在准备中。",
+            "rejected": "付款被拒绝，因凭证无法验证或无效。",
+            "posPaid": "订单已标记为已支付，但无交易记录，因通过POS系统处理。",
+            "transactionId": "交易号",
+            "toast": {
+                "success": "支付方式更新成功。",
+                "error": "支付方式更新失败。"
+            }
+        },
+        "toast": {
+            "reorderSuccess": "商品已重新购买！请查看购物车。",
+            "reorderFailed": "重新购买失败！"
+        }
+    },
+    "products": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "仪表盘",
+                "products": "商品"
+            },
+            "title": "全部商品",
+            "subtitle": "浏览海量优质商品，满足您的各种需求。",
+            "searching": "正在搜索商品名称",
+            "clearSearch": "清除搜索",
+            "notfound": {
+                "title": "哎呀！这里什么都没有",
+                "description": "没有符合您搜索条件的商品。请尝试更改筛选或搜索其他内容。"
+            }
+        },
+        "filter": {
+            "category": "分类",
+            "brand": "品牌",
+            "priceRange": {
+                "label": "价格区间",
+                "under-10000": "低于Rp 10,000",
+                "10000-50000": "Rp 10,000 - Rp 50,000",
+                "50000-100000": "Rp 50,000 - Rp 100,000",
+                "above-100000": "高于Rp 100,000"
+            },
+            "sort": {
+                "label": "排序",
+                "DESC": "最新",
+                "ASC": "最旧"
+            },
+            "all": "全部"
+        },
+        "detail": {
+            "breadcrumb": {
+                "dashboard": "仪表盘",
+                "products": "商品"
+            },
+            "imageAlt": "商品图片",
+            "off": "折扣",
+            "stockInfo": "剩余{remaining}件",
+            "totalPrice": "总价："
+        },
+        "button": {
+            "addCart": "加入购物车",
+            "adding": "正在加入...",
+            "addCartSuccess": "商品已成功加入购物车！",
+            "addCartFail": "加入购物车失败。",
+            "buyNow": "立即购买",
+            "loginRequired": "需要登录",
+            "loginRequiredMsg": "请先登录账户以继续，仅需片刻。",
+            "login": "登录"
+        },
+        "review": {
+            "title": "看看大家怎么说",
+            "subtitle": "了解真实客户的体验与评价。",
+            "filter": {
+                "title": "筛选评价",
+                "reset": "重置筛选",
+                "review": "评价",
+                "withMedia": "有图片评价",
+                "rating": "评分"
+            },
+            "ratingCount": "条评价",
+            "satisfactionLabel": {
+                "noRating": "暂无评分",
+                "poor": "质量较差",
+                "below": "低于预期",
+                "average": "一般体验",
+                "good": "好商品",
+                "excellent": "优质商品"
+            }
+        }
+    },
+    "profile": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "仪表盘",
+                "profile": "个人资料"
+            },
+            "title": "我的资料",
+            "subtitle": "查看并更新个人信息，保障账户安全。"
+        },
+        "avatar": {
+            "alt": "用户头像",
+            "upload": "上传头像",
+            "updating": "正在更新..."
+        },
+        "form": {
+            "general": "通用设置",
+            "personal": "个人信息",
+            "language": "语言偏好",
+            "languagePlaceholder": "选择语言",
+            "name": "姓名",
+            "namePlaceholder": "您的姓名",
+            "email": "邮箱",
+            "emailPlaceholder": "you@example.com",
+            "phone": "手机号",
+            "phonePlaceholder": "81234567890",
+            "address": "地址",
+            "addressPlaceholder": "请输入地址",
+            "birthDate": "出生日期",
+            "gender": "性别",
+            "genderPlaceholder": "选择性别",
+            "gender_male": "男",
+            "gender_female": "女",
+            "gender_other": "其他"
+        },
+        "button": {
+            "save": "保存更改",
+            "saving": "正在保存...",
+            "updateSuccess": "用户资料更新成功。",
+            "updateFail": "用户资料更新失败。",
+            "avatarSuccess": "头像更新成功。",
+            "avatarFail": "头像上传失败。"
+        },
+        "address": {
+            "title": "我的地址",
+            "subtitle": "管理您的配送地址",
+            "addNew": "添加新地址",
+            "edit": "编辑",
+            "delete": "删除",
+            "setDefault": "设为默认",
+            "default": "默认",
+            "empty": "没有保存的地址",
+            "emptyDesc": "添加配送地址以加快结账速度。",
+            "label": "地址标签",
+            "labelPlaceholder": "例如：家、办公室、公寓",
+            "recipientName": "收件人姓名",
+            "recipientNamePlaceholder": "收件人全名",
+            "phone": "电话号码",
+            "phonePlaceholder": "08xxxxxxxxxx",
+            "address": "详细地址",
+            "addressPlaceholder": "街道名称、门牌号、区...",
+            "selectLocation": "在地图上选择位置",
+            "locationRequired": "必须在地图上选择位置",
+            "saveAddress": "保存地址",
+            "saving": "保存中...",
+            "addSuccess": "地址添加成功",
+            "addFail": "添加地址失败",
+            "updateSuccess": "地址更新成功",
+            "updateFail": "更新地址失败",
+            "deleteSuccess": "地址删除成功",
+            "deleteFail": "删除地址失败",
+            "deleteConfirm": "确定要删除此地址吗？",
+            "defaultSuccess": "默认地址已更新",
+            "defaultFail": "设置默认地址失败",
+            "maxReached": "最多保存5个地址",
+            "verifyLocation": "使用当前位置验证",
+            "verifying": "验证中...",
+            "locationMatch": "位置与您当前位置匹配",
+            "locationMismatch": "位置与您当前位置不匹配（距离：{distance} 公里）",
+            "editTitle": "编辑地址",
+            "addTitle": "添加新地址"
+        }
+    },
+    "loading": {
+        "title": "请稍候，正在加载...",
+        "desc": "我们正在为您准备最优内容，过程可能需要几秒钟。感谢您的耐心等待！"
+    },
+    "notFound": {
+        "imageAlt": "未找到",
+        "title": "哎呀！找不到您要的页面。",
+        "desc": "您访问的页面不存在或已移动。请检查网址或返回首页。",
+        "backToDashboard": "返回仪表盘"
+    },
+    "header": {
+        "logoAlt": "商店标志",
+        "shipFromLabel": "发货地",
+        "shipFromCity": "日惹"
+    },
+    "button": {
+        "login": "登录",
+        "register": "注册",
+        "cart": "购物车",
+        "profile": "个人资料"
+    },
+    "searchBar": {
+        "placeholder": "搜索商品、分类或品牌",
+        "inputLabel": "搜索输入",
+        "search": "搜索",
+        "clear": "清除搜索"
+    },
+    "searchModal": {
+        "products": "商品",
+        "brands": "品牌",
+        "categories": "分类"
+    },
+    "profileMenu": {
+        "profile": "个人资料",
+        "orders": "订单列表",
+        "logout": "退出登录",
+        "logoutSuccess": "退出成功"
+    },
+    "cart": {
+        "title": "购物车",
+        "emptyTitle": "您的购物车还空着",
+        "emptyDesc": "探索优质商品，加入购物车吧！",
+        "browseProducts": "浏览商品",
+        "cartEmpty": "您的购物车为空。",
+        "checkoutSuccess": "结账成功！",
+        "checkoutFailed": "结账失败。",
+        "updateFailed": "购物车更新失败。",
+        "deleteFailed": "购物车删除失败。",
+        "exceedsStock": "商品数量超过库存"
+    },
+    "cartItem": {
+        "retail": "零售价",
+        "wholesale": "批发价",
+        "price": "价格",
+        "productImage": "商品图片",
+        "unnamed": "未命名商品",
+        "subtotal": "小计",
+        "delete": "删除",
+        "decrease": "减少数量",
+        "increase": "增加数量",
+        "seeAll": "查看全部（{count}）"
+    },
+    "cartPayment": {
+        "title": "支付详情",
+        "methodLabel": "支付方式",
+        "cod": "货到付款",
+        "bank": "银行",
+        "qris": "QRIS",
+        "noteLabel": "留言",
+        "notePlaceholder": "给卖家留言",
+        "originalPrice": "原价",
+        "discount": "折扣",
+        "total": "合计",
+        "checkout": "立即结账",
+        "processing": "正在处理...",
+        "deliveryFee": "配送费",
+        "free": "免费"
+    },
+    "orderList": {
+        "hide": "隐藏",
+        "seeAll": "查看全部（{count}）",
+        "total": "合计",
+        "editReview": "编辑评价",
+        "writeReview": "写评价",
+        "details": "详情"
+    },
+    "orderStatus": {
+        "pending": "等待付款",
+        "paid": "已支付",
+        "shipped": "已发货",
+        "completed": "已完成",
+        "cancelled": "已取消",
+        "verifying": "正在验证付款",
+        "processing": "处理中",
+        "readyForPickup": "待取货",
+        "onDelivery": "配送中",
+        "delivered": "已送达",
+        "deliveryFailed": "配送失败"
+    },
+    "reviewModal": {
+        "updateTitle": "更新您的评价",
+        "reviewTitle": "评价您的订单",
+        "selectProduct": "选择商品",
+        "selectProductPlaceholder": "选择一个商品",
+        "productImage": "商品图片",
+        "updateRating": "更新此商品评分",
+        "rateProduct": "您如何评价此商品？",
+        "review": "评价",
+        "reviewPlaceholder": "写下您的商品评价...",
+        "shareProfile": "分享我的资料与评价",
+        "updateBtn": "更新评价",
+        "submitBtn": "提交评价",
+        "updating": "正在更新...",
+        "submitting": "正在提交...",
+        "updateSuccess": "评价更新成功",
+        "updateFailed": "评价更新失败",
+        "addSuccess": "评价添加成功",
+        "addFailed": "评价添加失败"
+    },
+    "orderFlow": {
+        "waitingPayment": "等待付款",
+        "verifyingPayment": "付款验证中",
+        "preparingOrder": "订单准备中",
+        "completed": "订单完成",
+        "cancelled": "订单取消",
+        "readyForPickup": "待取货",
+        "onDelivery": "配送中",
+        "delivered": "已送达",
+        "deliveryFailed": "配送失败"
+    },
+    "confirmModal": {
+        "title": "确认",
+        "message": "确定要继续吗？",
+        "confirmButton": "是，变更",
+        "processing": "正在处理..."
+    },
+    "paymentProof": {
+        "qrisTitle": "QRIS支付",
+        "bankTitle": "银行转账",
+        "qrisAlt": "QRIS码",
+        "accountNumber": "账号",
+        "accountName": "账户名",
+        "uploadLabel": "上传支付凭证",
+        "cancel": "取消",
+        "submit": "提交支付",
+        "uploading": "正在上传...",
+        "fileRequired": "文件为必填项",
+        "success": "支付提交成功！",
+        "failed": "支付提交失败，请重试。",
+        "noBankAccount": "暂无可用的银行账户。"
+    },
+    "feedback": {
+        "state": {
+            "loadingAlt": "加载中...",
+            "errorAlt": "错误插图",
+            "errorTitle": "发生错误",
+            "errorDesc": "发生意外错误，请稍后再试或联系支持。"
+        },
+        "notFound": {
+            "alt": "未找到数据",
+            "title": "未找到数据",
+            "desc": "没有可显示的数据，请稍后重试或返回首页。"
+        },
+        "errorPage": {
+            "title": "哎呀！发生错误",
+            "desc": "加载页面时发生错误，请刷新后继续。",
+            "reload": "立即刷新"
+        }
+    },
+    "registerSuccess": {
+        "title": "注册成功",
+        "desc": "我们已发送激活链接到您的邮箱，请查收并激活账户。",
+        "login": "继续登录"
+    },
+    "groceryOffer": {
+        "regularPrice": "按原价购买",
+        "bulkTitle": "购买{qty}件及以上",
+        "savePercent": "节省{percent}%",
+        "bulkBenefit": {
+            "discount": "批量购买享更多折扣",
+            "points": "每笔订单可赚积分",
+            "deals": "专属会员优惠"
+        },
+        "regularBenefit": {
+            "noDiscount": "无其他折扣",
+            "noPoints": "无奖励积分",
+            "noDeals": "无专属会员优惠"
+        },
+        "discountLabel": "（商品折扣{percent}%）",
+        "bulkDiscountLabel": "（批量折扣{percent}%）"
+    },
+    "buyNow": {
+        "title": "立即购买",
+        "success": "结账成功！",
+        "failed": "结账失败。",
+        "exceedStock": "商品数量超过库存。",
+        "minQuantity": "数量至少为1。"
+    },
+    "brandCard": {
+        "tooltip": "点击查看该品牌商品"
+    },
+    "reviewView": {
+        "notFoundTitle": "暂无评价",
+        "notFoundDesc": "购买此商品，成为首位评价者！"
+    },
+    "reviewCard": {
+        "report": "举报此评价",
+        "reported": "已举报！",
+        "edited": "（已编辑）"
+    },
+    "delivery": {
+        "orderType": "订单类型",
+        "pickup": "自取",
+        "delivery": "配送",
+        "phone": "电话号码",
+        "address": "配送地址",
+        "addressPlaceholder": "例如：玫瑰街10号",
+        "deliveryNotes": "司机备注",
+        "deliveryNotesPlaceholder": "例如：黑色围栏的房子，清真寺旁边",
+        "selectLocation": "选择您的位置",
+        "useMyLocation": "使用我的位置",
+        "detecting": "正在检测位置...",
+        "tapToSelect": "点击地图选择位置，或拖动标记",
+        "distanceToStore": "到店距离",
+        "tooFar": "您的位置超出配送范围（最远 {radius} 公里）",
+        "minPurchaseNotMet": "配送最低消费：{amount}",
+        "remaining": "还需 {amount}",
+        "eligible": "您的位置可享受免费配送！",
+        "geolocationNotSupported": "您的浏览器不支持地理定位",
+        "geolocationDenied": "位置访问被拒绝。请在浏览器设置中启用位置功能。",
+        "selectSavedAddress": "选择已保存地址",
+        "selectAddressPlaceholder": "选择配送地址...",
+        "noSavedAddress": "没有已保存的地址。",
+        "setupAddressFirst": "请先在个人资料中设置地址",
+        "goToProfile": "前往个人资料",
+        "deliveryInfo": "配送信息",
+        "deliveryProof": "配送证明",
+        "deliveredAt": "配送时间"
+    }
+}

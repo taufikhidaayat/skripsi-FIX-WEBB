@@ -1,0 +1,744 @@
+{
+    "login": {
+        "welcome": "Selamat Datang Kembali",
+        "subtitle": "Masuk ke akun Anda",
+        "email": "Email",
+        "password": "Kata Sandi",
+        "forgotPassword": "Lupa kata sandi?",
+        "loginButton": "Masuk",
+        "loggingIn": "Sedang masuk...",
+        "newHere": "Baru di sini?",
+        "createAccount": "Buat akun Anda dan mulai berbelanja sekarang!",
+        "createAccountButton": "Buat Akun",
+        "backToDashboard": "Kembali ke Beranda",
+        "fillAllFields": "Mohon isi semua kolom.",
+        "success": "Berhasil masuk",
+        "failed": "Gagal login. Cek email dan sandi."
+    },
+    "register": {
+        "title": "Buat Akun",
+        "subtitle": "Gabung dan dapatkan penawaran eksklusif",
+        "name": "Nama Lengkap",
+        "email": "Email",
+        "phone": "Nomor Telepon",
+        "birthdate": "Tanggal Lahir",
+        "gender": "Jenis Kelamin",
+        "language": "Preferensi Bahasa",
+        "password": "Kata Sandi",
+        "confirmPassword": "Konfirmasi Kata Sandi",
+        "signUpButton": "Daftar",
+        "processing": "Memproses...",
+        "alreadyMember": "Sudah punya akun?",
+        "loginToContinue": "Masuk untuk melanjutkan belanja.",
+        "continueToLogin": "Lanjutkan ke Login",
+        "backToDashboard": "Kembali ke Dashboard",
+        "fillAllFields": "Silakan isi semua kolom.",
+        "passwordsNotMatch": "Kata sandi tidak cocok.",
+        "success": "Pendaftaran berhasil. Silakan cek email Anda untuk verifikasi akun.",
+        "failed": "Pendaftaran gagal",
+        "unexpectedError": "Terjadi kesalahan. Coba lagi, atau gunakan email lain."
+    },
+    "forgotPassword": {
+        "title": "Reset Kata Sandi Anda",
+        "description": "Masukkan alamat email Anda, dan kami akan mengirimkan tautan untuk reset kata sandi.",
+        "emailPlaceholder": "Masukkan email Anda",
+        "sendButton": "Kirim Tautan Reset",
+        "sending": "Mengirim...",
+        "invalidEmail": "Silakan masukkan alamat email yang valid.",
+        "successMessage": "Jika email Anda terdaftar, tautan reset sudah dikirim."
+    },
+    "resetPassword": {
+        "checkingLink": "Memeriksa tautan reset Anda...",
+        "tokenInvalid": "Token tidak valid atau sudah kedaluwarsa. Mengalihkan ke login.",
+        "tokenInvalidTitle": "Tautan Tidak Valid atau Kedaluwarsa",
+        "redirecting": "Mengalihkan ke login...",
+        "title": "Reset Kata Sandi Anda",
+        "description": "Masukkan kata sandi baru Anda di bawah.",
+        "passwordPlaceholder": "Masukkan kata sandi yang kuat",
+        "confirmPasswordPlaceholder": "Masukkan kembali kata sandi Anda",
+        "resetButton": "Reset Kata Sandi",
+        "resetting": "Sedang mereset...",
+        "passwordsNotMatch": "Kata sandi tidak cocok",
+        "missingToken": "Token tidak valid atau hilang.",
+        "resetSuccessToast": "Reset kata sandi berhasil! Mengalihkan ke login.",
+        "resetSuccessTitle": "Reset Kata Sandi Berhasil",
+        "resetFailed": "Gagal reset kata sandi. Silakan coba lagi."
+    },
+    "verify": {
+        "verifying": "Memverifikasi akun Anda...",
+        "successTitle": "Verifikasi Berhasil",
+        "successMessage": "Email Anda berhasil diverifikasi!",
+        "gotoLogin": "Ke Login",
+        "errorTitle": "Verifikasi Gagal",
+        "errorMessage": "Tautan verifikasi tidak valid atau sudah kedaluwarsa.",
+        "gotoRegister": "Kembali ke Daftar"
+    },
+    "home": {
+        "navbar": {
+            "products": "Produk",
+            "categories": "Kategori",
+            "brands": "Brand",
+            "faqs": "FAQ",
+            "emailSupport": "Email Dukungan",
+            "supportEmailUrl": "mailto:articlehub@gmail.com?subject=Permintaan Dukungan&body=Halo, saya butuh bantuan dengan..."
+        },
+        "banner": {
+            "badge": "🎉 Dapatkan Diskon 10% untuk Pesanan Pertama Anda",
+            "title": "Bahan Makanan Segar dengan Harga Menarik",
+            "description": "Nikmati penawaran terbaik untuk bahan makanan berkualitas, dikirim langsung ke rumah Anda. Belanja sekarang dan hemat 10% untuk pesanan pertama!",
+            "cta": "Belanja Sekarang & Hemat 10% →",
+            "imageAlt": "Kurir Pengiriman",
+            "galeriMaduku": {
+                "badge": "Brand Eksklusif",
+                "title": "Temukan Koleksi Galeri Maduku",
+                "description": "Produk pilihan eksklusif dari Galeri Maduku. Kualitas terjamin dengan sentuhan khas yang unik.",
+                "cta": "Jelajahi Koleksi"
+            }
+        },
+        "categories": {
+            "title": "Belanja Berdasarkan Kategori",
+            "subtitle": "Jelajahi koleksi produk berkualitas yang dikurasi sesuai kebutuhan Anda.",
+            "viewAll": "Lihat Semua Kategori",
+            "scrollLeft": "Gulir ke kiri",
+            "scrollRight": "Gulir ke kanan",
+            "galeriMaduku": {
+                "title": "Galeri Maduku",
+                "subtitle": "Brand eksklusif"
+            },
+            "bread": {
+                "title": "Roti & Kue",
+                "subtitle": "Baru dipanggang"
+            },
+            "beverages": {
+                "title": "Minuman",
+                "subtitle": "Minuman menyegarkan"
+            },
+            "instantFood": {
+                "title": "Makanan Instan",
+                "subtitle": "Makan cepat saji"
+            },
+            "snacks": {
+                "title": "Camilan",
+                "subtitle": "Manjakan diri Anda"
+            },
+            "homeEssentials": {
+                "title": "Kebutuhan Rumah",
+                "subtitle": "Kebutuhan harian"
+            },
+            "personalCare": {
+                "title": "Perawatan Pribadi",
+                "subtitle": "Selalu segar"
+            },
+            "dairyProducts": {
+                "title": "Produk Susu",
+                "subtitle": "Susu & keju"
+            }
+        },
+        "products": {
+            "title": "Produk Rekomendasi",
+            "subtitle": "Jelajahi pilihan produk berkualitas terbaik khusus untuk Anda",
+            "viewAll": "Lihat Semua Produk"
+        },
+        "brands": {
+            "title": "Belanja Berdasarkan Brand",
+            "subtitle": "Temukan brand terbaik dan belanja produk terpercaya.",
+            "viewAll": "Lihat Semua Brand"
+        },
+        "faq": {
+            "items": [
+                {
+                    "question": "Apakah tersedia produk organik?",
+                    "answer": "Ya, tersedia berbagai pilihan buah dan sayuran organik yang ditandai dengan jelas di kategori produk."
+                },
+                {
+                    "question": "Bagaimana cara melakukan pemesanan?",
+                    "answer": "Pemesanan bisa dilakukan melalui website atau aplikasi dengan langkah yang mudah dan cepat."
+                },
+                {
+                    "question": "Apakah ada minimal pembelian untuk pengiriman?",
+                    "answer": "Ya, minimal pembelian untuk layanan pengiriman adalah Rp 200.000."
+                },
+                {
+                    "question": "Berapa lama waktu pengiriman?",
+                    "answer": "Waktu pengiriman tergantung lokasi, biasanya dalam 1-3 hari kerja."
+                }
+            ]
+        }
+    },
+    "brands": {
+        "breadcrumb": {
+            "dashboard": "Beranda",
+            "brands": "Brand"
+        },
+        "title": "Semua Brand",
+        "subtitle": "Jelajahi berbagai pilihan brand berkualitas, sesuai dengan kebutuhan Anda.",
+        "notfound": {
+            "title": "Ups! Tidak Ada Data",
+            "description": "Sepertinya tidak ada brand yang cocok dengan pencarian Anda. Coba ganti filter atau cari dengan kata kunci lain."
+        },
+        "sort": {
+            "az": "A-Z",
+            "za": "Z-A"
+        },
+        "filter": {
+            "sortLabel": "Urutkan",
+            "searchPlaceholder": "Cari brand..."
+        }
+    },
+    "categories": {
+        "breadcrumb": {
+            "dashboard": "Beranda",
+            "categories": "Kategori"
+        },
+        "title": "Semua Kategori",
+        "subtitle": "Jelajahi berbagai kategori untuk menemukan produk yang Anda cari. Dari elektronik hingga fashion, semuanya ada di sini!",
+        "tooltip": "Klik untuk melihat produk di kategori ini"
+    },
+    "orders": {
+        "breadcrumb": {
+            "dashboard": "Beranda",
+            "orders": "Pesanan"
+        },
+        "timeline": {
+            "updatedBy": "Diupdate oleh {name}"
+        },
+        "title": "Daftar Pesanan Anda",
+        "subtitle": "Berikut detail pembelian terakhir Anda. Pantau pengiriman, lihat struk, dan cek status pesanan.",
+        "tabs": {
+            "pending": "Menunggu",
+            "paid": "Dibayar",
+            "processing": "Diproses",
+            "shipping": "Dalam Pengiriman",
+            "completed": "Selesai",
+            "canceled": "Dibatalkan"
+        },
+        "statusMessages": {
+            "PENDING": {
+                "title": "Tidak Ada Pesanan Menunggu",
+                "description": "Anda tidak memiliki pesanan yang menunggu konfirmasi pembayaran."
+            },
+            "PAID": {
+                "title": "Tidak Ada Pesanan Dibayar",
+                "description": "Anda belum melakukan pembayaran."
+            },
+            "PROCESSING": {
+                "title": "Tidak Ada Pesanan Diproses",
+                "description": "Tidak ada pesanan Anda yang sedang diproses."
+            },
+            "SHIPPED": {
+                "title": "Tidak Ada Pesanan Dikirim",
+                "description": "Tidak ada pesanan Anda yang sedang dikirimkan."
+            },
+            "COMPLETED": {
+                "title": "Tidak Ada Pesanan Selesai",
+                "description": "Anda belum menyelesaikan pesanan apapun."
+            },
+            "CANCELLED": {
+                "title": "Tidak Ada Pesanan Dibatalkan",
+                "description": "Anda belum membatalkan pesanan apapun."
+            }
+        },
+        "item": {
+            "priceLabel": {
+                "retail": "Harga Eceran",
+                "wholesale": "Harga Grosir",
+                "default": "Harga"
+            },
+            "subtotal": "Subtotal",
+            "delete": "Hapus produk",
+            "unnamed": "Produk Tanpa Nama"
+        }
+    },
+    "orderDetail": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Beranda",
+                "orders": "Pesanan"
+            },
+            "title": "Detail Pesanan Anda",
+            "subtitle": "Cek ringkasan pesanan, status pembayaran, dan info pengiriman di bawah ini."
+        },
+        "info": {
+            "title": "Informasi Pesanan",
+            "orderNumber": "Nomor Pesanan",
+            "orderDate": "Tanggal Pesanan",
+            "lastUpdated": "Terakhir Diperbarui",
+            "customerName": "Nama Pelanggan"
+        },
+        "history": {
+            "title": "Riwayat Pesanan",
+            "completed": "Pesanan selesai.",
+            "shipped": "Pesanan telah dikirim.",
+            "processing": "Pesanan sedang diproses.",
+            "readyForPickup": "Pesanan siap diambil.",
+            "onDelivery": "Pesanan sedang dalam perjalanan.",
+            "delivered": "Pesanan telah diantar.",
+            "deliveryFailed": "Pengiriman gagal.",
+            "paid": "Pembayaran telah dikonfirmasi.",
+            "pending": "Pesanan dibuat. Menunggu pembayaran.",
+            "cancelled": "Pesanan telah dibatalkan.",
+            "paymentProofSubmitted": "Bukti pembayaran sudah diajukan dan sedang menunggu verifikasi."
+        },
+        "summary": {
+            "title": "Ringkasan Pesanan",
+            "totalPrice": "Total Harga",
+            "deliveryFee": "Biaya Pengiriman",
+            "couponDiscount": "Diskon Kupon",
+            "tax": "Pajak",
+            "total": "Total",
+            "orderAgain": "Pesan Lagi",
+            "leaveReview": "Beri Ulasan",
+            "updateReview": "Ubah Ulasan",
+            "completePayment": "Selesaikan Pembayaran"
+        },
+        "modal": {
+            "reorderTitle": "Pesan Ulang Barang",
+            "reorderMessage": "Memesan ulang akan menggantikan semua isi keranjang Anda. Lanjutkan?",
+            "reorderConfirmButton": "Pesan Ulang"
+        },
+        "payment": {
+            "title": "Informasi Pembayaran",
+            "method": {
+                "cod": "Bayar di Tempat (COD)",
+                "bankTransfer": "Transfer Bank",
+                "qris": "QRIS"
+            },
+            "changeInfo": "* Anda hanya dapat mengganti metode pembayaran setiap 5 menit, maksimal 3 kali.",
+            "waitInfo": "* Anda bisa mengganti metode pembayaran lagi dalam {time}.",
+            "limitInfo": "* Anda tidak bisa mengganti metode pembayaran lagi karena sudah 3 kali.",
+            "confirmTitle": "Konfirmasi Ganti Metode Pembayaran",
+            "confirmMessage": "Apakah Anda yakin ingin mengubah metode pembayaran?",
+            "confirmButton": "Konfirmasi",
+            "cancelledTitle": "Pembayaran dibatalkan",
+            "cancelledDesc": "Anda tidak dapat lagi mengubah metode pembayaran.",
+            "pendingConfirmation": "Pembayaran Anda sudah diterima dan sedang menunggu konfirmasi admin.",
+            "confirmed": "Pembayaran terkonfirmasi. Pesanan Anda sedang diproses.",
+            "rejected": "Pembayaran ini ditolak karena bukti pembayaran tidak dapat diverifikasi atau tidak valid.",
+            "posPaid": "Pesanan ini telah ditandai sebagai dibayar, tetapi tidak ada transaksi karena diproses melalui sistem POS.",
+            "transactionId": "ID Transaksi",
+            "toast": {
+                "success": "Metode pembayaran berhasil diubah.",
+                "error": "Gagal mengubah metode pembayaran."
+            }
+        },
+        "toast": {
+            "reorderSuccess": "Produk berhasil diulang! Cek keranjangmu untuk melihat produk.",
+            "reorderFailed": "Gagal mengulang pesanan!"
+        }
+    },
+    "products": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Dashboard",
+                "products": "Produk"
+            },
+            "title": "Semua Produk",
+            "subtitle": "Jelajahi beragam produk berkualitas terbaik kami yang dirancang untuk memenuhi semua kebutuhan Anda.",
+            "searching": "Mencari produk dengan nama",
+            "clearSearch": "Hapus Pencarian",
+            "notfound": {
+                "title": "Ups! Tidak Ada",
+                "description": "Sepertinya tidak ada produk yang cocok dengan pencarian Anda. Coba ubah filter atau cari sesuatu yang lain."
+            }
+        },
+        "filter": {
+            "category": "Kategori",
+            "brand": "Brand",
+            "priceRange": {
+                "label": "Rentang Harga",
+                "under-10000": "Kurang dari Rp 10.000",
+                "10000-50000": "Rp 10.000 - Rp 50.000",
+                "50000-100000": "Rp 50.000 - Rp 100.000",
+                "above-100000": "Lebih dari Rp 100.000"
+            },
+            "sort": {
+                "label": "Urutkan",
+                "DESC": "Terbaru",
+                "ASC": "Terlama"
+            },
+            "all": "Semua"
+        },
+        "detail": {
+            "breadcrumb": {
+                "dashboard": "Dashboard",
+                "products": "Produk"
+            },
+            "imageAlt": "Gambar Produk",
+            "off": "Diskon",
+            "stockInfo": "Tersisa {remaining} barang",
+            "totalPrice": "Total Harga:"
+        },
+        "button": {
+            "addCart": "Tambah ke Keranjang",
+            "adding": "Menambahkan...",
+            "addCartSuccess": "Produk berhasil ditambahkan ke keranjang!",
+            "addCartFail": "Gagal menambahkan produk ke keranjang.",
+            "buyNow": "Beli Sekarang",
+            "loginRequired": "Login untuk Melanjutkan",
+            "loginRequiredMsg": "Untuk melanjutkan, silakan masuk ke akun Anda. Hanya perlu beberapa detik.",
+            "login": "Masuk"
+        },
+        "review": {
+            "title": "Lihat Kata Mereka",
+            "subtitle": "Temukan pengalaman jujur dan insight nyata dari pelanggan kami.",
+            "filter": {
+                "title": "Filter Ulasan",
+                "reset": "Reset Filter",
+                "review": "Ulasan",
+                "withMedia": "Dengan Review",
+                "rating": "Rating"
+            },
+            "ratingCount": "ulasan",
+            "satisfactionLabel": {
+                "noRating": "Belum ada rating",
+                "poor": "Kualitas buruk",
+                "below": "Di bawah ekspektasi",
+                "average": "Pengalaman rata-rata",
+                "good": "Produk bagus",
+                "excellent": "Produk luar biasa"
+            }
+        }
+    },
+    "profile": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Beranda",
+                "profile": "Profil"
+            },
+            "title": "Profil Saya",
+            "subtitle": "Lihat dan perbarui informasi pribadi Anda agar akun tetap akurat dan aman."
+        },
+        "avatar": {
+            "alt": "Avatar Pengguna",
+            "upload": "Unggah Avatar",
+            "updating": "Mengunggah..."
+        },
+        "form": {
+            "general": "Pengaturan Umum",
+            "personal": "Detail Pribadi",
+            "language": "Pilihan Bahasa",
+            "languagePlaceholder": "Pilih bahasa",
+            "name": "Nama Lengkap",
+            "namePlaceholder": "Nama Anda",
+            "email": "Email",
+            "emailPlaceholder": "you@example.com",
+            "phone": "Nomor Telepon",
+            "phonePlaceholder": "81234567890",
+            "address": "Alamat",
+            "addressPlaceholder": "Masukkan alamat Anda",
+            "birthDate": "Tanggal Lahir",
+            "gender": "Jenis Kelamin",
+            "genderPlaceholder": "Pilih jenis kelamin",
+            "gender_male": "Laki-laki",
+            "gender_female": "Perempuan",
+            "gender_other": "Lainnya"
+        },
+        "button": {
+            "save": "Simpan Perubahan",
+            "saving": "Menyimpan...",
+            "updateSuccess": "Profil pengguna berhasil diperbarui.",
+            "updateFail": "Gagal memperbarui profil pengguna.",
+            "avatarSuccess": "Avatar berhasil diperbarui.",
+            "avatarFail": "Gagal mengunggah avatar."
+        },
+        "address": {
+            "title": "Alamat Saya",
+            "subtitle": "Kelola alamat pengiriman Anda",
+            "addNew": "Tambah Alamat Baru",
+            "edit": "Ubah",
+            "delete": "Hapus",
+            "setDefault": "Jadikan Utama",
+            "default": "Utama",
+            "empty": "Belum ada alamat tersimpan",
+            "emptyDesc": "Tambahkan alamat pengiriman agar checkout lebih cepat.",
+            "label": "Label Alamat",
+            "labelPlaceholder": "Contoh: Rumah, Kantor, Kos",
+            "recipientName": "Nama Penerima",
+            "recipientNamePlaceholder": "Nama lengkap penerima",
+            "phone": "Nomor Telepon",
+            "phonePlaceholder": "08xxxxxxxxxx",
+            "address": "Detail Alamat",
+            "addressPlaceholder": "Jl. Mawar No. 10, RT 02/03, Kel. Melati",
+            "selectLocation": "Pilih Lokasi di Peta",
+            "locationRequired": "Lokasi wajib dipilih di peta",
+            "saveAddress": "Simpan Alamat",
+            "saving": "Menyimpan...",
+            "addSuccess": "Alamat berhasil ditambahkan",
+            "addFail": "Gagal menambahkan alamat",
+            "updateSuccess": "Alamat berhasil diperbarui",
+            "updateFail": "Gagal memperbarui alamat",
+            "deleteSuccess": "Alamat berhasil dihapus",
+            "deleteFail": "Gagal menghapus alamat",
+            "deleteConfirm": "Yakin ingin menghapus alamat ini?",
+            "defaultSuccess": "Alamat utama berhasil diubah",
+            "defaultFail": "Gagal mengubah alamat utama",
+            "maxReached": "Maksimal 5 alamat tersimpan",
+            "verifyLocation": "Verifikasi dengan Lokasi Saat Ini",
+            "verifying": "Memverifikasi...",
+            "locationMatch": "Lokasi sesuai dengan posisi Anda saat ini",
+            "locationMismatch": "Lokasi tidak sesuai dengan posisi Anda saat ini (jarak: {distance} km)",
+            "editTitle": "Ubah Alamat",
+            "addTitle": "Tambah Alamat Baru"
+        }
+    },
+    "loading": {
+        "title": "Mohon Tunggu, Memuat...",
+        "desc": "Kami sedang menyiapkan konten terbaik untuk Anda. Proses ini mungkin membutuhkan beberapa detik. Terima kasih atas kesabaran Anda!"
+    },
+    "notFound": {
+        "imageAlt": "Halaman Tidak Ditemukan",
+        "title": "Ups! Halaman yang kamu cari tidak ditemukan.",
+        "desc": "Sepertinya halaman yang ingin kamu tuju tidak ada atau sudah dipindahkan. Silakan cek URL atau kembali ke beranda.",
+        "backToDashboard": "Kembali ke Beranda"
+    },
+    "header": {
+        "logoAlt": "Logo Toko",
+        "shipFromLabel": "Pengiriman dari",
+        "shipFromCity": "Yogyakarta",
+        "orders": "Pesanan Saya"
+    },
+    "button": {
+        "login": "Masuk",
+        "register": "Daftar",
+        "cart": "Keranjang",
+        "profile": "Profil"
+    },
+    "searchBar": {
+        "placeholder": "Cari produk, Kategori atau Merek",
+        "inputLabel": "Input pencarian",
+        "search": "Cari",
+        "clear": "Hapus pencarian"
+    },
+    "searchModal": {
+        "products": "Produk",
+        "brands": "Merek",
+        "categories": "Kategori"
+    },
+    "profileMenu": {
+        "profile": "Profil",
+        "orders": "Daftar Pesanan",
+        "logout": "Keluar",
+        "logoutSuccess": "Berhasil keluar"
+    },
+    "cart": {
+        "title": "Keranjang Belanja",
+        "emptyTitle": "Keranjang kamu masih kosong",
+        "emptyDesc": "Yuk eksplor produk keren dan tambahkan ke keranjangmu!",
+        "browseProducts": "Cari Produk",
+        "cartEmpty": "Keranjang kamu kosong.",
+        "checkoutSuccess": "Checkout berhasil!",
+        "checkoutFailed": "Gagal checkout.",
+        "updateFailed": "Gagal update keranjang.",
+        "deleteFailed": "Gagal hapus keranjang.",
+        "exceedsStock": "Jumlah melebihi stok tersedia"
+    },
+    "cartItem": {
+        "retail": "Harga Eceran",
+        "wholesale": "Harga Grosir",
+        "price": "Harga",
+        "productImage": "Gambar Produk",
+        "unnamed": "Produk tanpa nama",
+        "subtotal": "Subtotal",
+        "delete": "Hapus",
+        "decrease": "Kurangi jumlah",
+        "increase": "Tambah jumlah",
+        "seeAll": "Lihat Semua ({count})"
+    },
+    "cartPayment": {
+        "title": "Detail Pembayaran",
+        "methodLabel": "Metode Pembayaran",
+        "cod": "COD",
+        "bank": "Bank",
+        "qris": "QRIS",
+        "noteLabel": "Pesan",
+        "notePlaceholder": "Tinggalkan catatan untuk penjual",
+        "originalPrice": "Harga Awal",
+        "discount": "Diskon",
+        "deliveryFee": "Ongkos Kirim",
+        "free": "Gratis",
+        "total": "Total",
+        "checkout": "Checkout Sekarang",
+        "processing": "Memproses..."
+    },
+    "delivery": {
+        "orderType": "Tipe Pesanan",
+        "pickup": "Ambil di Toko",
+        "delivery": "Antar ke Rumah",
+        "phone": "Nomor Telepon",
+        "address": "Alamat Pengiriman",
+        "addressPlaceholder": "Contoh: Jl. Mawar No. 10, RT 02/03",
+        "deliveryNotes": "Catatan untuk Pengantar",
+        "deliveryNotesPlaceholder": "Contoh: Rumah pagar hitam, sebelah masjid",
+        "selectLocation": "Tentukan Lokasi Anda",
+        "useMyLocation": "Gunakan Lokasi Saya",
+        "detecting": "Mendeteksi lokasi...",
+        "tapToSelect": "Ketuk peta untuk memilih lokasi, atau geser penanda",
+        "distanceToStore": "Jarak ke Toko",
+        "tooFar": "Lokasi Anda di luar area pengiriman (maks {radius} km)",
+        "minPurchaseNotMet": "Minimal pembelian untuk pengiriman: {amount}",
+        "remaining": "Kurang {amount} lagi",
+        "eligible": "Lokasi Anda memenuhi syarat untuk pengiriman gratis!",
+        "geolocationNotSupported": "Geolokasi tidak didukung oleh browser Anda",
+        "geolocationDenied": "Akses lokasi ditolak. Silakan aktifkan lokasi di pengaturan browser Anda.",
+        "selectSavedAddress": "Pilih Alamat Tersimpan",
+        "selectAddressPlaceholder": "Pilih alamat pengiriman...",
+        "noSavedAddress": "Belum ada alamat tersimpan.",
+        "setupAddressFirst": "Atur alamat di Profil terlebih dahulu",
+        "goToProfile": "Ke Halaman Profil",
+        "deliveryInfo": "Informasi Pengiriman",
+        "deliveryProof": "Bukti Pengiriman",
+        "deliveredAt": "Diantar Pada"
+    },
+    "orderList": {
+        "hide": "Sembunyikan",
+        "seeAll": "Lihat semua ({count})",
+        "total": "Total",
+        "editReview": "Edit Ulasan",
+        "writeReview": "Tulis Ulasan",
+        "details": "Detail",
+        "delivery": "Diantar",
+        "pickup": "Ambil di Toko"
+    },
+    "orderStatus": {
+        "pending": "Menunggu Pembayaran",
+        "paid": "Sudah Dibayar",
+        "processing": "Sedang Diproses",
+        "readyForPickup": "Siap Diambil",
+        "shipped": "Dikirim",
+        "onDelivery": "Sedang Diantar",
+        "delivered": "Telah Diantar",
+        "deliveryFailed": "Pengiriman Gagal",
+        "completed": "Selesai",
+        "cancelled": "Dibatalkan",
+        "verifying": "Verifikasi Pembayaran"
+    },
+    "reviewModal": {
+        "updateTitle": "Update Ulasan Kamu",
+        "reviewTitle": "Ulasan Pesanan Kamu",
+        "selectProduct": "Pilih Produk",
+        "selectProductPlaceholder": "Pilih Produk",
+        "productImage": "Gambar Produk",
+        "updateRating": "Update rating untuk produk ini",
+        "rateProduct": "Bagaimana rating kamu untuk produk ini?",
+        "review": "Ulasan",
+        "reviewPlaceholder": "Tulis ulasan produk...",
+        "shareProfile": "Bagikan profil saya ke ulasan ini",
+        "updateBtn": "Update Ulasan",
+        "submitBtn": "Submit Ulasan",
+        "updating": "Memperbarui...",
+        "submitting": "Mengirim...",
+        "updateSuccess": "Ulasan berhasil diperbarui",
+        "updateFailed": "Gagal memperbarui ulasan",
+        "addSuccess": "Ulasan berhasil ditambahkan",
+        "addFailed": "Gagal menambah ulasan"
+    },
+    "orderFlow": {
+        "waitingPayment": "Menunggu Pembayaran",
+        "verifyingPayment": "Verifikasi Pembayaran",
+        "preparingOrder": "Pesanan Diproses",
+        "readyForPickup": "Siap Diambil",
+        "onDelivery": "Sedang Diantar",
+        "delivered": "Telah Diantar",
+        "deliveryFailed": "Pengiriman Gagal",
+        "completed": "Pesanan Selesai",
+        "cancelled": "Pesanan Dibatalkan"
+    },
+    "confirmModal": {
+        "title": "Konfirmasi",
+        "message": "Apakah kamu yakin ingin melanjutkan?",
+        "confirmButton": "Ya, Ubah",
+        "processing": "Memproses..."
+    },
+    "paymentProof": {
+        "qrisTitle": "Pembayaran QRIS",
+        "bankTitle": "Transfer Bank",
+        "qrisAlt": "Kode QRIS",
+        "accountNumber": "Nomor Rekening",
+        "accountName": "Nama Rekening",
+        "uploadLabel": "Upload Bukti Pembayaran",
+        "cancel": "Batal",
+        "submit": "Kirim Pembayaran",
+        "uploading": "Mengunggah...",
+        "fileRequired": "File wajib diisi",
+        "success": "Pembayaran berhasil dikirim!",
+        "failed": "Gagal mengirim pembayaran. Silakan coba lagi.",
+        "noBankAccount": "Belum ada rekening bank yang tersedia."
+    },
+    "feedback": {
+        "state": {
+            "loadingAlt": "Memuat...",
+            "errorAlt": "Ilustrasi Error",
+            "errorTitle": "Terjadi Kesalahan",
+            "errorDesc": "Terjadi masalah tak terduga. Silakan coba lagi nanti atau hubungi support jika masalah berlanjut."
+        },
+        "notFound": {
+            "alt": "Data Tidak Ditemukan",
+            "title": "Data Tidak Ditemukan",
+            "desc": "Kami tidak menemukan data untuk ditampilkan. Silakan coba lagi nanti atau kembali ke beranda."
+        },
+        "errorPage": {
+            "title": "Ups! Terjadi Kesalahan",
+            "desc": "Maaf, terjadi kesalahan saat memuat halaman. Silakan coba reload untuk melanjutkan.",
+            "reload": "Muat Ulang Sekarang"
+        }
+    },
+    "registerSuccess": {
+        "title": "Registrasi Berhasil",
+        "desc": "Kami telah mengirimkan link verifikasi ke email kamu. Silakan cek kotak masuk atau folder spam untuk mengaktifkan akun.",
+        "login": "Lanjut ke Login"
+    },
+    "groceryOffer": {
+        "regularPrice": "Beli dengan harga normal",
+        "bulkTitle": "Beli {qty} atau lebih",
+        "savePercent": "Hemat {percent}%",
+        "bulkBenefit": {
+            "discount": "Lebih hemat dengan diskon lebih besar",
+            "points": "Dapatkan poin setiap pembelian",
+            "deals": "Promo khusus member"
+        },
+        "regularBenefit": {
+            "noDiscount": "Tidak ada diskon tambahan",
+            "noPoints": "Tidak ada poin reward",
+            "noDeals": "Tidak ada promo khusus member"
+        },
+        "discountLabel": "(Diskon produk {percent}%)",
+        "bulkDiscountLabel": "(Diskon grosir {percent}%)"
+    },
+    "buyNow": {
+        "title": "Beli Sekarang",
+        "success": "Checkout berhasil!",
+        "failed": "Checkout gagal.",
+        "exceedStock": "Jumlah barang melebihi stok tersedia.",
+        "minQuantity": "Minimal pembelian 1 barang."
+    },
+    "brandCard": {
+        "tooltip": "Klik untuk lihat produk dari brand ini"
+    },
+    "reviewView": {
+        "notFoundTitle": "Belum ada ulasan",
+        "notFoundDesc": "Beli produk ini dan jadi yang pertama membagikan pengalamanmu!"
+    },
+    "reviewCard": {
+        "report": "Laporkan ulasan ini",
+        "reported": "Ulasan telah dilaporkan!",
+        "edited": "(Diedit)"
+    },
+    "footer": {
+        "description": "Belanja kebutuhan harian Anda dengan mudah dan cepat. Produk berkualitas, harga terjangkau, pengiriman terpercaya.",
+        "quickLinks": "Tautan Cepat",
+        "products": "Produk",
+        "categories": "Kategori",
+        "brands": "Brand",
+        "orders": "Pesanan Saya",
+        "support": "Bantuan",
+        "faq": "FAQ",
+        "emailSupport": "Email Dukungan",
+        "profile": "Profil Saya",
+        "contactUs": "Hubungi Kami",
+        "contactEmail": "tokolanggananku@gmail.com",
+        "contactPhone": "+62 812-3456-7890",
+        "contactAddress": "Yogyakarta, Indonesia",
+        "copyright": "Hak Cipta © {year} Semua hak dilindungi.",
+        "madeWith": "Dibuat dengan"
+    }
+}

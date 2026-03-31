@@ -1,0 +1,713 @@
+{
+    "login": {
+        "welcome": "Bem-vindo de volta",
+        "subtitle": "Faça login na sua conta",
+        "email": "E-mail",
+        "password": "Senha",
+        "forgotPassword": "Esqueceu a senha?",
+        "loginButton": "Entrar",
+        "loggingIn": "Entrando...",
+        "newHere": "Novo por aqui?",
+        "createAccount": "Crie sua conta e comece a comprar hoje!",
+        "createAccountButton": "Criar uma conta",
+        "backToDashboard": "Voltar ao painel",
+        "fillAllFields": "Por favor, preencha todos os campos.",
+        "success": "Login realizado com sucesso",
+        "failed": "Falha no login. Verifique o e-mail e a senha."
+    },
+    "register": {
+        "title": "Criar Conta",
+        "subtitle": "Junte-se e tenha acesso a ofertas exclusivas",
+        "name": "Nome completo",
+        "email": "E-mail",
+        "phone": "Número de telefone",
+        "birthdate": "Data de nascimento",
+        "gender": "Gênero",
+        "language": "Preferência de idioma",
+        "password": "Senha",
+        "confirmPassword": "Confirmar senha",
+        "signUpButton": "Registrar",
+        "processing": "Processando...",
+        "alreadyMember": "Já é membro?",
+        "loginToContinue": "Faça login para continuar comprando conosco.",
+        "continueToLogin": "Continuar para login",
+        "backToDashboard": "Voltar ao painel",
+        "fillAllFields": "Por favor, preencha todos os campos.",
+        "passwordsNotMatch": "As senhas não coincidem.",
+        "success": "Registro realizado com sucesso. Verifique seu e-mail para validar sua conta.",
+        "failed": "Falha no registro",
+        "unexpectedError": "Algo deu errado. Tente novamente ou use outro e-mail."
+    },
+    "forgotPassword": {
+        "title": "Redefinir sua senha",
+        "description": "Digite seu e-mail e enviaremos um link para redefinir sua senha.",
+        "emailPlaceholder": "Digite seu e-mail",
+        "sendButton": "Enviar link",
+        "sending": "Enviando...",
+        "invalidEmail": "Por favor, insira um e-mail válido.",
+        "successMessage": "Se este e-mail estiver registrado, um link de redefinição foi enviado."
+    },
+    "resetPassword": {
+        "checkingLink": "Verificando seu link de redefinição...",
+        "tokenInvalid": "Token inválido ou expirado. Redirecionando para login.",
+        "tokenInvalidTitle": "Link inválido ou expirado",
+        "redirecting": "Redirecionando para login...",
+        "title": "Redefinir sua senha",
+        "description": "Digite sua nova senha abaixo.",
+        "passwordPlaceholder": "Digite uma senha forte",
+        "confirmPasswordPlaceholder": "Digite novamente sua senha",
+        "resetButton": "Redefinir senha",
+        "resetting": "Redefinindo...",
+        "passwordsNotMatch": "As senhas não coincidem",
+        "missingToken": "Token inválido ou ausente.",
+        "resetSuccessToast": "Senha redefinida com sucesso! Redirecionando para login.",
+        "resetSuccessTitle": "Senha redefinida com sucesso",
+        "resetFailed": "Falha ao redefinir a senha. Tente novamente."
+    },
+    "verify": {
+        "verifying": "Verificando sua conta...",
+        "successTitle": "Verificação bem-sucedida",
+        "successMessage": "Seu e-mail foi verificado com sucesso!",
+        "gotoLogin": "Ir para login",
+        "errorTitle": "Falha na verificação",
+        "errorMessage": "O link de verificação é inválido ou expirou.",
+        "gotoRegister": "Voltar para registro"
+    },
+    "home": {
+        "navbar": {
+            "products": "Produtos",
+            "categories": "Categorias",
+            "brands": "Marcas",
+            "faqs": "Perguntas frequentes",
+            "emailSupport": "Suporte por e-mail",
+            "supportEmailUrl": "mailto:articlehub@gmail.com?subject=Solicitação de suporte&body=Olá, preciso de ajuda com..."
+        },
+        "banner": {
+            "badge": "🎉 Ganhe 10% de desconto na sua primeira compra",
+            "title": "Alimentos frescos entregues a preços incríveis",
+            "description": "Aproveite as melhores ofertas em alimentos de alta qualidade, entregues na sua porta. Compre agora e economize 10% na sua primeira compra!",
+            "cta": "Compre agora e economize 10% →",
+            "imageAlt": "Herói da entrega"
+        },
+        "categories": {
+            "title": "Compre por categorias",
+            "subtitle": "Explore uma coleção selecionada de produtos de qualidade, feitos para você.",
+            "viewAll": "Ver todas as categorias",
+            "scrollLeft": "Rolar para esquerda",
+            "scrollRight": "Rolar para direita",
+            "bread": {
+                "title": "Pães & Padaria",
+                "subtitle": "Recém assados"
+            },
+            "beverages": {
+                "title": "Bebidas",
+                "subtitle": "Bebidas refrescantes"
+            },
+            "instantFood": {
+                "title": "Comida instantânea",
+                "subtitle": "Refeições rápidas"
+            },
+            "snacks": {
+                "title": "Lanches",
+                "subtitle": "Se presenteie"
+            },
+            "homeEssentials": {
+                "title": "Itens para casa",
+                "subtitle": "Essenciais do dia a dia"
+            },
+            "personalCare": {
+                "title": "Cuidados pessoais",
+                "subtitle": "Sinta-se fresco"
+            },
+            "dairyProducts": {
+                "title": "Laticínios",
+                "subtitle": "Leite & queijo"
+            }
+        },
+        "products": {
+            "title": "Produto recomendado",
+            "subtitle": "Explore nossas melhores opções de produtos de alta qualidade para você",
+            "viewAll": "Ver todos os produtos"
+        },
+        "brands": {
+            "title": "Compre por marcas",
+            "subtitle": "Descubra as melhores marcas e compre produtos confiáveis.",
+            "viewAll": "Ver todas as marcas"
+        },
+        "faq": {
+            "items": [
+                {
+                    "question": "Produtos orgânicos estão disponíveis?",
+                    "answer": "Sim, há várias opções de frutas e verduras orgânicas identificadas nas categorias de produtos."
+                },
+                {
+                    "question": "Como fazer um pedido?",
+                    "answer": "Os pedidos podem ser feitos facilmente e rapidamente pelo site ou aplicativo."
+                },
+                {
+                    "question": "Existe um valor mínimo para entrega?",
+                    "answer": "Sim, o valor mínimo para entrega é de Rp 200.000."
+                },
+                {
+                    "question": "Quanto tempo leva a entrega?",
+                    "answer": "O tempo de entrega depende da localização, normalmente de 1 a 3 dias úteis."
+                }
+            ]
+        }
+    },
+    "brands": {
+        "breadcrumb": {
+            "dashboard": "Painel",
+            "brands": "Marcas"
+        },
+        "title": "Todas as marcas",
+        "subtitle": "Explore nossa seleção de marcas de alta qualidade, feitas para você.",
+        "notfound": {
+            "title": "Ops! Nada aqui",
+            "description": "Não há marcas que correspondam à sua pesquisa. Tente alterar os filtros ou buscar outra coisa."
+        },
+        "sort": {
+            "az": "A-Z",
+            "za": "Z-A"
+        },
+        "filter": {
+            "sortLabel": "Ordenar",
+            "searchPlaceholder": "Buscar marca..."
+        }
+    },
+    "categories": {
+        "breadcrumb": {
+            "dashboard": "Painel",
+            "categories": "Categorias"
+        },
+        "title": "Todas as categorias",
+        "subtitle": "Explore diversas categorias para encontrar os produtos que procura. De eletrônicos a moda, temos tudo!",
+        "tooltip": "Clique para ver produtos desta categoria"
+    },
+    "orders": {
+        "breadcrumb": {
+            "dashboard": "Painel",
+            "orders": "Pedidos"
+        },
+        "timeline": {
+            "updatedBy": "Atualizado por {name}"
+        },
+        "title": "Seus pedidos",
+        "subtitle": "Confira os detalhes das suas últimas compras. Acompanhe a entrega, veja os comprovantes e fique por dentro do status do pedido.",
+        "tabs": {
+            "pending": "Pendente",
+            "paid": "Pago",
+            "shipping": "Em entrega",
+            "completed": "Concluído",
+            "canceled": "Cancelado",
+            "processing": "Em processamento"
+        },
+        "statusMessages": {
+            "PENDING": {
+                "title": "Nenhum pedido pendente",
+                "description": "Você não tem pedidos aguardando confirmação de pagamento."
+            },
+            "PAID": {
+                "title": "Nenhum pedido pago",
+                "description": "Você ainda não fez nenhum pagamento."
+            },
+            "SHIPPED": {
+                "title": "Nenhum pedido em entrega",
+                "description": "Você não tem pedidos em entrega no momento."
+            },
+            "COMPLETED": {
+                "title": "Nenhum pedido concluído",
+                "description": "Você ainda não concluiu nenhum pedido."
+            },
+            "CANCELLED": {
+                "title": "Nenhum pedido cancelado",
+                "description": "Você não cancelou nenhum pedido."
+            },
+            "PROCESSING": {
+                "title": "Nenhum pedido em processamento",
+                "description": "Você não tem pedidos sendo preparados no momento."
+            }
+        },
+        "item": {
+            "priceLabel": {
+                "retail": "Preço de varejo",
+                "wholesale": "Preço de atacado",
+                "default": "Preço"
+            },
+            "subtotal": "Subtotal",
+            "delete": "Remover produto",
+            "unnamed": "Produto sem nome"
+        }
+    },
+    "orderDetail": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Painel",
+                "orders": "Pedidos"
+            },
+            "title": "Detalhes do seu pedido",
+            "subtitle": "Veja o resumo do pedido, status do pagamento e informações da entrega abaixo."
+        },
+        "info": {
+            "title": "Informações do pedido",
+            "orderNumber": "Número do pedido",
+            "orderDate": "Data do pedido",
+            "lastUpdated": "Última atualização",
+            "customerName": "Nome do cliente"
+        },
+        "history": {
+            "title": "Histórico do pedido",
+            "completed": "Pedido concluído com sucesso.",
+            "shipped": "Pedido enviado.",
+            "paid": "Pagamento confirmado.",
+            "pending": "Pedido criado. Aguardando pagamento.",
+            "cancelled": "Pedido cancelado.",
+            "paymentProofSubmitted": "Comprovante de pagamento enviado e aguardando verificação.",
+            "processing": "O pedido está sendo preparado.",
+            "readyForPickup": "O pedido está pronto para retirada.",
+            "onDelivery": "O pedido está a caminho.",
+            "delivered": "O pedido foi entregue.",
+            "deliveryFailed": "A entrega falhou."
+        },
+        "summary": {
+            "title": "Resumo do pedido",
+            "totalPrice": "Preço total",
+            "deliveryFee": "Taxa de entrega",
+            "couponDiscount": "Desconto de cupom",
+            "tax": "Imposto",
+            "total": "Total",
+            "orderAgain": "Comprar novamente",
+            "leaveReview": "Deixar avaliação",
+            "updateReview": "Atualizar avaliação",
+            "completePayment": "Concluir pagamento"
+        },
+        "modal": {
+            "reorderTitle": "Recomprar itens",
+            "reorderMessage": "Recomprar esses itens irá substituir tudo no seu carrinho. Tem certeza que deseja continuar?",
+            "reorderConfirmButton": "Recomprar"
+        },
+        "payment": {
+            "title": "Informações de pagamento",
+            "method": {
+                "cod": "Pagamento na entrega",
+                "bankTransfer": "Transferência bancária",
+                "qris": "QRIS"
+            },
+            "changeInfo": "* Você pode alterar o método de pagamento apenas uma vez a cada 5 minutos, com no máximo 3 alterações no total.",
+            "waitInfo": "* Você poderá alterar o método de pagamento novamente em {time}.",
+            "limitInfo": "* Você não pode mais alterar o método de pagamento, pois ele já foi atualizado 3 vezes.",
+            "confirmTitle": "Confirmar alteração do método de pagamento",
+            "confirmMessage": "Tem certeza que deseja alterar o método de pagamento?",
+            "confirmButton": "Confirmar",
+            "cancelledTitle": "Pagamento cancelado",
+            "cancelledDesc": "Você não pode mais alterar o método de pagamento.",
+            "pendingConfirmation": "Seu pagamento foi recebido e está aguardando confirmação do administrador.",
+            "confirmed": "Pagamento confirmado. Seu pedido está sendo preparado.",
+            "rejected": "Este pagamento foi rejeitado porque o comprovante enviado não pôde ser verificado ou foi considerado inválido.",
+            "posPaid": "Este pedido foi marcado como pago, mas não possui registro de transação pois foi processado pelo sistema POS.",
+            "transactionId": "ID da transação",
+            "toast": {
+                "success": "Método de pagamento atualizado com sucesso.",
+                "error": "Falha ao atualizar o método de pagamento."
+            }
+        },
+        "toast": {
+            "reorderSuccess": "Produto recomprado! Veja seu carrinho para conferir.",
+            "reorderFailed": "Falha ao recomprar!"
+        }
+    },
+    "products": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Painel",
+                "products": "Produtos"
+            },
+            "title": "Todos os produtos",
+            "subtitle": "Explore nossa ampla seleção de produtos de qualidade, feitos para você.",
+            "searching": "Buscando produtos com nome",
+            "clearSearch": "Limpar busca",
+            "notfound": {
+                "title": "Ops! Nada aqui",
+                "description": "Não há produtos que correspondam à sua busca. Tente alterar os filtros ou buscar outra coisa."
+            }
+        },
+        "filter": {
+            "category": "Categoria",
+            "brand": "Marca",
+            "priceRange": {
+                "label": "Faixa de preço",
+                "under-10000": "Menos de Rp 10.000",
+                "10000-50000": "Rp 10.000 - Rp 50.000",
+                "50000-100000": "Rp 50.000 - Rp 100.000",
+                "above-100000": "Mais de Rp 100.000"
+            },
+            "sort": {
+                "label": "Ordenar",
+                "DESC": "Mais recente",
+                "ASC": "Mais antigo"
+            },
+            "all": "Todos"
+        },
+        "detail": {
+            "breadcrumb": {
+                "dashboard": "Painel",
+                "products": "Produtos"
+            },
+            "imageAlt": "Imagem do produto",
+            "off": "Desconto",
+            "stockInfo": "Restam {remaining} itens",
+            "totalPrice": "Preço total:"
+        },
+        "button": {
+            "addCart": "Adicionar ao carrinho",
+            "adding": "Adicionando...",
+            "addCartSuccess": "Produto adicionado ao carrinho com sucesso!",
+            "addCartFail": "Falha ao adicionar produto ao carrinho.",
+            "buyNow": "Comprar agora",
+            "loginRequired": "Faça login para continuar",
+            "loginRequiredMsg": "Para continuar, faça login na sua conta. É rápido.",
+            "login": "Entrar"
+        },
+        "review": {
+            "title": "Veja o que outros estão dizendo",
+            "subtitle": "Descubra experiências reais e opiniões honestas de nossos clientes.",
+            "filter": {
+                "title": "Filtrar avaliações",
+                "reset": "Redefinir filtro",
+                "review": "Avaliação",
+                "withMedia": "Com avaliação",
+                "rating": "Nota"
+            },
+            "ratingCount": "avaliações",
+            "satisfactionLabel": {
+                "noRating": "Ainda sem avaliações",
+                "poor": "Qualidade ruim",
+                "below": "Abaixo do esperado",
+                "average": "Experiência média",
+                "good": "Bom produto",
+                "excellent": "Produto excelente"
+            }
+        }
+    },
+    "profile": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "Painel",
+                "profile": "Perfil"
+            },
+            "title": "Meu perfil",
+            "subtitle": "Veja e atualize suas informações pessoais para manter sua conta segura e correta."
+        },
+        "avatar": {
+            "alt": "Avatar do usuário",
+            "upload": "Enviar avatar",
+            "updating": "Atualizando..."
+        },
+        "form": {
+            "general": "Configurações gerais",
+            "personal": "Dados pessoais",
+            "language": "Preferência de idioma",
+            "languagePlaceholder": "Selecione o idioma",
+            "name": "Nome completo",
+            "namePlaceholder": "Seu nome",
+            "email": "E-mail",
+            "emailPlaceholder": "seuemail@exemplo.com",
+            "phone": "Número de telefone",
+            "phonePlaceholder": "81234567890",
+            "address": "Endereço",
+            "addressPlaceholder": "Digite seu endereço",
+            "birthDate": "Data de nascimento",
+            "gender": "Gênero",
+            "genderPlaceholder": "Selecione o gênero",
+            "gender_male": "Masculino",
+            "gender_female": "Feminino",
+            "gender_other": "Outro"
+        },
+        "button": {
+            "save": "Salvar alterações",
+            "saving": "Salvando...",
+            "updateSuccess": "Perfil atualizado com sucesso.",
+            "updateFail": "Falha ao atualizar o perfil.",
+            "avatarSuccess": "Avatar atualizado com sucesso.",
+            "avatarFail": "Falha ao enviar avatar."
+        },
+        "address": {
+            "title": "Meus Endereços",
+            "subtitle": "Gerencie seus endereços de entrega",
+            "addNew": "Adicionar Novo Endereço",
+            "edit": "Editar",
+            "delete": "Excluir",
+            "setDefault": "Definir como Padrão",
+            "default": "Padrão",
+            "empty": "Nenhum endereço salvo",
+            "emptyDesc": "Adicione um endereço de entrega para checkout mais rápido.",
+            "label": "Rótulo do Endereço",
+            "labelPlaceholder": "Ex: Casa, Escritório, Apartamento",
+            "recipientName": "Nome do Destinatário",
+            "recipientNamePlaceholder": "Nome completo do destinatário",
+            "phone": "Número de Telefone",
+            "phonePlaceholder": "08xxxxxxxxxx",
+            "address": "Detalhes do Endereço",
+            "addressPlaceholder": "Nome da rua, número, bairro...",
+            "selectLocation": "Selecionar Local no Mapa",
+            "locationRequired": "O local deve ser selecionado no mapa",
+            "saveAddress": "Salvar Endereço",
+            "saving": "Salvando...",
+            "addSuccess": "Endereço adicionado com sucesso",
+            "addFail": "Falha ao adicionar endereço",
+            "updateSuccess": "Endereço atualizado com sucesso",
+            "updateFail": "Falha ao atualizar endereço",
+            "deleteSuccess": "Endereço excluído com sucesso",
+            "deleteFail": "Falha ao excluir endereço",
+            "deleteConfirm": "Tem certeza de que deseja excluir este endereço?",
+            "defaultSuccess": "Endereço padrão atualizado",
+            "defaultFail": "Falha ao definir endereço padrão",
+            "maxReached": "Máximo de 5 endereços atingido",
+            "verifyLocation": "Verificar com Localização Atual",
+            "verifying": "Verificando...",
+            "locationMatch": "A localização corresponde à sua posição atual",
+            "locationMismatch": "A localização não corresponde à sua posição atual (distância: {distance} km)",
+            "editTitle": "Editar Endereço",
+            "addTitle": "Adicionar Novo Endereço"
+        }
+    },
+    "loading": {
+        "title": "Aguarde, carregando...",
+        "desc": "Estamos preparando o melhor conteúdo para você. Esse processo pode levar alguns segundos. Obrigado pela sua paciência!"
+    },
+    "notFound": {
+        "imageAlt": "Não encontrado",
+        "title": "Ops! A página que você procura não foi encontrada.",
+        "desc": "Parece que a página que você tentou acessar não existe ou foi movida. Verifique a URL ou volte para a página inicial.",
+        "backToDashboard": "Voltar ao painel"
+    },
+    "header": {
+        "logoAlt": "Logo da loja",
+        "shipFromLabel": "Enviado de",
+        "shipFromCity": "Yogyakarta"
+    },
+    "button": {
+        "login": "Entrar",
+        "register": "Registrar",
+        "cart": "Carrinho",
+        "profile": "Perfil"
+    },
+    "searchBar": {
+        "placeholder": "Busque produtos, categorias ou marcas",
+        "inputLabel": "Campo de pesquisa",
+        "search": "Buscar",
+        "clear": "Limpar busca"
+    },
+    "searchModal": {
+        "products": "Produtos",
+        "brands": "Marcas",
+        "categories": "Categorias"
+    },
+    "profileMenu": {
+        "profile": "Perfil",
+        "orders": "Lista de pedidos",
+        "logout": "Sair",
+        "logoutSuccess": "Logout realizado com sucesso"
+    },
+    "cart": {
+        "title": "Carrinho de compras",
+        "emptyTitle": "Seu carrinho está vazio",
+        "emptyDesc": "Explore produtos incríveis e adicione ao seu carrinho!",
+        "browseProducts": "Ver produtos",
+        "cartEmpty": "Seu carrinho está vazio.",
+        "checkoutSuccess": "Compra realizada com sucesso!",
+        "checkoutFailed": "Falha na compra.",
+        "updateFailed": "Falha ao atualizar o carrinho.",
+        "deleteFailed": "Falha ao remover do carrinho.",
+        "exceedsStock": "A quantidade excede o estoque disponível"
+    },
+    "cartItem": {
+        "retail": "Preço de varejo",
+        "wholesale": "Preço de atacado",
+        "price": "Preço",
+        "productImage": "Imagem do produto",
+        "unnamed": "Produto sem nome",
+        "subtotal": "Subtotal",
+        "delete": "Excluir",
+        "decrease": "Diminuir quantidade",
+        "increase": "Aumentar quantidade",
+        "seeAll": "Ver todos ({count})"
+    },
+    "cartPayment": {
+        "title": "Detalhes do pagamento",
+        "methodLabel": "Método de pagamento",
+        "cod": "Pagamento na entrega",
+        "bank": "Banco",
+        "qris": "QRIS",
+        "noteLabel": "Mensagem",
+        "notePlaceholder": "Deixe uma mensagem para o vendedor",
+        "originalPrice": "Preço original",
+        "discount": "Desconto",
+        "total": "Total",
+        "checkout": "Finalizar compra",
+        "processing": "Processando...",
+        "deliveryFee": "Taxa de entrega",
+        "free": "Grátis"
+    },
+    "orderList": {
+        "hide": "Ocultar",
+        "seeAll": "Ver todos ({count})",
+        "total": "Total",
+        "editReview": "Editar avaliação",
+        "writeReview": "Escrever avaliação",
+        "details": "Detalhes"
+    },
+    "orderStatus": {
+        "pending": "Aguardando pagamento",
+        "paid": "Pago",
+        "shipped": "Enviado",
+        "completed": "Concluído",
+        "cancelled": "Cancelado",
+        "verifying": "Verificando pagamento",
+        "processing": "Em processamento",
+        "readyForPickup": "Pronto para retirada",
+        "onDelivery": "Em entrega",
+        "delivered": "Entregue",
+        "deliveryFailed": "Entrega falhou"
+    },
+    "reviewModal": {
+        "updateTitle": "Atualizar avaliação",
+        "reviewTitle": "Avaliação do pedido",
+        "selectProduct": "Selecionar produto",
+        "selectProductPlaceholder": "Selecione um produto",
+        "productImage": "Imagem do produto",
+        "updateRating": "Atualize sua nota para este produto",
+        "rateProduct": "Como você avaliaria este produto?",
+        "review": "Avaliação",
+        "reviewPlaceholder": "Escreva sua avaliação do produto...",
+        "shareProfile": "Compartilhar meu perfil com esta avaliação",
+        "updateBtn": "Atualizar avaliação",
+        "submitBtn": "Enviar avaliação",
+        "updating": "Atualizando...",
+        "submitting": "Enviando...",
+        "updateSuccess": "Avaliação atualizada com sucesso",
+        "updateFailed": "Falha ao atualizar avaliação",
+        "addSuccess": "Avaliação adicionada com sucesso",
+        "addFailed": "Falha ao adicionar avaliação"
+    },
+    "orderFlow": {
+        "waitingPayment": "Aguardando pagamento",
+        "verifyingPayment": "Verificando pagamento",
+        "preparingOrder": "Preparando pedido",
+        "completed": "Pedido concluído",
+        "cancelled": "Pedido cancelado",
+        "readyForPickup": "Pronto para retirada",
+        "onDelivery": "Em entrega",
+        "delivered": "Entregue",
+        "deliveryFailed": "Entrega falhou"
+    },
+    "confirmModal": {
+        "title": "Confirmação",
+        "message": "Tem certeza que deseja continuar?",
+        "confirmButton": "Sim, alterar",
+        "processing": "Processando..."
+    },
+    "paymentProof": {
+        "qrisTitle": "Pagamento via QRIS",
+        "bankTitle": "Transferência bancária",
+        "qrisAlt": "Código QRIS",
+        "accountNumber": "Número da conta",
+        "accountName": "Nome da conta",
+        "uploadLabel": "Enviar comprovante de pagamento",
+        "cancel": "Cancelar",
+        "submit": "Enviar pagamento",
+        "uploading": "Enviando...",
+        "fileRequired": "Arquivo é obrigatório",
+        "success": "Pagamento enviado com sucesso!",
+        "failed": "Falha ao enviar o pagamento. Tente novamente.",
+        "noBankAccount": "Nenhuma conta bancária disponível."
+    },
+    "feedback": {
+        "state": {
+            "loadingAlt": "Carregando...",
+            "errorAlt": "Ilustração de erro",
+            "errorTitle": "Algo deu errado",
+            "errorDesc": "Ocorreu um erro inesperado. Tente novamente mais tarde ou contate o suporte se o problema persistir."
+        },
+        "notFound": {
+            "alt": "Dados não encontrados",
+            "title": "Dados não encontrados",
+            "desc": "Não encontramos dados para exibir. Tente novamente mais tarde ou volte para a página inicial."
+        },
+        "errorPage": {
+            "title": "Ops! Algo deu errado",
+            "desc": "Desculpe, ocorreu um erro ao carregar a página. Tente recarregar para continuar.",
+            "reload": "Recarregar agora"
+        }
+    },
+    "registerSuccess": {
+        "title": "Registro realizado com sucesso",
+        "desc": "Enviamos um link de verificação para seu e-mail. Verifique sua caixa de entrada ou spam para ativar sua conta.",
+        "login": "Continuar para login"
+    },
+    "groceryOffer": {
+        "regularPrice": "Comprar pelo preço regular",
+        "bulkTitle": "Compre {qty} ou mais",
+        "savePercent": "Economize {percent}%",
+        "bulkBenefit": {
+            "discount": "Economize mais com descontos maiores",
+            "points": "Ganhe pontos em cada compra",
+            "deals": "Ofertas exclusivas para membros"
+        },
+        "regularBenefit": {
+            "noDiscount": "Nenhum desconto adicional disponível",
+            "noPoints": "Nenhum ponto de recompensa disponível",
+            "noDeals": "Nenhuma oferta exclusiva para membros"
+        },
+        "discountLabel": "(Desconto de produto de {percent}%)",
+        "bulkDiscountLabel": "(Desconto por volume de {percent}%)"
+    },
+    "buyNow": {
+        "title": "Comprar agora",
+        "success": "Compra realizada com sucesso!",
+        "failed": "Falha na compra.",
+        "exceedStock": "Quantidade excede o estoque disponível.",
+        "minQuantity": "Quantidade mínima deve ser 1."
+    },
+    "brandCard": {
+        "tooltip": "Clique para ver produtos desta marca"
+    },
+    "reviewView": {
+        "notFoundTitle": "Ainda sem avaliações",
+        "notFoundDesc": "Compre este produto e seja o primeiro a compartilhar sua experiência!"
+    },
+    "reviewCard": {
+        "report": "Reportar esta avaliação",
+        "reported": "Avaliação reportada!",
+        "edited": "(Editado)"
+    },
+    "delivery": {
+        "orderType": "Tipo de Pedido",
+        "pickup": "Retirada",
+        "delivery": "Entrega",
+        "phone": "Número de Telefone",
+        "address": "Endereço de Entrega",
+        "addressPlaceholder": "Ex: Rua das Rosas, 10, 01000-000",
+        "deliveryNotes": "Observações para o Entregador",
+        "deliveryNotesPlaceholder": "Ex: Casa com cerca preta, ao lado da mesquita",
+        "selectLocation": "Selecione sua Localização",
+        "useMyLocation": "Usar Minha Localização",
+        "detecting": "Detectando localização...",
+        "tapToSelect": "Toque no mapa para selecionar o local, ou arraste o marcador",
+        "distanceToStore": "Distância até a Loja",
+        "tooFar": "Sua localização está fora da área de entrega (máx. {radius} km)",
+        "minPurchaseNotMet": "Compra mínima para entrega: {amount}",
+        "remaining": "Faltam {amount}",
+        "eligible": "Sua localização é elegível para entrega gratuita!",
+        "geolocationNotSupported": "Geolocalização não é suportada pelo seu navegador",
+        "geolocationDenied": "Acesso à localização negado. Ative a localização nas configurações do navegador.",
+        "selectSavedAddress": "Selecionar Endereço Salvo",
+        "selectAddressPlaceholder": "Escolher endereço de entrega...",
+        "noSavedAddress": "Nenhum endereço salvo.",
+        "setupAddressFirst": "Configure o endereço no Perfil primeiro",
+        "goToProfile": "Ir para Perfil",
+        "deliveryInfo": "Informações de Entrega",
+        "deliveryProof": "Comprovante de Entrega",
+        "deliveredAt": "Entregue em"
+    }
+}

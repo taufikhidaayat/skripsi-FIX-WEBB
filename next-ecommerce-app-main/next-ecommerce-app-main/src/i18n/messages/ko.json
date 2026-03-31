@@ -1,0 +1,713 @@
+{
+    "login": {
+        "welcome": "다시 오신 것을 환영합니다",
+        "subtitle": "계정에 로그인하세요",
+        "email": "이메일",
+        "password": "비밀번호",
+        "forgotPassword": "비밀번호를 잊으셨나요?",
+        "loginButton": "로그인",
+        "loggingIn": "로그인 중...",
+        "newHere": "처음이신가요?",
+        "createAccount": "계정을 만들고 오늘 바로 쇼핑을 시작하세요!",
+        "createAccountButton": "계정 만들기",
+        "backToDashboard": "대시보드로 돌아가기",
+        "fillAllFields": "모든 필드를 입력해주세요.",
+        "success": "로그인 성공",
+        "failed": "로그인 실패. 이메일과 비밀번호를 확인하세요."
+    },
+    "register": {
+        "title": "계정 만들기",
+        "subtitle": "가입하고 독점 혜택을 누리세요",
+        "name": "이름",
+        "email": "이메일",
+        "phone": "전화번호",
+        "birthdate": "생년월일",
+        "gender": "성별",
+        "language": "언어 설정",
+        "password": "비밀번호",
+        "confirmPassword": "비밀번호 확인",
+        "signUpButton": "가입하기",
+        "processing": "처리 중...",
+        "alreadyMember": "이미 회원이신가요?",
+        "loginToContinue": "계속 쇼핑하려면 로그인하세요.",
+        "continueToLogin": "로그인으로 이동",
+        "backToDashboard": "대시보드로 돌아가기",
+        "fillAllFields": "모든 필드를 입력해주세요.",
+        "passwordsNotMatch": "비밀번호가 일치하지 않습니다.",
+        "success": "가입 성공. 이메일을 확인하여 계정을 인증해주세요.",
+        "failed": "가입 실패",
+        "unexpectedError": "문제가 발생했습니다. 다시 시도하거나 다른 이메일을 사용하세요."
+    },
+    "forgotPassword": {
+        "title": "비밀번호 재설정",
+        "description": "이메일 주소를 입력하시면 비밀번호 재설정 링크를 보내드립니다.",
+        "emailPlaceholder": "이메일 입력",
+        "sendButton": "재설정 링크 보내기",
+        "sending": "발송 중...",
+        "invalidEmail": "유효한 이메일 주소를 입력하세요.",
+        "successMessage": "해당 이메일이 등록되어 있다면, 재설정 링크가 발송되었습니다."
+    },
+    "resetPassword": {
+        "checkingLink": "재설정 링크 확인 중...",
+        "tokenInvalid": "토큰이 잘못되었거나 만료되었습니다. 로그인으로 이동합니다.",
+        "tokenInvalidTitle": "링크가 잘못되었거나 만료됨",
+        "redirecting": "로그인으로 이동 중...",
+        "title": "비밀번호 재설정",
+        "description": "새 비밀번호를 입력하세요.",
+        "passwordPlaceholder": "강력한 비밀번호를 입력하세요",
+        "confirmPasswordPlaceholder": "비밀번호를 다시 입력하세요",
+        "resetButton": "비밀번호 재설정",
+        "resetting": "재설정 중...",
+        "passwordsNotMatch": "비밀번호가 일치하지 않습니다",
+        "missingToken": "토큰이 잘못되었거나 누락되었습니다.",
+        "resetSuccessToast": "비밀번호가 성공적으로 재설정되었습니다! 로그인으로 이동합니다.",
+        "resetSuccessTitle": "비밀번호 재설정 성공",
+        "resetFailed": "비밀번호 재설정 실패. 다시 시도하세요."
+    },
+    "verify": {
+        "verifying": "계정 인증 중...",
+        "successTitle": "인증 성공",
+        "successMessage": "이메일이 성공적으로 인증되었습니다!",
+        "gotoLogin": "로그인으로 이동",
+        "errorTitle": "인증 실패",
+        "errorMessage": "인증 링크가 잘못되었거나 만료되었습니다.",
+        "gotoRegister": "회원가입으로 돌아가기"
+    },
+    "home": {
+        "navbar": {
+            "products": "상품",
+            "categories": "카테고리",
+            "brands": "브랜드",
+            "faqs": "자주 묻는 질문",
+            "emailSupport": "이메일 지원",
+            "supportEmailUrl": "mailto:articlehub@gmail.com?subject=지원 요청&body=안녕하세요, 도움을 요청합니다..."
+        },
+        "banner": {
+            "badge": "🎉 첫 주문 10% 할인",
+            "title": "신선한 식료품, 놀라운 가격에 배달",
+            "description": "최고 품질의 식료품을 최고의 가격에, 집 앞까지 배달합니다. 지금 쇼핑하고 첫 주문 10% 할인 혜택을 받아보세요!",
+            "cta": "지금 쇼핑하고 10% 할인받기 →",
+            "imageAlt": "배달 영웅"
+        },
+        "categories": {
+            "title": "카테고리별 쇼핑",
+            "subtitle": "당신의 필요에 맞춘 고품질 상품 모음집을 둘러보세요.",
+            "viewAll": "모든 카테고리 보기",
+            "scrollLeft": "왼쪽으로 스크롤",
+            "scrollRight": "오른쪽으로 스크롤",
+            "bread": {
+                "title": "빵 & 베이커리",
+                "subtitle": "갓 구운 빵"
+            },
+            "beverages": {
+                "title": "음료",
+                "subtitle": "상쾌한 음료"
+            },
+            "instantFood": {
+                "title": "즉석식품",
+                "subtitle": "간편한 식사"
+            },
+            "snacks": {
+                "title": "간식",
+                "subtitle": "스스로에게 선물하세요"
+            },
+            "homeEssentials": {
+                "title": "생활용품",
+                "subtitle": "일상 필수품"
+            },
+            "personalCare": {
+                "title": "개인 관리",
+                "subtitle": "상쾌함을 느껴보세요"
+            },
+            "dairyProducts": {
+                "title": "유제품",
+                "subtitle": "우유 & 치즈"
+            }
+        },
+        "products": {
+            "title": "추천 상품",
+            "subtitle": "당신을 위한 엄선된 고품질 상품을 만나보세요",
+            "viewAll": "모든 상품 보기"
+        },
+        "brands": {
+            "title": "브랜드별 쇼핑",
+            "subtitle": "신뢰할 수 있는 브랜드의 최고의 상품을 만나보세요.",
+            "viewAll": "모든 브랜드 보기"
+        },
+        "faq": {
+            "items": [
+                {
+                    "question": "유기농 제품이 있나요?",
+                    "answer": "네, 다양한 유기농 과일과 채소가 상품 카테고리에 표시되어 있습니다."
+                },
+                {
+                    "question": "주문은 어떻게 하나요?",
+                    "answer": "웹사이트 또는 앱을 통해 쉽고 빠르게 주문할 수 있습니다."
+                },
+                {
+                    "question": "배달을 위한 최소 구매 금액이 있나요?",
+                    "answer": "네, 배달 서비스의 최소 구매 금액은 Rp 200,000입니다."
+                },
+                {
+                    "question": "배달은 얼마나 걸리나요?",
+                    "answer": "배달 시간은 위치에 따라 다르며, 일반적으로 1~3영업일 이내에 배송됩니다."
+                }
+            ]
+        }
+    },
+    "brands": {
+        "breadcrumb": {
+            "dashboard": "대시보드",
+            "brands": "브랜드"
+        },
+        "title": "전체 브랜드",
+        "subtitle": "모든 필요를 충족시키는 고품질 브랜드를 만나보세요.",
+        "notfound": {
+            "title": "앗! 아무것도 없습니다",
+            "description": "검색과 일치하는 브랜드가 없습니다. 필터를 변경하거나 다른 것을 검색해보세요."
+        },
+        "sort": {
+            "az": "A-Z",
+            "za": "Z-A"
+        },
+        "filter": {
+            "sortLabel": "정렬",
+            "searchPlaceholder": "브랜드 검색..."
+        }
+    },
+    "categories": {
+        "breadcrumb": {
+            "dashboard": "대시보드",
+            "categories": "카테고리"
+        },
+        "title": "전체 카테고리",
+        "subtitle": "전자제품부터 패션까지 원하는 상품을 다양한 카테고리에서 찾아보세요. 모두 준비되어 있습니다!",
+        "tooltip": "이 카테고리의 상품을 보려면 클릭하세요"
+    },
+    "orders": {
+        "breadcrumb": {
+            "dashboard": "대시보드",
+            "orders": "주문"
+        },
+        "timeline": {
+            "updatedBy": "{name}님이 업데이트함"
+        },
+        "title": "내 주문",
+        "subtitle": "최근 구매 내역을 확인하세요. 배송 추적, 영수증 확인, 주문 상태를 실시간으로 확인할 수 있습니다.",
+        "tabs": {
+            "pending": "대기 중",
+            "paid": "결제 완료",
+            "shipping": "배송 중",
+            "completed": "완료됨",
+            "canceled": "취소됨",
+            "processing": "처리 중"
+        },
+        "statusMessages": {
+            "PENDING": {
+                "title": "대기 중인 주문 없음",
+                "description": "결제 확인을 기다리는 주문이 없습니다."
+            },
+            "PAID": {
+                "title": "결제 완료 주문 없음",
+                "description": "아직 결제한 주문이 없습니다."
+            },
+            "SHIPPED": {
+                "title": "배송 중인 주문 없음",
+                "description": "현재 배송 중인 주문이 없습니다."
+            },
+            "COMPLETED": {
+                "title": "완료된 주문 없음",
+                "description": "아직 완료된 주문이 없습니다."
+            },
+            "CANCELLED": {
+                "title": "취소된 주문 없음",
+                "description": "취소된 주문이 없습니다."
+            },
+            "PROCESSING": {
+                "title": "처리 중인 주문 없음",
+                "description": "현재 준비 중인 주문이 없습니다."
+            }
+        },
+        "item": {
+            "priceLabel": {
+                "retail": "소매가",
+                "wholesale": "도매가",
+                "default": "가격"
+            },
+            "subtotal": "소계",
+            "delete": "상품 제거",
+            "unnamed": "이름 없는 상품"
+        }
+    },
+    "orderDetail": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "대시보드",
+                "orders": "주문"
+            },
+            "title": "주문 상세",
+            "subtitle": "주문 요약, 결제 상태, 배송 정보를 아래에서 확인하세요."
+        },
+        "info": {
+            "title": "주문 정보",
+            "orderNumber": "주문 번호",
+            "orderDate": "주문 날짜",
+            "lastUpdated": "최종 업데이트",
+            "customerName": "고객명"
+        },
+        "history": {
+            "title": "주문 내역",
+            "completed": "주문이 성공적으로 완료되었습니다.",
+            "shipped": "주문이 배송되었습니다.",
+            "paid": "결제가 확인되었습니다.",
+            "pending": "주문이 생성되었습니다. 결제 대기 중입니다.",
+            "cancelled": "주문이 취소되었습니다.",
+            "paymentProofSubmitted": "결제 증빙이 제출되어 검증을 기다리고 있습니다.",
+            "processing": "주문이 준비 중입니다.",
+            "readyForPickup": "주문이 픽업 준비되었습니다.",
+            "onDelivery": "주문이 배달 중입니다.",
+            "delivered": "주문이 배달되었습니다.",
+            "deliveryFailed": "배달에 실패했습니다."
+        },
+        "summary": {
+            "title": "주문 요약",
+            "totalPrice": "총 가격",
+            "deliveryFee": "배송비",
+            "couponDiscount": "쿠폰 할인",
+            "tax": "세금",
+            "total": "총합",
+            "orderAgain": "다시 주문하기",
+            "leaveReview": "리뷰 남기기",
+            "updateReview": "리뷰 수정하기",
+            "completePayment": "결제 완료하기"
+        },
+        "modal": {
+            "reorderTitle": "상품 재주문",
+            "reorderMessage": "이 상품을 재주문하면 장바구니의 모든 상품이 대체됩니다. 계속하시겠습니까?",
+            "reorderConfirmButton": "재주문"
+        },
+        "payment": {
+            "title": "결제 정보",
+            "method": {
+                "cod": "현장 결제",
+                "bankTransfer": "계좌 이체",
+                "qris": "QRIS"
+            },
+            "changeInfo": "* 결제 방법은 5분에 한 번씩, 최대 3번만 변경할 수 있습니다.",
+            "waitInfo": "* {time} 후에 결제 방법을 다시 변경할 수 있습니다.",
+            "limitInfo": "* 결제 방법을 더 이상 변경할 수 없습니다. 이미 3번 변경되었습니다.",
+            "confirmTitle": "결제 방법 변경 확인",
+            "confirmMessage": "정말 결제 방법을 변경하시겠습니까?",
+            "confirmButton": "확인",
+            "cancelledTitle": "결제 취소됨",
+            "cancelledDesc": "더 이상 결제 방법을 변경할 수 없습니다.",
+            "pendingConfirmation": "결제가 접수되었으며 관리자 확인을 기다리고 있습니다.",
+            "confirmed": "결제 확인됨. 주문 준비 중입니다.",
+            "rejected": "제출된 결제 증빙이 확인되지 않았거나 유효하지 않아 결제가 거부되었습니다.",
+            "posPaid": "이 주문은 POS 시스템에서 처리되어 연결된 거래 기록이 없습니다.",
+            "transactionId": "거래 ID",
+            "toast": {
+                "success": "결제 방법이 성공적으로 변경되었습니다.",
+                "error": "결제 방법 변경에 실패했습니다."
+            }
+        },
+        "toast": {
+            "reorderSuccess": "상품이 재주문되었습니다! 장바구니에서 확인하세요.",
+            "reorderFailed": "재주문에 실패했습니다!"
+        }
+    },
+    "products": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "대시보드",
+                "products": "상품"
+            },
+            "title": "전체 상품",
+            "subtitle": "모든 필요를 충족시키는 고품질 상품을 둘러보세요.",
+            "searching": "상품 이름으로 검색 중",
+            "clearSearch": "검색 지우기",
+            "notfound": {
+                "title": "앗! 아무것도 없습니다",
+                "description": "검색과 일치하는 상품이 없습니다. 필터를 변경하거나 다른 것을 검색해보세요."
+            }
+        },
+        "filter": {
+            "category": "카테고리",
+            "brand": "브랜드",
+            "priceRange": {
+                "label": "가격대",
+                "under-10000": "Rp 10,000 미만",
+                "10000-50000": "Rp 10,000 - Rp 50,000",
+                "50000-100000": "Rp 50,000 - Rp 100,000",
+                "above-100000": "Rp 100,000 초과"
+            },
+            "sort": {
+                "label": "정렬",
+                "DESC": "최신순",
+                "ASC": "오래된순"
+            },
+            "all": "전체"
+        },
+        "detail": {
+            "breadcrumb": {
+                "dashboard": "대시보드",
+                "products": "상품"
+            },
+            "imageAlt": "상품 이미지",
+            "off": "할인",
+            "stockInfo": "{remaining}개 남음",
+            "totalPrice": "총 가격:"
+        },
+        "button": {
+            "addCart": "장바구니에 담기",
+            "adding": "담는 중...",
+            "addCartSuccess": "상품이 장바구니에 성공적으로 담겼습니다!",
+            "addCartFail": "상품을 장바구니에 담지 못했습니다.",
+            "buyNow": "바로 구매",
+            "loginRequired": "계속하려면 로그인하세요",
+            "loginRequiredMsg": "계속하려면 계정에 로그인하세요. 잠시만 소요됩니다.",
+            "login": "로그인"
+        },
+        "review": {
+            "title": "다른 고객의 이야기를 확인하세요",
+            "subtitle": "고객의 실제 경험과 솔직한 리뷰를 확인하세요.",
+            "filter": {
+                "title": "리뷰 필터",
+                "reset": "필터 초기화",
+                "review": "리뷰",
+                "withMedia": "리뷰 있음",
+                "rating": "평점"
+            },
+            "ratingCount": "리뷰",
+            "satisfactionLabel": {
+                "noRating": "아직 평점 없음",
+                "poor": "품질이 좋지 않음",
+                "below": "기대 이하",
+                "average": "평균 경험",
+                "good": "좋은 상품",
+                "excellent": "훌륭한 상품"
+            }
+        }
+    },
+    "profile": {
+        "page": {
+            "breadcrumb": {
+                "dashboard": "대시보드",
+                "profile": "프로필"
+            },
+            "title": "내 프로필",
+            "subtitle": "개인 정보를 확인하고 업데이트하여 계정을 안전하게 관리하세요."
+        },
+        "avatar": {
+            "alt": "사용자 아바타",
+            "upload": "아바타 업로드",
+            "updating": "업데이트 중..."
+        },
+        "form": {
+            "general": "일반 설정",
+            "personal": "개인 정보",
+            "language": "언어 설정",
+            "languagePlaceholder": "언어 선택",
+            "name": "이름",
+            "namePlaceholder": "이름 입력",
+            "email": "이메일",
+            "emailPlaceholder": "you@example.com",
+            "phone": "전화번호",
+            "phonePlaceholder": "81234567890",
+            "address": "주소",
+            "addressPlaceholder": "주소 입력",
+            "birthDate": "생년월일",
+            "gender": "성별",
+            "genderPlaceholder": "성별 선택",
+            "gender_male": "남성",
+            "gender_female": "여성",
+            "gender_other": "기타"
+        },
+        "button": {
+            "save": "변경 사항 저장",
+            "saving": "저장 중...",
+            "updateSuccess": "프로필이 성공적으로 업데이트되었습니다.",
+            "updateFail": "프로필 업데이트에 실패했습니다.",
+            "avatarSuccess": "아바타가 성공적으로 업데이트되었습니다.",
+            "avatarFail": "아바타 업로드에 실패했습니다."
+        },
+        "address": {
+            "title": "내 주소",
+            "subtitle": "배달 주소를 관리하세요",
+            "addNew": "새 주소 추가",
+            "edit": "편집",
+            "delete": "삭제",
+            "setDefault": "기본으로 설정",
+            "default": "기본",
+            "empty": "저장된 주소 없음",
+            "emptyDesc": "배달 주소를 추가하여 더 빠르게 결제하세요.",
+            "label": "주소 라벨",
+            "labelPlaceholder": "예: 집, 사무실, 아파트",
+            "recipientName": "수령인 이름",
+            "recipientNamePlaceholder": "수령인 전체 이름",
+            "phone": "전화번호",
+            "phonePlaceholder": "08xxxxxxxxxx",
+            "address": "주소 세부사항",
+            "addressPlaceholder": "도로명, 번지, 구...",
+            "selectLocation": "지도에서 위치 선택",
+            "locationRequired": "지도에서 위치를 선택해야 합니다",
+            "saveAddress": "주소 저장",
+            "saving": "저장 중...",
+            "addSuccess": "주소가 성공적으로 추가되었습니다",
+            "addFail": "주소 추가 실패",
+            "updateSuccess": "주소가 성공적으로 업데이트되었습니다",
+            "updateFail": "주소 업데이트 실패",
+            "deleteSuccess": "주소가 성공적으로 삭제되었습니다",
+            "deleteFail": "주소 삭제 실패",
+            "deleteConfirm": "이 주소를 삭제하시겠습니까?",
+            "defaultSuccess": "기본 주소가 업데이트되었습니다",
+            "defaultFail": "기본 주소 설정 실패",
+            "maxReached": "최대 5개 주소에 도달했습니다",
+            "verifyLocation": "현재 위치로 확인",
+            "verifying": "확인 중...",
+            "locationMatch": "위치가 현재 위치와 일치합니다",
+            "locationMismatch": "위치가 현재 위치와 일치하지 않습니다 (거리: {distance} km)",
+            "editTitle": "주소 편집",
+            "addTitle": "새 주소 추가"
+        }
+    },
+    "loading": {
+        "title": "잠시만 기다려주세요, 로딩 중...",
+        "desc": "최고의 콘텐츠를 준비 중입니다. 잠시만 기다려주세요. 감사합니다!"
+    },
+    "notFound": {
+        "imageAlt": "찾을 수 없음",
+        "title": "앗! 찾으시는 페이지를 찾을 수 없습니다.",
+        "desc": "요청하신 페이지가 존재하지 않거나 이동되었습니다. URL을 확인하거나 홈페이지로 돌아가세요.",
+        "backToDashboard": "대시보드로 돌아가기"
+    },
+    "header": {
+        "logoAlt": "쇼핑몰 로고",
+        "shipFromLabel": "배송지",
+        "shipFromCity": "Yogyakarta"
+    },
+    "button": {
+        "login": "로그인",
+        "register": "회원가입",
+        "cart": "장바구니",
+        "profile": "프로필"
+    },
+    "searchBar": {
+        "placeholder": "상품, 카테고리, 브랜드 검색",
+        "inputLabel": "검색 입력",
+        "search": "검색",
+        "clear": "검색 지우기"
+    },
+    "searchModal": {
+        "products": "상품",
+        "brands": "브랜드",
+        "categories": "카테고리"
+    },
+    "profileMenu": {
+        "profile": "프로필",
+        "orders": "주문 목록",
+        "logout": "로그아웃",
+        "logoutSuccess": "로그아웃 성공"
+    },
+    "cart": {
+        "title": "장바구니",
+        "emptyTitle": "장바구니가 비어 있습니다",
+        "emptyDesc": "멋진 상품을 둘러보고 장바구니에 담아보세요!",
+        "browseProducts": "상품 둘러보기",
+        "cartEmpty": "장바구니가 비어 있습니다.",
+        "checkoutSuccess": "결제 성공!",
+        "checkoutFailed": "결제 실패.",
+        "updateFailed": "장바구니 업데이트 실패.",
+        "deleteFailed": "장바구니 삭제 실패.",
+        "exceedsStock": "상품 수량이 재고를 초과했습니다"
+    },
+    "cartItem": {
+        "retail": "소매가",
+        "wholesale": "도매가",
+        "price": "가격",
+        "productImage": "상품 이미지",
+        "unnamed": "이름 없는 상품",
+        "subtotal": "소계",
+        "delete": "삭제",
+        "decrease": "수량 감소",
+        "increase": "수량 증가",
+        "seeAll": "전체 보기 ({count})"
+    },
+    "cartPayment": {
+        "title": "결제 내역",
+        "methodLabel": "결제 방법",
+        "cod": "현장 결제",
+        "bank": "은행",
+        "qris": "QRIS",
+        "noteLabel": "메시지",
+        "notePlaceholder": "판매자에게 메시지를 남기세요",
+        "originalPrice": "원래 가격",
+        "discount": "할인",
+        "total": "총합",
+        "checkout": "지금 결제",
+        "processing": "처리 중...",
+        "deliveryFee": "배송비",
+        "free": "무료"
+    },
+    "orderList": {
+        "hide": "숨기기",
+        "seeAll": "전체 보기 ({count})",
+        "total": "총합",
+        "editReview": "리뷰 수정",
+        "writeReview": "리뷰 작성",
+        "details": "상세"
+    },
+    "orderStatus": {
+        "pending": "결제 대기 중",
+        "paid": "결제 완료",
+        "shipped": "배송됨",
+        "completed": "완료됨",
+        "cancelled": "취소됨",
+        "verifying": "결제 확인 중",
+        "processing": "처리 중",
+        "readyForPickup": "픽업 준비 완료",
+        "onDelivery": "배달 중",
+        "delivered": "배달 완료",
+        "deliveryFailed": "배달 실패"
+    },
+    "reviewModal": {
+        "updateTitle": "리뷰 수정하기",
+        "reviewTitle": "주문 리뷰하기",
+        "selectProduct": "상품 선택",
+        "selectProductPlaceholder": "상품을 선택하세요",
+        "productImage": "상품 이미지",
+        "updateRating": "이 상품의 평점을 수정하세요",
+        "rateProduct": "이 상품을 어떻게 평가하시겠습니까?",
+        "review": "리뷰",
+        "reviewPlaceholder": "상품 리뷰를 작성하세요...",
+        "shareProfile": "이 리뷰에 내 프로필 공유",
+        "updateBtn": "리뷰 수정",
+        "submitBtn": "리뷰 제출",
+        "updating": "수정 중...",
+        "submitting": "제출 중...",
+        "updateSuccess": "리뷰가 성공적으로 수정되었습니다",
+        "updateFailed": "리뷰 수정 실패",
+        "addSuccess": "리뷰가 성공적으로 등록되었습니다",
+        "addFailed": "리뷰 등록 실패"
+    },
+    "orderFlow": {
+        "waitingPayment": "결제 대기 중",
+        "verifyingPayment": "결제 확인 중",
+        "preparingOrder": "주문 준비 중",
+        "completed": "주문 완료됨",
+        "cancelled": "주문 취소됨",
+        "readyForPickup": "픽업 준비 완료",
+        "onDelivery": "배달 중",
+        "delivered": "배달 완료",
+        "deliveryFailed": "배달 실패"
+    },
+    "confirmModal": {
+        "title": "확인",
+        "message": "정말 계속하시겠습니까?",
+        "confirmButton": "네, 변경하기",
+        "processing": "처리 중..."
+    },
+    "paymentProof": {
+        "qrisTitle": "QRIS 결제",
+        "bankTitle": "계좌 이체",
+        "qrisAlt": "QRIS 코드",
+        "accountNumber": "계좌번호",
+        "accountName": "예금주",
+        "uploadLabel": "결제 증빙 업로드",
+        "cancel": "취소",
+        "submit": "결제 제출",
+        "uploading": "업로드 중...",
+        "fileRequired": "파일이 필요합니다",
+        "success": "결제가 성공적으로 제출되었습니다!",
+        "failed": "결제 제출에 실패했습니다. 다시 시도하세요.",
+        "noBankAccount": "사용 가능한 은행 계좌가 없습니다."
+    },
+    "feedback": {
+        "state": {
+            "loadingAlt": "로딩 중...",
+            "errorAlt": "오류 일러스트",
+            "errorTitle": "문제가 발생했습니다",
+            "errorDesc": "예상치 못한 오류가 발생했습니다. 잠시 후 다시 시도하거나 문제가 지속되면 고객센터로 문의하세요."
+        },
+        "notFound": {
+            "alt": "데이터 없음",
+            "title": "데이터 없음",
+            "desc": "표시할 데이터가 없습니다. 잠시 후 다시 시도하거나 홈페이지로 돌아가세요."
+        },
+        "errorPage": {
+            "title": "앗! 문제가 발생했습니다",
+            "desc": "페이지 로딩 중 오류가 발생했습니다. 계속하려면 새로고침하세요.",
+            "reload": "지금 새로고침"
+        }
+    },
+    "registerSuccess": {
+        "title": "회원가입 성공",
+        "desc": "이메일로 인증 링크를 보냈습니다. 받은 편지함 또는 스팸함을 확인하여 계정을 활성화하세요.",
+        "login": "로그인으로 이동"
+    },
+    "groceryOffer": {
+        "regularPrice": "일반 가격으로 구매",
+        "bulkTitle": "{qty}개 이상 구매",
+        "savePercent": "{percent}% 절약",
+        "bulkBenefit": {
+            "discount": "더 큰 할인으로 더 많이 절약하세요",
+            "points": "구매할 때마다 포인트 적립",
+            "deals": "회원 전용 특별 혜택"
+        },
+        "regularBenefit": {
+            "noDiscount": "추가 할인 없음",
+            "noPoints": "적립 포인트 없음",
+            "noDeals": "회원 전용 혜택 없음"
+        },
+        "discountLabel": "(상품 할인 {percent}%)",
+        "bulkDiscountLabel": "(대량 구매 할인 {percent}%)"
+    },
+    "buyNow": {
+        "title": "바로 구매",
+        "success": "결제 성공!",
+        "failed": "결제 실패.",
+        "exceedStock": "상품 수량이 재고를 초과했습니다.",
+        "minQuantity": "수량은 최소 1개 이상이어야 합니다."
+    },
+    "brandCard": {
+        "tooltip": "이 브랜드의 상품을 보려면 클릭하세요"
+    },
+    "reviewView": {
+        "notFoundTitle": "아직 리뷰 없음",
+        "notFoundDesc": "상품을 구매하고 첫 경험을 공유하세요!"
+    },
+    "reviewCard": {
+        "report": "이 리뷰 신고하기",
+        "reported": "리뷰가 신고되었습니다!",
+        "edited": "(수정됨)"
+    },
+    "delivery": {
+        "orderType": "주문 유형",
+        "pickup": "픽업",
+        "delivery": "배달",
+        "phone": "전화번호",
+        "address": "배달 주소",
+        "addressPlaceholder": "예: 서울시 강남구 테헤란로 10",
+        "deliveryNotes": "기사님께 메모",
+        "deliveryNotesPlaceholder": "예: 검은 울타리 집, 모스크 옆",
+        "selectLocation": "위치 선택",
+        "useMyLocation": "내 위치 사용",
+        "detecting": "위치 감지 중...",
+        "tapToSelect": "지도를 탭하여 위치를 선택하거나 마커를 드래그하세요",
+        "distanceToStore": "매장까지 거리",
+        "tooFar": "배달 지역 밖입니다 (최대 {radius} km)",
+        "minPurchaseNotMet": "배달 최소 주문 금액: {amount}",
+        "remaining": "{amount} 더 필요합니다",
+        "eligible": "무료 배달 가능 지역입니다!",
+        "geolocationNotSupported": "브라우저에서 위치 서비스를 지원하지 않습니다",
+        "geolocationDenied": "위치 접근이 거부되었습니다. 브라우저 설정에서 위치를 활성화해 주세요.",
+        "selectSavedAddress": "저장된 주소 선택",
+        "selectAddressPlaceholder": "배달 주소 선택...",
+        "noSavedAddress": "저장된 주소가 없습니다.",
+        "setupAddressFirst": "프로필에서 먼저 주소를 설정하세요",
+        "goToProfile": "프로필로 이동",
+        "deliveryInfo": "배달 정보",
+        "deliveryProof": "배달 증명",
+        "deliveredAt": "배달 일시"
+    }
+}
