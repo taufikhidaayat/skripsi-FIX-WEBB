@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Expense } from "@/types/expense/expense";
-import { FaPlus, FaMoneyBillWave } from "react-icons/fa";
+import { FaPlus, FaFileExcel } from "react-icons/fa";
+import { GiExpense } from "react-icons/gi";
 import ExpenseList from "./ExpenseList";
 import Pagination from "@/components/ui/table/Pagination";
 import { useExpenses } from "@/satelite/services/expenseService";
+import { fetchExpenses } from "@/satelite/hook/expense/useExpenses";
+import ExportPreviewModal from "@/components/export/ExportPreviewModal";
+import { ExcelColumn, fetchAllPaginated } from "@/utils/excel/exportExcel";
 import AddExpenseModal from "./modals/AddExpenseModal";
 import ErrorComponent from "@/components/ui/feedback/Error";
 import UpdateExpenseModal from "./modals/UpdateExpenseModal";
@@ -25,8 +29,19 @@ const formatCurrency = (amount: number | undefined) => {
     }).format(amount);
 };
 
+// Kolom export pengeluaran.
+const EXPENSE_EXPORT_COLUMNS: ExcelColumn<Expense>[] = [
+    { header: "Nama Pengeluaran", type: "text", width: 32, value: (e) => e.name },
+    { header: "Tanggal", type: "date", width: 14, value: (e) => e.transactionDate },
+    { header: "Jumlah", type: "number", width: 10, numFmt: "0", value: (e) => e.quantity },
+    { header: "Harga Satuan", type: "number", width: 16, value: (e) => e.unitPrice },
+    { header: "Total", type: "number", width: 16, value: (e) => e.totalPrice },
+    { header: "Catatan", type: "text", width: 40, value: (e) => e.note },
+];
+
 export default function ExpensePage() {
     const t = useTranslations("pages.expenses");
+    const tExport = useTranslations("exportModal");
     const [search, setSearch] = useState("");
     const [sortField, setSortField] = useState<keyof Expense>("transactionDate");
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
@@ -36,6 +51,7 @@ export default function ExpensePage() {
     const [isModalAddOpen, setIsModalAddOpen] = useState(false);
     const [isModalUpdateOpen, setIsModalUpdateOpen] = useState(false);
     const [isModalDetailOpen, setIsModalDetailOpen] = useState(false);
+    const [isExportOpen, setIsExportOpen] = useState(false);
     const [expenseIdDetail, setExpenseIdDetail] = useState<string | undefined>("");
     const [expenseIdToUpdate, setExpenseIdToUpdate] = useState<string | undefined>("");
 
@@ -56,6 +72,32 @@ export default function ExpensePage() {
     };
 
     const { data, isLoading, isError, refetch } = useExpenses(filters);
+
+    const fetchAllForExport = useCallback(async (): Promise<Expense[]> => {
+        const rows = await fetchAllPaginated<Expense>(fetchExpenses, {
+            search,
+            sortField,
+            sortOrder,
+        });
+        if (rows.length === 0) return rows;
+
+        // Baris TOTAL di akhir: jumlahkan kolom yang memang aditif (Jumlah & Total).
+        // Number() wajib: field uang datang dari API sebagai string, tanpa ini "+" malah concat.
+        const totalQuantity = rows.reduce((sum, e) => sum + Number(e.quantity || 0), 0);
+        const totalPrice = rows.reduce((sum, e) => sum + Number(e.totalPrice || 0), 0);
+        return [
+            ...rows,
+            {
+                id: "__total__",
+                name: "TOTAL",
+                quantity: totalQuantity,
+                unitPrice: 0,
+                totalPrice,
+                transactionDate: "",
+                note: "",
+            },
+        ];
+    }, [search, sortField, sortOrder]);
 
     useEffect(() => {
         if (data) {
@@ -85,11 +127,29 @@ export default function ExpensePage() {
         <>
             <div className="p-8 min-h-screen space-y-8">
                 <PageHeader
+                    variant="full"
                     title={t("title")}
                     subtitle={t("subtitle")}
-                    actionLabel={t("addExpense")}
-                    onAction={handleAddExpense}
-                    actionIcon={<FaPlus />}
+                    actionElement={
+                        <div className="flex items-center gap-3">
+                            <button
+                                onClick={() => setIsExportOpen(true)}
+                                className="group inline-flex items-center gap-2 rounded-lg border border-emerald-300 bg-white px-5 py-3 text-base font-medium text-emerald-700 transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-50"
+                            >
+                                <FaFileExcel className="text-emerald-500 transition-colors group-hover:text-emerald-600" />
+                                <span>{tExport("button")}</span>
+                            </button>
+                            <button
+                                onClick={handleAddExpense}
+                                className="group inline-flex items-center gap-2 rounded-lg border border-blue-300 bg-white px-6 py-3 text-base font-medium text-blue-600 transition-all duration-200 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+                            >
+                                <span className="text-blue-400 transition-colors group-hover:text-blue-600">
+                                    <FaPlus />
+                                </span>
+                                <span>{t("addExpense")}</span>
+                            </button>
+                        </div>
+                    }
                 />
 
                 {/* Total Pengeluaran Card */}
@@ -107,7 +167,7 @@ export default function ExpensePage() {
                             </p>
                         </div>
                         <div className="bg-white/20 rounded-full p-4">
-                            <FaMoneyBillWave className="text-white text-3xl" />
+                            <GiExpense className="text-white text-3xl" />
                         </div>
                     </div>
                 </div>
@@ -167,6 +227,16 @@ export default function ExpensePage() {
                 isOpen={isModalDetailOpen}
                 expenseId={expenseIdDetail}
                 onClose={() => setIsModalDetailOpen(false)}
+            />
+            <ExportPreviewModal<Expense>
+                isOpen={isExportOpen}
+                onClose={() => setIsExportOpen(false)}
+                entity={t("exportEntity")}
+                columns={EXPENSE_EXPORT_COLUMNS}
+                fetchAll={fetchAllForExport}
+                fileNamePrefix="pengeluaran"
+                sheetName="Pengeluaran"
+                searchTerm={search}
             />
         </>
     );

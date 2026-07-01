@@ -20,7 +20,7 @@ export class EmailService {
     verifyUrl: string,
   ): Promise<CreateEmailResponse> {
     const response = await this.resend.emails.send({
-      from: `Shop <${process.env.RESEND_FROM_EMAIL}>`,
+      from: `Toko Langgananku <${process.env.RESEND_FROM_EMAIL}>`,
       to,
       subject: 'Verify your email',
       html: `
@@ -75,7 +75,7 @@ export class EmailService {
     resetUrl: string,
   ): Promise<CreateEmailResponse> {
     const response = await this.resend.emails.send({
-      from: `Shop <${process.env.RESEND_FROM_EMAIL}>`,
+      from: `Toko Langgananku <${process.env.RESEND_FROM_EMAIL}>`,
       to,
       subject: 'Reset your password',
       html: `

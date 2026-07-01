@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
         );
 
         res.headers.set('Set-Cookie',
-            serialize('token', token, {
+            serialize('cms_token', token, {
                 httpOnly: true,
                 path: '/',
                 maxAge: 60 * 60 * 24,

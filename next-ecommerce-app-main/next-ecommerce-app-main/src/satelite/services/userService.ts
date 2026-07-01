@@ -4,11 +4,13 @@ import { fetchUser } from "../hook/user/useUser";
 import { CreateUpdateUserInput } from "@/types/user/createUpdateUserInput";
 import { updateUser } from "../hook/user/useUpdateUser";
 import { updateUserAvatar } from "../hook/user/userUpdateUserAvatar";
+import { changePassword } from "../hook/user/useChangePassword";
 
-export const useUser = () => {
+export const useUser = (options?: { enabled?: boolean }) => {
     return useQuery<UserResponse, Error>({
         queryKey: ['user'],
         queryFn: () => fetchUser(),
+        enabled: options?.enabled ?? true,
     });
 };
 
@@ -21,5 +23,12 @@ export const useUpdateUser = () => {
 export const useUpdateUserAvatar = () => {
     return useMutation({
         mutationFn: updateUserAvatar,
+    });
+};
+
+export const useChangePassword = () => {
+    return useMutation({
+        mutationFn: (data: { currentPassword: string; newPassword: string }) =>
+            changePassword(data),
     });
 };

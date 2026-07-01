@@ -1,0 +1,377 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { toast } from "react-toastify";
+import {
+    FaFlag,
+    FaChevronDown,
+    FaChevronUp,
+    FaEyeSlash,
+    FaEye,
+    FaTimes,
+    FaStar,
+    FaRegStar,
+    FaExclamationTriangle,
+} from "react-icons/fa";
+import {
+    useDismissReviewReports,
+    useReviewReportsByProduct,
+    useSetReviewVisibility,
+} from "@/satelite/services/reviewReportService";
+import { ReviewReportGroup, ReviewReportReason } from "@/types/reviewReport/reviewReport";
+import { formatDateAndTime } from "@/utils/formatDateAndTime";
+import ConfirmModal from "@/components/ui/modal/ConfirmModal";
+
+type Props = {
+    productId: string;
+};
+
+const REASON_LABEL: Record<ReviewReportReason, string> = {
+    SPAM: "Spam / Promosi",
+    ABUSIVE: "Kata kasar",
+    IRRELEVANT: "Tidak relevan",
+    MISLEADING: "Menyesatkan",
+    OTHER: "Lainnya",
+};
+
+const REASON_COLOR: Record<ReviewReportReason, string> = {
+    SPAM: "bg-orange-100 text-orange-700 border-orange-200",
+    ABUSIVE: "bg-red-100 text-red-700 border-red-200",
+    IRRELEVANT: "bg-gray-100 text-gray-700 border-gray-200",
+    MISLEADING: "bg-purple-100 text-purple-700 border-purple-200",
+    OTHER: "bg-blue-100 text-blue-700 border-blue-200",
+};
+
+export default function ProductReviewReportsSection({ productId }: Props) {
+    const { data, isPending, isError, refetch } = useReviewReportsByProduct(productId);
+    const { mutate: setVisibility, isPending: isUpdatingVisibility } =
+        useSetReviewVisibility(productId);
+    const { mutate: dismissReports, isPending: isDismissing } =
+        useDismissReviewReports(productId);
+
+    const [expandedId, setExpandedId] = useState<string | null>(null);
+    const [confirmState, setConfirmState] = useState<
+        | { type: "visibility"; reviewId: string; currentHidden: boolean }
+        | { type: "dismiss"; reviewId: string }
+        | null
+    >(null);
+    const groups: ReviewReportGroup[] = Array.isArray(data?.data) ? data!.data : [];
+
+    const handleConfirm = () => {
+        if (!confirmState) return;
+
+        if (confirmState.type === "visibility") {
+            const { reviewId, currentHidden } = confirmState;
+            setVisibility(
+                { reviewId, isHidden: !currentHidden },
+                {
+                    onSuccess: () => {
+                        toast.success(
+                            currentHidden
+                                ? "Ulasan ditampilkan kembali"
+                                : "Ulasan disembunyikan dari publik",
+                        );
+                        refetch();
+                        setConfirmState(null);
+                    },
+                    onError: () => {
+                        toast.error("Gagal mengubah visibilitas ulasan");
+                        setConfirmState(null);
+                    },
+                },
+            );
+        } else {
+            dismissReports(confirmState.reviewId, {
+                onSuccess: () => {
+                    toast.success("Laporan dihapus");
+                    refetch();
+                    setConfirmState(null);
+                },
+                onError: () => {
+                    toast.error("Gagal menghapus laporan");
+                    setConfirmState(null);
+                },
+            });
+        }
+    };
+
+    if (isError) {
+        return (
+            <div className="mt-6 pt-4 border-t border-gray-200">
+                <p className="text-sm text-red-500">Gagal memuat laporan ulasan.</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className="mt-6 pt-4 border-t border-gray-200">
+            <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                    <div className="w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center">
+                        <FaFlag className="w-4 h-4 text-red-600" />
+                    </div>
+                    <div>
+                        <h3 className="font-semibold text-gray-800 leading-tight">
+                            Laporan Ulasan
+                        </h3>
+                        <p className="text-[11px] text-gray-500">
+                            {isPending
+                                ? "Memuat..."
+                                : groups.length === 0
+                                    ? "Tidak ada laporan"
+                                    : `${groups.length} ulasan dilaporkan`}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {isPending ? (
+                <div className="space-y-2">
+                    {[1, 2].map((i) => (
+                        <div key={i} className="h-20 bg-gray-100 rounded-xl animate-pulse" />
+                    ))}
+                </div>
+            ) : groups.length === 0 ? (
+                <div className="px-4 py-8 text-center bg-gray-50 border border-dashed border-gray-200 rounded-xl">
+                    <FaFlag className="w-6 h-6 text-gray-300 mx-auto mb-2" />
+                    <p className="text-sm text-gray-500">Belum ada ulasan yang dilaporkan.</p>
+                </div>
+            ) : (
+                <ul className="space-y-3">
+                    {groups.map((g) => {
+                        const isOpen = expandedId === g.review.id;
+                        const review = g.review;
+
+                        return (
+                            <li
+                                key={review.id}
+                                className={`border rounded-xl overflow-hidden transition ${review.isHidden
+                                    ? "bg-gray-50 border-gray-300 opacity-80"
+                                    : "bg-white border-red-200"
+                                    }`}
+                            >
+                                {/* Summary row */}
+                                <div className="p-3 sm:p-4">
+                                    <div className="flex items-start justify-between gap-3">
+                                        <div className="flex items-start gap-3 flex-1 min-w-0">
+                                            {review.user.profileImageUrl ? (
+                                                <Image
+                                                    src={review.user.profileImageUrl}
+                                                    alt={review.user.name}
+                                                    width={36}
+                                                    height={36}
+                                                    className="w-9 h-9 rounded-full object-cover shrink-0"
+                                                />
+                                            ) : (
+                                                <div className="w-9 h-9 rounded-full bg-gray-200 shrink-0" />
+                                            )}
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex items-center gap-2 flex-wrap">
+                                                    <p className="text-sm font-semibold text-gray-900 truncate">
+                                                        {review.user.name}
+                                                    </p>
+                                                    {review.isHidden && (
+                                                        <span className="text-[10px] font-bold uppercase tracking-wide bg-gray-700 text-white px-1.5 py-0.5 rounded">
+                                                            Disembunyikan
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div className="flex items-center gap-1 mt-0.5">
+                                                    {Array.from({ length: 5 }).map((_, i) =>
+                                                        i < review.rating ? (
+                                                            <FaStar key={i} className="w-3 h-3 text-yellow-400" />
+                                                        ) : (
+                                                            <FaRegStar key={i} className="w-3 h-3 text-gray-300" />
+                                                        ),
+                                                    )}
+                                                    <span className="text-[11px] text-gray-400 ml-1">
+                                                        {formatDateAndTime(review.createdAt)}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Report counter */}
+                                        <div className="shrink-0 flex flex-col items-end gap-1">
+                                            <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold">
+                                                <FaExclamationTriangle className="w-3 h-3" />
+                                                {g.reportCount}x
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Comment */}
+                                    {review.comment && (
+                                        <blockquote className="mt-3 pl-3 border-l-2 border-gray-300 text-sm text-gray-700 italic line-clamp-3">
+                                            &ldquo;{review.comment}&rdquo;
+                                        </blockquote>
+                                    )}
+
+                                    {/* Reason chips */}
+                                    <div className="mt-3 flex flex-wrap gap-1.5">
+                                        {Object.entries(g.reasons).map(([reason, count]) => (
+                                            <span
+                                                key={reason}
+                                                className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${REASON_COLOR[reason as ReviewReportReason]
+                                                    }`}
+                                            >
+                                                {REASON_LABEL[reason as ReviewReportReason]} ({count})
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    {/* Actions */}
+                                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setConfirmState({
+                                                    type: "visibility",
+                                                    reviewId: review.id,
+                                                    currentHidden: review.isHidden,
+                                                })
+                                            }
+                                            disabled={isUpdatingVisibility}
+                                            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg transition disabled:opacity-50 ${review.isHidden
+                                                ? "bg-green-600 text-white hover:bg-green-700"
+                                                : "bg-red-600 text-white hover:bg-red-700"
+                                                }`}
+                                        >
+                                            {review.isHidden ? (
+                                                <>
+                                                    <FaEye className="w-3 h-3" />
+                                                    Tampilkan
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <FaEyeSlash className="w-3 h-3" />
+                                                    Sembunyikan
+                                                </>
+                                            )}
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setConfirmState({
+                                                    type: "dismiss",
+                                                    reviewId: review.id,
+                                                })
+                                            }
+                                            disabled={isDismissing}
+                                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition disabled:opacity-50"
+                                        >
+                                            <FaTimes className="w-3 h-3" />
+                                            Tolak Laporan
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => setExpandedId(isOpen ? null : review.id)}
+                                            className="ml-auto inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-700 transition"
+                                        >
+                                            {isOpen ? (
+                                                <>
+                                                    <FaChevronUp className="w-3 h-3" />
+                                                    Tutup detail
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <FaChevronDown className="w-3 h-3" />
+                                                    Lihat {g.reports.length} laporan
+                                                </>
+                                            )}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {/* Expanded reports */}
+                                {isOpen && (
+                                    <div className="border-t border-gray-200 bg-gray-50 px-3 py-3 sm:px-4">
+                                        <ul className="space-y-2">
+                                            {g.reports.map((r) => (
+                                                <li
+                                                    key={r.id}
+                                                    className="bg-white border border-gray-200 rounded-lg p-3 text-xs"
+                                                >
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <div className="flex items-center gap-2 min-w-0">
+                                                            {r.reporter.profileImageUrl ? (
+                                                                <Image
+                                                                    src={r.reporter.profileImageUrl}
+                                                                    alt={r.reporter.name}
+                                                                    width={24}
+                                                                    height={24}
+                                                                    className="w-6 h-6 rounded-full object-cover shrink-0"
+                                                                />
+                                                            ) : (
+                                                                <div className="w-6 h-6 rounded-full bg-gray-200 shrink-0" />
+                                                            )}
+                                                            <div className="min-w-0">
+                                                                <p className="font-semibold text-gray-800 truncate">
+                                                                    {r.reporter.name}
+                                                                </p>
+                                                                <p className="text-[10px] text-gray-400">
+                                                                    {formatDateAndTime(r.createdAt)}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <span
+                                                            className={`shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${REASON_COLOR[r.reason]
+                                                                }`}
+                                                        >
+                                                            {REASON_LABEL[r.reason]}
+                                                        </span>
+                                                    </div>
+                                                    {r.note && (
+                                                        <p className="mt-2 text-gray-600 italic">
+                                                            &ldquo;{r.note}&rdquo;
+                                                        </p>
+                                                    )}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </li>
+                        );
+                    })}
+                </ul>
+            )}
+
+            <ConfirmModal
+                isOpen={confirmState !== null}
+                onClose={() => setConfirmState(null)}
+                onConfirm={handleConfirm}
+                isLoading={isUpdatingVisibility || isDismissing}
+                variant={
+                    confirmState?.type === "visibility" && !confirmState.currentHidden
+                        ? "danger"
+                        : "warning"
+                }
+                title={
+                    confirmState?.type === "visibility"
+                        ? confirmState.currentHidden
+                            ? "Tampilkan ulasan?"
+                            : "Sembunyikan ulasan?"
+                        : "Tolak laporan?"
+                }
+                message={
+                    confirmState?.type === "visibility"
+                        ? confirmState.currentHidden
+                            ? "Ulasan akan kembali ditampilkan kepada publik."
+                            : "Ulasan akan disembunyikan dan tidak terlihat oleh publik."
+                        : "Semua laporan untuk ulasan ini akan dihapus. Ulasan tetap tampil."
+                }
+                confirmLabel={
+                    confirmState?.type === "visibility"
+                        ? confirmState.currentHidden
+                            ? "Ya, Tampilkan"
+                            : "Ya, Sembunyikan"
+                        : "Ya, Tolak Laporan"
+                }
+            />
+        </div>
+    );
+}

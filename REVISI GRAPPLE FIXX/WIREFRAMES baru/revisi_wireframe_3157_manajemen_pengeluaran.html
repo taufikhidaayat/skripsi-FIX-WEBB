@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Pengeluaran CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Manajemen Pengeluaran Lainnya — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai ui/layout/Sidebar.tsx - 7 grup) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">Logo Toko<br/><span style="font-size:7px;font-weight:normal;letter-spacing:1px">PANEL ADMIN</span></div>
+      <div class="sidebar-menu">
+        <div class="sidebar-group-title">Menu Utama</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Pembayaran</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Konten</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-item">Pengumuman</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Produk</div>
+        <div class="sidebar-item">Brands</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-item">Restok</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item active">Biaya Lain-Lain</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pesanan</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Pengguna</div>
+        <div class="sidebar-item">Pengguna</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pengaturan</div>
+        <div class="sidebar-item">Pengaturan Toko</div>
+      </div>
+      <div style="margin-top:auto;padding:8px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:bold">admin@email.com</div><div style="color:#888;margin-top:1px">Admin</div></div>
+        <div style="border:1px solid #000;width:20px;height:20px;display:flex;align-items:center;justify-content:center">x</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Manajemen Pengeluaran</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <div class="cms-ph">
+          <div>
+            <div class="cms-page-title">Manajemen Pengeluaran</div>
+            <div style="font-size:8px;color:#666;margin-top:2px">Kelola data biaya pengeluaran operasional dengan mudah dan terorganisir.</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div class="btn btn-sm">Export Excel</div>
+            <div class="btn-primary btn-sm">+ Tambah Pengeluaran</div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Total Pengeluaran -->
+        <div style="border:1.5px solid #000;background:#f5f5f5;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:8px;color:#666;font-weight:bold">TOTAL PENGELUARAN</div>
+            <div style="font-size:13px;font-weight:bold;margin-top:2px">Rp 4.250.000</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:8px;color:#666">12 item pengeluaran tercatat</div>
+          </div>
+        </div>
+
+        <!-- Search & Sort Bar -->
+        <div class="sf-bar">
+          <div class="sf-input" style="flex:1">Cari nama pengeluaran / catatan...</div>
+          <div class="sf-select">Urutkan: Tanggal</div>
+          <div class="sf-select">Asc / Desc</div>
+          <div class="sf-select">Tampil: 10</div>
+        </div>
+
+        <!-- Tabel Pengeluaran -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama Pengeluaran</th>
+                <th>Tanggal</th>
+                <th>Jumlah</th>
+                <th>Harga Satuan</th>
+                <th>Total Harga</th>
+                <th>Catatan</th>
+                <th>Update Terakhir</th>
+                <th>Detail</th>
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div style="font-weight:bold">Isolasi</div></td>
+                <td>27 Apr 2026</td>
+                <td style="text-align:center">5</td>
+                <td>Rp 15.000</td>
+                <td><div style="font-weight:bold">Rp 75.000</div></td>
+                <td><div style="color:#555">Untuk packing pesanan</div></td>
+                <td>
+                  <div>27 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">10:24</div>
+                </td>
+                <td><div class="act-btn">D</div></td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div><div class="act-btn">H</div></div></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div style="font-weight:bold">Kardus</div></td>
+                <td>26 Apr 2026</td>
+                <td style="text-align:center">20</td>
+                <td>Rp 5.000</td>
+                <td><div style="font-weight:bold">Rp 100.000</div></td>
+                <td><div style="color:#555">-</div></td>
+                <td>
+                  <div>26 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">09:00</div>
+                </td>
+                <td><div class="act-btn">D</div></td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div><div class="act-btn">H</div></div></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div style="font-weight:bold">Listrik Bulan April</div></td>
+                <td>25 Apr 2026</td>
+                <td style="text-align:center">1</td>
+                <td>Rp 850.000</td>
+                <td><div style="font-weight:bold">Rp 850.000</div></td>
+                <td><div style="color:#555">Tagihan PLN bulanan</div></td>
+                <td>
+                  <div>25 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">15:30</div>
+                </td>
+                <td><div class="act-btn">D</div></td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div><div class="act-btn">H</div></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:4px">Keterangan: [D] = Lihat Detail &bull; [E] = Edit &bull; [H] = Hapus</div>
+
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Modal Tambah/Edit Pengeluaran -->
+        <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Tambah / Edit Pengeluaran:</div>
+          <div class="modal-box" style="max-width:440px">
+            <div class="modal-header">
+              <div class="modal-header-title">Tambah Pengeluaran</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div class="form-group">
+                <div class="form-label">Nama Pengeluaran <span style="color:#888">*</span></div>
+                <div class="form-input">Contoh: Isolasi, Gunting, Kardus...</div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Tanggal Transaksi <span style="color:#888">*</span></div>
+                <div class="form-input">DD / MM / YYYY</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="form-group">
+                  <div class="form-label">Jumlah <span style="color:#888">*</span></div>
+                  <div class="form-input">Contoh: 5</div>
+                </div>
+                <div class="form-group">
+                  <div class="form-label">Harga Satuan <span style="color:#888">*</span></div>
+                  <div class="form-input">Contoh: 15.000</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Total Harga <span style="color:#888;font-weight:normal">(otomatis)</span></div>
+                <div class="form-input" style="background:#f5f5f5;color:#444">Rp 75.000</div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Catatan</div>
+                <div class="form-textarea" style="min-height:40px">Catatan tambahan (opsional)</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn-primary btn-sm" style="flex:1;text-align:center">Simpan</div>
+              <div class="btn btn-sm" style="flex:1;text-align:center">Batal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Detail Pengeluaran -->
+        <div style="margin-top:12px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Detail Pengeluaran:</div>
+          <div class="modal-box" style="max-width:420px">
+            <div class="modal-header">
+              <div class="modal-header-title">Detail Pengeluaran</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div style="text-align:center;font-weight:bold;font-size:11px">Isolasi</div>
+              <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div>
+                  <div style="font-size:7px;color:#888;font-weight:bold">TANGGAL</div>
+                  <div style="font-size:8px">27 April 2026</div>
+                </div>
+                <div>
+                  <div style="font-size:7px;color:#888;font-weight:bold">JUMLAH</div>
+                  <div style="font-size:8px">5 unit</div>
+                </div>
+                <div>
+                  <div style="font-size:7px;color:#888;font-weight:bold">HARGA SATUAN</div>
+                  <div style="font-size:8px">Rp 15.000</div>
+                </div>
+                <div>
+                  <div style="font-size:7px;color:#888;font-weight:bold">TOTAL HARGA</div>
+                  <div style="font-size:9px;font-weight:bold">Rp 75.000</div>
+                </div>
+              </div>
+              <div style="margin-top:8px">
+                <div style="font-size:7px;color:#888;font-weight:bold">CATATAN</div>
+                <div style="font-size:8px;margin-top:2px">Untuk packing pesanan customer minggu ini.</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn btn-sm" style="flex:1;text-align:center">Tutup</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaSort } from "react-icons/fa";
 import { useTranslations } from "next-intl";
+import InlineSelect from "@/components/ui/forms/InlineSelect";
 
 interface FilterProps {
     label: string;
@@ -37,6 +38,7 @@ export default function SearchSortBar<TField extends string>({
     sortFieldLabels = {},
 }: SearchSortBarProps<TField>) {
     const tc = useTranslations("common");
+    const [currentPageSize, setCurrentPageSize] = useState<number>(pageSizes[0] ?? 10);
 
     const commonFieldLabels: Record<string, string> = {
         updatedAt: tc("latest"),
@@ -94,14 +96,18 @@ export default function SearchSortBar<TField extends string>({
                 </div>
                 <div className="flex items-center gap-2">
                     <span className="text-gray-500 text-sm font-medium">{tc("pageSize")}</span>
-                    <select
-                        onChange={e => setPageSize(Number(e.target.value))}
-                        className="px-3 py-2 border border-gray-300 rounded-lg text-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                        {pageSizes.map(size => (
-                            <option key={size} value={size}>{`${size} ${tc("items")}`}</option>
-                        ))}
-                    </select>
+                    <InlineSelect
+                        value={String(currentPageSize)}
+                        onChange={(val) => {
+                            const num = Number(val);
+                            setCurrentPageSize(num);
+                            setPageSize(num);
+                        }}
+                        options={pageSizes.map(size => ({
+                            value: String(size),
+                            label: `${size} ${tc("items")}`,
+                        }))}
+                    />
                 </div>
             </div>
 
@@ -110,21 +116,17 @@ export default function SearchSortBar<TField extends string>({
                 <div className="px-4 py-3 flex flex-wrap items-center gap-3">
                     <span className="text-gray-500 text-sm font-medium">{tc("filters")}</span>
                     {filters.map((f, idx) => (
-                        <select
+                        <InlineSelect
                             key={idx}
-                            value={f.value || ""}
-                            onChange={e => f.onChange(e.target.value)}
-                            className={`px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
-                                f.value
-                                    ? "border-blue-400 bg-blue-50 text-blue-700"
-                                    : "border-gray-300 bg-white text-gray-700"
-                            }`}
-                        >
-                            <option value="">{`${tc("allPrefix")} ${f.label}`}</option>
-                            {f.options.map(opt => (
-                                <option key={opt.key} value={opt.key}>{opt.label}</option>
-                            ))}
-                        </select>
+                            value={String(f.value ?? "")}
+                            onChange={(val) => f.onChange(val)}
+                            allValue=""
+                            placeholder={`${tc("allPrefix")} ${f.label}`}
+                            options={[
+                                { value: "", label: `${tc("allPrefix")} ${f.label}` },
+                                ...f.options.map(opt => ({ value: opt.key, label: opt.label })),
+                            ]}
+                        />
                     ))}
                 </div>
             )}

@@ -1,0 +1,50 @@
+{
+  "typescript.tsserver.maxTsServerMemory": 8192,
+  "typescript.tsserver.watchOptions": {
+    "watchFile": "useFsEventsOnParentDirectory",
+    "watchDirectory": "useFsEvents",
+    "fallbackPolling": "dynamicPriority"
+  },
+  "typescript.tsserver.experimental.enableProjectDiagnostics": false,
+  "typescript.disableAutomaticTypeAcquisition": true,
+  "typescript.tsserver.log": "off",
+
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.next/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.turbo/**": true,
+    "**/coverage/**": true,
+    "**/.cache/**": true
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/dist": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/coverage": true,
+    "**/package-lock.json": true,
+    "**/yarn.lock": true,
+    "**/pnpm-lock.yaml": true
+  },
+
+  "eslint.workingDirectories": [
+    { "directory": "next-ecommerce-app-main/next-ecommerce-app-main", "changeProcessCWD": true },
+    { "directory": "next-ecommerce-cms-main/next-ecommerce-cms-main", "changeProcessCWD": true },
+    { "directory": "nest-ecommerce-service-main/nest-ecommerce-service-main", "changeProcessCWD": true }
+  ],
+  "eslint.runtime": "node",
+
+  "editor.formatOnSave": false,
+  "git.autorefresh": false,
+  "telemetry.telemetryLevel": "off"
+}

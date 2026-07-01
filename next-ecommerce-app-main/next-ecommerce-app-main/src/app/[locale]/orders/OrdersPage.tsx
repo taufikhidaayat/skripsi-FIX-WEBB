@@ -74,8 +74,8 @@ export default function Orders() {
     if (isError) return <ErrorComponent />;
 
     return (
-        <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-2">
-            <div className="container w-full px-4 py-5 mx-auto">
+        <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="container w-full px-4 pt-3 pb-5 mx-auto">
                 <Breadcrumbs
                     items={[
                         { label: t("breadcrumb.dashboard"), href: "/" },
@@ -85,7 +85,7 @@ export default function Orders() {
 
                 <div className="mb-5 flex items-center justify-between">
                     <div>
-                        <h2 className="text-3xl font-extrabold text-green-800 mb-2">
+                        <h2 className="text-2xl md:text-4xl font-extrabold text-green-800 mb-2">
                             {t("title")}
                         </h2>
                         <p className="text-gray-600 text-sm">

@@ -1,10 +1,12 @@
 import Image from "next/image";
+import React from "react";
 import { useTranslations } from "next-intl";
 
 type StateIndicatorProps = {
   notFoundImage?: string;
   title?: string;
-  description?: string;
+  description?: React.ReactNode;
+  action?: React.ReactNode;
   className?: string;
 };
 
@@ -13,6 +15,7 @@ export const DataNotFound = (props: StateIndicatorProps) => {
     notFoundImage = '/images/data-not-found.png',
     title,
     description,
+    action,
     className,
   } = props;
 
@@ -45,6 +48,7 @@ export const DataNotFound = (props: StateIndicatorProps) => {
         <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
           {description ?? t("desc")}
         </p>
+        {action && <div className="mt-4">{action}</div>}
       </div>
     </div>
   );

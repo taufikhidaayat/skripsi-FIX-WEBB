@@ -3,6 +3,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { AuthService } from './auth.service';
 import { AuthGuard } from './auth.guard';
 import { RolesGuard } from './roles.guard';
+import { OptionalAuthGuard } from './optional-auth.guard';
 
 @Module({
   imports: [
@@ -11,7 +12,7 @@ import { RolesGuard } from './roles.guard';
       signOptions: { expiresIn: '1d' },
     }),
   ],
-  providers: [AuthService, AuthGuard, RolesGuard],
-  exports: [AuthService, AuthGuard, RolesGuard, JwtModule],
+  providers: [AuthService, AuthGuard, RolesGuard, OptionalAuthGuard],
+  exports: [AuthService, AuthGuard, RolesGuard, OptionalAuthGuard, JwtModule],
 })
 export class AuthModule {}

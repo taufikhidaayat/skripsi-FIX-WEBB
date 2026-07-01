@@ -5,4 +5,5 @@ export interface FetchParams {
     sortField?: string;
     sortOrder?: 'asc' | 'desc';
     mediaType?: string;
+    precise?: boolean;
 }

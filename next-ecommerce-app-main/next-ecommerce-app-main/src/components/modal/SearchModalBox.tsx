@@ -65,6 +65,11 @@ export default function SearchModalBox({
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
+            // Skip if this instance's container is CSS-hidden (e.g. the mobile
+            // dropdown on desktop, or desktop dropdown on mobile) so only the
+            // visible instance closes the dropdown.
+            if (searchBoxRef.current?.offsetParent === null) return;
+
             if (
                 searchBoxRef.current &&
                 !searchBoxRef.current.contains(event.target as Node)

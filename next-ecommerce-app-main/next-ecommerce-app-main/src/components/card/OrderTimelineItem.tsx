@@ -2,7 +2,7 @@ import { OrderStatus } from "@/enum/orderStatus";
 import { HistoryOrder } from "@/types/order/historyOrder";
 import { formatDateAndTimeForUser } from "@/utils/formatDateAndTimeForUser";
 import { FiClock } from "react-icons/fi";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 type Props = {
     title: string;
@@ -13,6 +13,7 @@ type Props = {
 
 export default function OrderTimelineItem({ title, active, isLast, item }: Props) {
     const t = useTranslations("orders.timeline");
+    const locale = useLocale();
 
     return (
         <div className="relative flex items-start gap-3 md:gap-6">
@@ -49,7 +50,12 @@ export default function OrderTimelineItem({ title, active, isLast, item }: Props
                 >
                     {title}
                 </h3>
-                <p className="text-xs md:text-sm text-gray-500">{formatDateAndTimeForUser(item.changedAt)}</p>
+                {item.notes && (
+                    <p className={`text-xs mt-0.5 ${item.status === OrderStatus.CANCELLED ? 'text-red-500 font-medium' : 'text-gray-400 italic'}`}>
+                        {item.notes}
+                    </p>
+                )}
+                <p className="text-xs md:text-sm text-gray-500">{formatDateAndTimeForUser(item.changedAt, locale)}</p>
 
                 {/* UPDATED BY - Mobile only */}
                 <div className="block md:hidden mt-1">

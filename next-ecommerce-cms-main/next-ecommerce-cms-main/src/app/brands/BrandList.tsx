@@ -57,7 +57,7 @@ export default function BrandList({
 
     function renderRow(brand: Brand, index: number) {
         return (
-            <tr key={brand.id} className={`hover:bg-blue-50 ${index % 2 === 0 ? "bg-white" : "bg-gray-50"} border-t`}>
+            <tr key={brand.id} className="hover:bg-orange-50 transition-colors">
                 <td className="px-6 py-4 text-sm text-gray-800">{(currentPage - 1) * pageSize + index + 1}</td>
                 <td className="px-6 py-4 text-sm font-medium text-gray-900">{brand.name || "N/A"}</td>
                 <td className="px-6 py-4 text-sm text-gray-700">{truncateDescription(brand.description, 100) || "N/A"}</td>
@@ -70,7 +70,7 @@ export default function BrandList({
                 <td className="px-6 py-4 text-left">
                     <button
                         onClick={() => onClickDetail(brand.id)}
-                        className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded mx-2"
+                        className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded-lg mx-2 transition-colors"
                     >
                         <FaInfoCircle />
                     </button>
@@ -78,7 +78,7 @@ export default function BrandList({
                 <td className="px-6 py-4 text-right">
                     <button
                         onClick={() => onUpdate(brand.id)}
-                        className="bg-blue-100 text-blue-600 hover:bg-blue-200 hover:text-blue-700 px-3 py-2 rounded mx-2"
+                        className="bg-blue-100 text-blue-600 hover:bg-blue-200 hover:text-blue-700 px-3 py-2 rounded-lg mx-2 transition-colors"
                     >
                         <FaEdit />
                     </button>

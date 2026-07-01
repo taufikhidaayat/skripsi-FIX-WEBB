@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Pengaturan Toko: Lokasi Toko</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Pengaturan Toko — Bagian Lokasi Toko</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai komponen Sidebar.tsx — 5 grup menu, halaman ini diakses via URL /store-settings) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">E-Commerce</div>
+      <div class="sidebar-menu">
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Main Menu</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Product Management</div>
+        <div class="sidebar-item">Brand</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Orders</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Pengeluaran</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">User Management</div>
+        <div class="sidebar-item">Pengguna</div>
+      </div>
+      <div style="padding:7px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888">Admin</div>
+        </div>
+        <div style="border:1px solid #aaa;padding:3px 5px;font-size:8px">⎋</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Pengaturan Toko &rsaquo; Lokasi Toko</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <div class="cms-ph">
+          <div>
+            <div class="cms-page-title">Bagian: Lokasi Toko</div>
+            <div style="font-size:8px;color:#666;margin-top:2px">Bagian ini merupakan section kedua pada halaman Pengaturan Toko.</div>
+          </div>
+        </div>
+
+        <!-- Indikator urutan section -->
+        <div style="display:flex;gap:6px;margin-bottom:10px;font-size:8px">
+          <div style="border:1.5px solid #ccc;color:#888;padding:3px 8px">1. Informasi Toko</div>
+          <div style="border:1.5px solid #000;background:#000;color:#fff;padding:3px 8px;font-weight:bold">2. Lokasi Toko</div>
+          <div style="border:1.5px solid #ccc;color:#888;padding:3px 8px">3. Pengiriman</div>
+          <div style="border:1.5px solid #ccc;color:#888;padding:3px 8px">4. Diskon Pembelian Pertama</div>
+        </div>
+
+        <!-- Section: Lokasi Toko (DETAIL FOKUS) -->
+        <div style="border:2px solid #000;background:#fff;padding:14px;max-width:560px">
+          <div style="display:flex;align-items:center;gap:6px;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:12px">
+            <div style="width:14px;height:14px;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:bold">P</div>
+            <div style="font-size:11px;font-weight:bold">Lokasi Toko</div>
+          </div>
+
+          <!-- Map Picker (interaktif) -->
+          <div style="border:1.5px solid #000;background:repeating-linear-gradient(45deg,#fff,#fff 8px,#f0f0f0 8px,#f0f0f0 16px);height:180px;position:relative;margin-bottom:6px">
+            <!-- Map controls -->
+            <div style="position:absolute;top:6px;right:6px;display:flex;flex-direction:column;gap:2px">
+              <div style="width:18px;height:18px;background:#fff;border:1px solid #000;text-align:center;font-weight:bold;font-size:11px;line-height:16px">+</div>
+              <div style="width:18px;height:18px;background:#fff;border:1px solid #000;text-align:center;font-weight:bold;font-size:11px;line-height:16px">&minus;</div>
+            </div>
+            <!-- Pin tengah -->
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);width:18px;height:24px;display:flex;flex-direction:column;align-items:center">
+              <div style="width:14px;height:14px;background:#000;border-radius:50%;border:2px solid #fff"></div>
+              <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid #000;margin-top:-2px"></div>
+            </div>
+            <div style="position:absolute;bottom:4px;left:6px;font-size:7px;color:#444;background:rgba(255,255,255,0.85);padding:2px 4px;border:1px solid #000">Map Picker (Google Maps)</div>
+          </div>
+          <div style="font-size:7px;color:#666;margin-bottom:10px">Klik pada peta untuk menentukan lokasi toko. Penanda dapat digeser untuk penyesuaian.</div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="form-group">
+              <div class="form-label">Latitude</div>
+              <div class="form-input" style="background:#f5f5f5;color:#666;font-family:monospace">-7.7689</div>
+              <div style="font-size:7px;color:#888;margin-top:3px">Read-only. Otomatis terisi dari Google Maps.</div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">Longitude</div>
+              <div class="form-input" style="background:#f5f5f5;color:#666;font-family:monospace">110.3784</div>
+              <div style="font-size:7px;color:#888;margin-top:3px">Read-only. Otomatis terisi dari Google Maps.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catatan Hubungan -->
+        <div style="margin-top:12px;padding:8px;border-left:3px solid #000;background:#f5f5f5;max-width:560px">
+          <div style="font-size:8px;font-weight:bold;margin-bottom:3px">Keterangan</div>
+          <div style="font-size:8px;color:#444">Koordinat ini menjadi titik acuan perhitungan jarak Euclidean ke alamat pelanggan saat menentukan kelayakan pengiriman. Section selanjutnya: Pengaturan Pengiriman & Diskon (Gambar 3.156).</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

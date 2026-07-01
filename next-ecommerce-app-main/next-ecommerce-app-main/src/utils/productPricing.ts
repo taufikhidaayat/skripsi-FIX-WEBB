@@ -12,18 +12,21 @@ export function calculateUnitPrice({
       ? parseInt(product.minQuantityForDiscount)
       : product.minQuantityForDiscount;
 
-  if (
+  const discountPercentage = product.discountPercentage ?? 0;
+  const discountedPrice = product.price - (discountPercentage / 100) * product.price;
+
+  const qualifiesForBulk =
+    product.bulkDiscountEnabled !== false &&
     minQty !== undefined &&
     quantity >= minQty &&
     product.bulkDiscountPrice !== undefined &&
-    product.bulkDiscountPrice > 0
-  ) {
-    return product.bulkDiscountPrice;
+    product.bulkDiscountPrice > 0;
+
+  if (qualifiesForBulk) {
+    return Math.min(product.bulkDiscountPrice as number, discountedPrice);
   }
 
-  const discountPercentage = product.discountPercentage ?? 0;
-  const discount = (discountPercentage / 100) * product.price;
-  return product.price - discount;
+  return discountedPrice;
 }
 
 /**

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { STATISTICS_MESSAGE } from '../common/constants/statistics.constant';
 import { HandleErrors } from '../common/decorators/handle-errors.decorator';
 import { OrderStatus } from '../common/enum/order-status.enum';
@@ -14,7 +15,21 @@ import { TopDeliveryOptionDto } from '../common/dto/statistics/top-delivery-opti
 export class StatisticsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  private getDateRange(year: string, month?: number): { startDate: Date; endDate: Date } {
+  // Statuses that count as a finalized/revenue-generating order.
+  // DELIVERY orders end at DELIVERED (admin never marks them COMPLETED),
+  // so both must be included or delivery sales are excluded from stats.
+  private readonly REVENUE_STATUSES = [
+    OrderStatus.COMPLETED,
+    OrderStatus.DELIVERED,
+  ];
+
+  private getDateRange(year: string, month?: number, date?: string): { startDate: Date; endDate: Date } {
+    if (date) {
+      const startDate = new Date(`${date}T00:00:00`);
+      const endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + 1);
+      return { startDate, endDate };
+    }
     if (!year || year === 'all') {
       return {
         startDate: new Date('2000-01-01'),
@@ -41,6 +56,7 @@ export class StatisticsService {
   async getDashboardStatistics() {
     const totalProducts = await this.prisma.product.count();
     const totalCategories = await this.prisma.category.count();
+    const totalBrands = await this.prisma.brand.count();
 
     const totalUsers = await this.prisma.user.count({
       where: {
@@ -57,7 +73,7 @@ export class StatisticsService {
         totalPrice: true,
       },
       where: {
-        orderStatus: OrderStatus.COMPLETED,
+        orderStatus: { in: this.REVENUE_STATUSES },
       },
     });
 
@@ -65,9 +81,247 @@ export class StatisticsService {
       statistics: {
         totalProducts,
         totalCategories,
+        totalBrands,
         totalUsers,
         totalOrders,
         totalRevenue: totalRevenue._sum.totalPrice || 0,
+      },
+    };
+  }
+
+  @HandleErrors(
+    STATISTICS_MESSAGE.SUCCESS.RETRIEVE,
+    STATISTICS_MESSAGE.FAILURE.RETRIEVE,
+    [],
+  )
+  async getRevenueReport(
+    date?: string,
+    month?: string,
+    year?: string,
+    all?: string,
+  ) {
+    const isAll = all === 'true' || all === '1';
+
+    if (isAll) {
+      const aggregate = await this.prisma.order.aggregate({
+        _sum: { totalPrice: true },
+        _count: { id: true },
+        where: {
+          orderStatus: { in: this.REVENUE_STATUSES },
+        },
+      });
+
+      return {
+        revenue: {
+          scope: 'all' as const,
+          startDate: null,
+          endDate: null,
+          totalRevenue: Number(aggregate._sum.totalPrice ?? 0),
+          totalOrders: aggregate._count.id ?? 0,
+        },
+      };
+    }
+
+    let startDate: Date;
+    let endDate: Date;
+    let scope: 'day' | 'month' | 'year';
+
+    if (date) {
+      startDate = new Date(`${date}T00:00:00`);
+      endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + 1);
+      scope = 'day';
+    } else if (year && month) {
+      const m = Number(month);
+      startDate = new Date(Number(year), m - 1, 1);
+      endDate = new Date(Number(year), m, 1);
+      scope = 'month';
+    } else if (year) {
+      startDate = new Date(Number(year), 0, 1);
+      endDate = new Date(Number(year) + 1, 0, 1);
+      scope = 'year';
+    } else {
+      const now = new Date();
+      startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + 1);
+      scope = 'day';
+    }
+
+    const aggregate = await this.prisma.order.aggregate({
+      _sum: { totalPrice: true },
+      _count: { id: true },
+      where: {
+        orderStatus: { in: this.REVENUE_STATUSES },
+        updatedAt: { gte: startDate, lt: endDate },
+      },
+    });
+
+    return {
+      revenue: {
+        scope,
+        startDate: startDate.toISOString(),
+        endDate: endDate.toISOString(),
+        totalRevenue: Number(aggregate._sum.totalPrice ?? 0),
+        totalOrders: aggregate._count.id ?? 0,
+      },
+    };
+  }
+
+  // Rincian transaksi (order revenue-generating) untuk satu periode —
+  // dipakai untuk export laporan penjualan/pendapatan ke Excel.
+  @HandleErrors(
+    STATISTICS_MESSAGE.SUCCESS.RETRIEVE,
+    STATISTICS_MESSAGE.FAILURE.RETRIEVE,
+    [],
+  )
+  async getRevenueDetail(
+    date?: string,
+    month?: string,
+    year?: string,
+    all?: string,
+  ) {
+    const isAll = all === 'true' || all === '1';
+
+    const where: Prisma.OrderWhereInput = {
+      orderStatus: { in: this.REVENUE_STATUSES },
+    };
+    let scope: 'day' | 'month' | 'year' | 'all' = 'all';
+    let startDate: Date | null = null;
+    let endDate: Date | null = null;
+
+    if (!isAll) {
+      if (date) {
+        startDate = new Date(`${date}T00:00:00`);
+        endDate = new Date(startDate);
+        endDate.setDate(endDate.getDate() + 1);
+        scope = 'day';
+      } else if (year && month) {
+        const m = Number(month);
+        startDate = new Date(Number(year), m - 1, 1);
+        endDate = new Date(Number(year), m, 1);
+        scope = 'month';
+      } else if (year) {
+        startDate = new Date(Number(year), 0, 1);
+        endDate = new Date(Number(year) + 1, 0, 1);
+        scope = 'year';
+      } else {
+        const now = new Date();
+        startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        endDate = new Date(startDate);
+        endDate.setDate(endDate.getDate() + 1);
+        scope = 'day';
+      }
+      where.updatedAt = { gte: startDate, lt: endDate };
+    }
+
+    const orders = await this.prisma.order.findMany({
+      where,
+      orderBy: { updatedAt: 'asc' },
+      select: {
+        orderId: true,
+        updatedAt: true,
+        totalPrice: true,
+        paymentMethod: true,
+        orderStatus: true,
+        user: { select: { name: true } },
+      },
+    });
+
+    const mapped = orders.map((o) => ({
+      orderId: o.orderId,
+      date: o.updatedAt.toISOString(),
+      customerName: o.user?.name ?? null,
+      paymentMethod: o.paymentMethod,
+      orderStatus: o.orderStatus,
+      totalPrice: Number(o.totalPrice),
+    }));
+
+    const totalRevenue = mapped.reduce((sum, o) => sum + o.totalPrice, 0);
+
+    return {
+      revenueDetail: {
+        scope,
+        startDate: startDate ? startDate.toISOString() : null,
+        endDate: endDate ? endDate.toISOString() : null,
+        totalOrders: mapped.length,
+        totalRevenue,
+        orders: mapped,
+      },
+    };
+  }
+
+  @HandleErrors(
+    STATISTICS_MESSAGE.SUCCESS.RETRIEVE,
+    STATISTICS_MESSAGE.FAILURE.RETRIEVE,
+    [],
+  )
+  async getDistributorPaymentsSummary(
+    date?: string,
+    month?: string,
+    year?: string,
+    all?: string,
+  ) {
+    const isAll = all === 'true' || all === '1';
+
+    if (isAll) {
+      const aggregate = await this.prisma.distributor.aggregate({
+        _sum: { amount: true },
+        _count: { id: true },
+      });
+
+      return {
+        distributorSummary: {
+          scope: 'all' as const,
+          startDate: null,
+          endDate: null,
+          totalAmount: Number(aggregate._sum.amount ?? 0),
+          totalTransactions: aggregate._count.id ?? 0,
+        },
+      };
+    }
+
+    let startDate: Date;
+    let endDate: Date;
+    let scope: 'day' | 'month' | 'year';
+
+    if (date) {
+      startDate = new Date(`${date}T00:00:00`);
+      endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + 1);
+      scope = 'day';
+    } else if (year && month) {
+      const m = Number(month);
+      startDate = new Date(Number(year), m - 1, 1);
+      endDate = new Date(Number(year), m, 1);
+      scope = 'month';
+    } else if (year) {
+      startDate = new Date(Number(year), 0, 1);
+      endDate = new Date(Number(year) + 1, 0, 1);
+      scope = 'year';
+    } else {
+      const now = new Date();
+      startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + 1);
+      scope = 'day';
+    }
+
+    const aggregate = await this.prisma.distributor.aggregate({
+      _sum: { amount: true },
+      _count: { id: true },
+      where: {
+        transactionDate: { gte: startDate, lt: endDate },
+      },
+    });
+
+    return {
+      distributorSummary: {
+        scope,
+        startDate: startDate.toISOString(),
+        endDate: endDate.toISOString(),
+        totalAmount: Number(aggregate._sum.amount ?? 0),
+        totalTransactions: aggregate._count.id ?? 0,
       },
     };
   }
@@ -88,7 +342,7 @@ export class StatisticsService {
         COALESCE(SUM("total_price"), 0) AS "totalRevenue",
         COUNT("id") AS "totalOrders"
       FROM "trx_orders"
-      WHERE "order_status" = ${OrderStatus.COMPLETED}::"OrderStatus"
+      WHERE "order_status" IN (${OrderStatus.COMPLETED}::"OrderStatus", ${OrderStatus.DELIVERED}::"OrderStatus")
         AND "updated_at" >= ${startDate}
         AND "updated_at" < ${endDate}
       GROUP BY EXTRACT(MONTH FROM "updated_at")
@@ -118,8 +372,9 @@ export class StatisticsService {
     year: string,
     topCount: number,
     month: number,
+    date?: string,
   ): Promise<{ topSellingProducts: topSellingProductsDto[] }> {
-    const { startDate, endDate } = this.getDateRange(year, month);
+    const { startDate, endDate } = this.getDateRange(year, month, date);
 
     const rawData = await this.prisma.$queryRaw<topSellingProductsDto[]>`
       SELECT 
@@ -131,7 +386,7 @@ export class StatisticsService {
       FROM "trx_order_items" oi
       JOIN "mst_products" p ON oi."product_id" = p."id"
       JOIN "trx_orders" o ON oi."order_id" = o."id"
-      WHERE o."order_status" = ${OrderStatus.COMPLETED}::"OrderStatus"
+      WHERE o."order_status" IN (${OrderStatus.COMPLETED}::"OrderStatus", ${OrderStatus.DELIVERED}::"OrderStatus")
         AND o."updated_at" >= ${startDate}
         AND o."updated_at" < ${endDate}
       GROUP BY p."id"
@@ -161,8 +416,9 @@ export class StatisticsService {
     year: string,
     topCount: number,
     month: number,
+    date?: string,
   ): Promise<{ topCategories: TopCategoryDto[] }> {
-    const { startDate, endDate } = this.getDateRange(year, month);
+    const { startDate, endDate } = this.getDateRange(year, month, date);
 
     const rawData = await this.prisma.$queryRaw<TopCategoryDto[]>`
       SELECT 
@@ -173,7 +429,7 @@ export class StatisticsService {
       JOIN "mst_products" p ON oi."product_id" = p."id"
       JOIN "mst_categories" c ON p."category_id" = c."id"
       JOIN "trx_orders" o ON oi."order_id" = o."id"
-      WHERE o."order_status" = ${OrderStatus.COMPLETED}::"OrderStatus"
+      WHERE o."order_status" IN (${OrderStatus.COMPLETED}::"OrderStatus", ${OrderStatus.DELIVERED}::"OrderStatus")
         AND o."updated_at" >= ${startDate}
         AND o."updated_at" < ${endDate}
       GROUP BY c."name"
@@ -203,8 +459,9 @@ export class StatisticsService {
     year: string,
     topCount: number,
     month: number,
+    date?: string,
   ): Promise<{ topPaymentMethods: TopPaymentMethodDto[] }> {
-    const { startDate, endDate } = this.getDateRange(year, month);
+    const { startDate, endDate } = this.getDateRange(year, month, date);
 
     const rawData = await this.prisma.$queryRaw<TopPaymentMethodDto[]>`
       SELECT 
@@ -213,7 +470,7 @@ export class StatisticsService {
         SUM(oi."subtotal") AS "totalRevenue"
       FROM "trx_orders" o
       JOIN "trx_order_items" oi ON o."id" = oi."order_id"
-      WHERE o."order_status" = ${OrderStatus.COMPLETED}::"OrderStatus"
+      WHERE o."order_status" IN (${OrderStatus.COMPLETED}::"OrderStatus", ${OrderStatus.DELIVERED}::"OrderStatus")
         AND o."updated_at" >= ${startDate}
         AND o."updated_at" < ${endDate}
       GROUP BY o."payment_method"
@@ -290,8 +547,9 @@ export class StatisticsService {
     year: string,
     topCount: number,
     month: number,
+    date?: string,
   ): Promise<{ topDeliveryOptions: TopDeliveryOptionDto[] }> {
-    const { startDate, endDate } = this.getDateRange(year, month);
+    const { startDate, endDate } = this.getDateRange(year, month, date);
 
     const rawData = await this.prisma.$queryRaw<TopDeliveryOptionDto[]>`
       SELECT
@@ -299,7 +557,7 @@ export class StatisticsService {
         COUNT(o."id") AS "totalTransactions",
         COALESCE(SUM(o."total_price"), 0) AS "totalRevenue"
       FROM "trx_orders" o
-      WHERE o."order_status" = ${OrderStatus.COMPLETED}::"OrderStatus"
+      WHERE o."order_status" IN (${OrderStatus.COMPLETED}::"OrderStatus", ${OrderStatus.DELIVERED}::"OrderStatus")
         AND o."updated_at" >= ${startDate}
         AND o."updated_at" < ${endDate}
       GROUP BY o."order_type"
@@ -327,7 +585,7 @@ export class StatisticsService {
     const orderYears = await this.prisma.$queryRaw<{ year: number }[]>`
       SELECT DISTINCT EXTRACT(YEAR FROM "updated_at") AS year
       FROM "trx_orders"
-      WHERE "order_status" = ${OrderStatus.COMPLETED}::"OrderStatus"
+      WHERE "order_status" IN (${OrderStatus.COMPLETED}::"OrderStatus", ${OrderStatus.DELIVERED}::"OrderStatus")
       ORDER BY year DESC;
     `;
 
@@ -345,4 +603,74 @@ export class StatisticsService {
 
     return { availableYears };
   }
+
+  @HandleErrors(
+    STATISTICS_MESSAGE.SUCCESS.RETRIEVE,
+    STATISTICS_MESSAGE.FAILURE.RETRIEVE,
+    [],
+  )
+  async getTopProductPairs(limit = 10): Promise<{ productPairs: ProductPairDto[] }> {
+    // Ambil semua order yang punya ≥2 item dengan status revenue
+    const orders = await this.prisma.order.findMany({
+      where: { orderStatus: { in: this.REVENUE_STATUSES } },
+      select: {
+        items: {
+          select: {
+            product: {
+              select: {
+                id: true,
+                name: true,
+                imageUrl: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    // Hitung frekuensi pasangan produk
+    const pairCount = new Map<string, { count: number; productA: { id: string; name: string; imageUrl: string | null }; productB: { id: string; name: string; imageUrl: string | null } }>();
+
+    for (const order of orders) {
+      const products = order.items
+        .map((item) => item.product)
+        .filter(Boolean);
+
+      if (products.length < 2) continue;
+
+      // Generate semua kombinasi unik (A, B) dimana idA < idB
+      for (let i = 0; i < products.length; i++) {
+        for (let j = i + 1; j < products.length; j++) {
+          const [a, b] = [products[i], products[j]].sort((x, y) =>
+            x.id.localeCompare(y.id),
+          );
+          const key = `${a.id}__${b.id}`;
+          const existing = pairCount.get(key);
+          if (existing) {
+            existing.count++;
+          } else {
+            pairCount.set(key, { count: 1, productA: a, productB: b });
+          }
+        }
+      }
+    }
+
+    // Urutkan berdasarkan frekuensi tertinggi, ambil top N
+    const productPairs = Array.from(pairCount.values())
+      .sort((a, b) => b.count - a.count)
+      .slice(0, limit)
+      .map((pair) => ({
+        productA: pair.productA,
+        productB: pair.productB,
+        count: pair.count,
+      }));
+
+    return { productPairs };
+  }
 }
+
+type ProductPairDto = {
+  productA: { id: string; name: string; imageUrl: string | null };
+  productB: { id: string; name: string; imageUrl: string | null };
+  count: number;
+};

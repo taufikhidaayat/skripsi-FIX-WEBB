@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Poin & Riwayat Poin Pelanggan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.pts-layout{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+.pts-balance{border:2px solid #000;padding:14px;background:#f5f5f5}
+.pts-coin{width:26px;height:26px;border-radius:50%;border:1px solid #000;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;margin-bottom:6px}
+.pts-num{font-size:34px;font-weight:bold;line-height:1}
+.trx-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.trx-row:last-child{border-bottom:none}
+.trx-ico{width:24px;height:24px;border-radius:50%;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;background:#fff}
+.trx-amt{font-size:11px;font-weight:bold;flex-shrink:0}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Poin &amp; Riwayat Poin — Aplikasi Pelanggan</span></div>
+<div class="screen">
+
+  <!-- Header Stub -->
+  <div class="header-stub">
+    <div class="h-main">
+      <div class="h-logo">Logo Toko</div>
+      <div class="h-search">Cari produk...</div>
+      <div class="h-nav">
+        <span>ID/EN</span>
+        <span class="points" style="border:1px solid #000;border-radius:10px;background:#000;color:#fff;font-weight:bold;white-space:nowrap;padding:2px 7px;font-size:8px">Poin 1.250</span>
+        <span class="cart">[K]<span class="cart-dot"></span></span>
+        <span>[P]</span>
+        <span>[Profil]</span>
+      </div>
+    </div>
+    <div class="h-ann">Teks Pengumuman Aktif Toko <span class="h-ann-x">&times;</span></div>
+    <div class="h-sub">
+      <div class="h-sub-links">
+        <span class="h-sub-link">Produk</span>
+        <span class="h-sub-link">Kategori</span>
+        <span class="h-sub-link">Brand</span>
+      </div>
+      <div class="h-sub-right">
+        <span class="h-sub-link">FAQ</span>
+        <span class="h-sub-btn">Email Dukungan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten -->
+  <div style="padding:10px 14px">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">Beranda <span>&rsaquo;</span> Profil <span>&rsaquo;</span> Poin</div>
+
+    <!-- Judul Halaman -->
+    <div style="margin:8px 0 12px">
+      <div style="font-size:14px;font-weight:bold">Poin Saya</div>
+      <div style="font-size:9px;color:#666">Kumpulkan poin dari ulasan dan tukarkan saat checkout</div>
+    </div>
+
+    <div class="pts-layout">
+
+      <!-- Kartu Saldo Poin (kiri, sticky) -->
+      <div>
+        <div class="pts-balance">
+          <div class="pts-coin"></div>
+          <div style="font-size:8px;text-transform:uppercase;color:#555;letter-spacing:.5px">Saldo Poin Saat Ini</div>
+          <div class="pts-num">1.250</div>
+          <div style="font-size:8px;color:#666;margin-top:6px;line-height:1.4">1 poin = Rp 1. Tukarkan poin saat checkout, maksimal 50% dari total belanja.</div>
+        </div>
+      </div>
+
+      <!-- Daftar Riwayat Poin (kanan) -->
+      <div class="info-card" style="padding:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #000">
+          <div style="font-size:11px;font-weight:bold">Riwayat Poin</div>
+          <div style="font-size:8px;color:#888">24 transaksi</div>
+        </div>
+
+        <div style="padding:4px 12px">
+
+          <div class="trx-row">
+            <div class="trx-ico">+</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:9px;font-weight:bold">Poin dari ulasan produk</div>
+              <div style="font-size:8px;color:#888"><span style="border-bottom:1px solid #000">ORD-2024-018</span> &middot; 22 Apr 2026, 14:30</div>
+            </div>
+            <div class="trx-amt">+250</div>
+          </div>
+
+          <div class="trx-row">
+            <div class="trx-ico">&minus;</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:9px;font-weight:bold">Penukaran poin saat checkout</div>
+              <div style="font-size:8px;color:#888"><span style="border-bottom:1px solid #000">ORD-2024-017</span> &middot; 20 Apr 2026, 09:12</div>
+            </div>
+            <div class="trx-amt">&minus;500</div>
+          </div>
+
+          <div class="trx-row">
+            <div class="trx-ico">+</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:9px;font-weight:bold">Poin dari ulasan produk</div>
+              <div style="font-size:8px;color:#888"><span style="border-bottom:1px solid #000">ORD-2024-015</span> &middot; 18 Apr 2026, 16:45</div>
+            </div>
+            <div class="trx-amt">+180</div>
+          </div>
+
+          <div class="trx-row">
+            <div class="trx-ico"></div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:9px;font-weight:bold">Penyesuaian poin oleh admin</div>
+              <div style="font-size:8px;color:#888">15 Apr 2026, 11:00</div>
+            </div>
+            <div class="trx-amt">+100</div>
+          </div>
+
+          <div class="trx-row">
+            <div class="trx-ico">+</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:9px;font-weight:bold">Poin dari ulasan produk</div>
+              <div style="font-size:8px;color:#888"><span style="border-bottom:1px solid #000">ORD-2024-012</span> &middot; 12 Apr 2026, 08:30</div>
+            </div>
+            <div class="trx-amt">+220</div>
+          </div>
+
+        </div>
+
+        <!-- Navigasi halaman -->
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px solid #000;font-size:9px">
+          <div class="btn btn-sm">&lsaquo; Sebelumnya</div>
+          <div style="color:#666">Halaman 1 dari 5</div>
+          <div class="btn btn-sm">Berikutnya &rsaquo;</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="font-size:7px;color:#888;margin-top:8px">
+      Ikon [+] = poin masuk dari ulasan (EARN_REVIEW, hijau di sistem) &bull; [&minus;] = penukaran poin saat checkout (REDEEM_ORDER, merah) &bull; [] = penyesuaian admin (ADJUST) &bull; Kode pesanan dapat diklik menuju detail pesanan.
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

@@ -2,7 +2,7 @@
 
 import { Brand } from "@/types/brand/brand";
 import { Category } from "@/types/category/category";
-import { FilterSelect } from "./FilterSelect";
+import { SearchableFilterSelect } from "./SearchableFilterSelect";
 import { SortOrder } from "@/enum/sortOrder";
 import { useTranslations } from "next-intl";
 
@@ -42,33 +42,35 @@ export default function ProductFilterBar({
     return (
         <div className="flex flex-wrap gap-4 justify-between items-center mb-6">
             <div className="flex flex-wrap gap-4">
-                <FilterSelect
+                <SearchableFilterSelect
                     label={t("category")}
                     value={category}
                     options={categories.map((c) => ({ label: c.name, value: c.name.toLowerCase() }))}
                     onChange={onCategoryChange}
                 />
-                <FilterSelect
+                <SearchableFilterSelect
                     label={t("brand")}
                     value={brand}
                     options={brands.map((b) => ({ label: b.name, value: b.name.toLowerCase() }))}
                     onChange={onBrandChange}
                 />
-                <FilterSelect
+                <SearchableFilterSelect
                     label={t("priceRange.label")}
                     value={priceRange}
                     options={priceRanges}
                     onChange={onPriceRangeChange}
+                    hideSearch
                 />
             </div>
 
             <div className="ml-auto">
-                <FilterSelect
+                <SearchableFilterSelect
                     label={t("sort.label")}
-                    isSort
                     value={sortOrder}
                     options={sortOptions}
                     onChange={onSortChange}
+                    hideAllOption
+                    hideSearch
                 />
             </div>
         </div>

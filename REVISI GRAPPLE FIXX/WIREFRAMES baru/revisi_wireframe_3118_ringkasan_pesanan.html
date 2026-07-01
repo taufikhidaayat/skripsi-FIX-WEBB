@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Ringkasan Pesanan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Detail Pesanan — Komponen Ringkasan Pesanan</span></div>
+
+<div class="screen">
+  <div style="padding:14px;max-width:520px">
+    <div class="info-card" style="margin-bottom:0">
+      <div class="info-card-title">Ringkasan Pesanan</div>
+
+      <!-- Daftar Item -->
+      <div style="display:flex;gap:7px;padding:6px 0;border-bottom:1px solid #eee;align-items:center">
+        <div class="img-ph" style="width:38px;height:38px;flex-shrink:0"><span>Produk</span></div>
+        <div style="flex:1;font-size:9px">
+          <div style="font-weight:bold">Nama Produk A</div>
+          <div style="color:#666">x2 &bull; Rp 25.000 / pcs</div>
+        </div>
+        <div style="font-size:9px;font-weight:bold">Rp 50.000</div>
+      </div>
+      <div style="display:flex;gap:7px;padding:6px 0;border-bottom:1px solid #eee;align-items:center">
+        <div class="img-ph" style="width:38px;height:38px;flex-shrink:0"><span>Produk</span></div>
+        <div style="flex:1;font-size:9px">
+          <div style="font-weight:bold">Nama Produk B</div>
+          <div style="color:#666">x1 &bull; Rp 135.000 / pcs (harga grosir)</div>
+        </div>
+        <div style="font-size:9px;font-weight:bold">Rp 135.000</div>
+      </div>
+
+      <!-- Rincian Harga -->
+      <div style="margin-top:10px">
+        <div class="price-row"><span>Total Harga</span><span>Rp 185.000</span></div>
+        <div class="price-row"><span>Biaya Pengiriman <span style="font-size:7px;color:#888">(hanya pesanan antar)</span></span><span style="color:#0a0">Gratis</span></div>
+        <div class="price-row"><span>Diskon Pembelian Pertama (10%)</span><span>- Rp 18.500</span></div>
+        <div class="price-row"><span>Poin Digunakan</span><span>- Rp 500</span></div>
+        <div class="price-row"><span>Pajak <span style="font-size:7px;color:#888">(kode unik transfer)</span></span><span>Rp 152</span></div>
+        <div class="price-row total"><span>Total Pembayaran</span><span>Rp 166.152</span></div>
+      </div>
+
+      <!-- Tombol Aksi (kondisional) -->
+      <div style="margin-top:12px;border-top:1px dashed #ccc;padding-top:10px">
+
+        <!-- Kondisi 1: Belum bayar + masih bisa dibatalkan -->
+        <div style="border:1px dashed #ccc;padding:6px;margin-bottom:10px">
+          <div style="font-size:8px;font-weight:bold;margin-bottom:5px;color:#555">[KONDISI 1] Status: Menunggu Pembayaran</div>
+          <div style="display:flex;gap:5px">
+            <div class="btn-primary btn-sm" style="flex:1;text-align:center">Lengkapi Pembayaran</div>
+            <div class="btn btn-sm" style="flex:1;text-align:center">Batalkan Pesanan</div>
+          </div>
+        </div>
+
+        <!-- Kondisi 2: Sedang diproses (tidak bisa dibatalkan) -->
+        <div style="border:1px dashed #ccc;padding:6px;margin-bottom:10px">
+          <div style="font-size:8px;font-weight:bold;margin-bottom:5px;color:#555">[KONDISI 2] Status: Sedang Diproses</div>
+          <div style="border:1px solid #aaa;padding:6px;font-size:8px;color:#666;text-align:center">Pesanan tidak dapat dibatalkan karena sudah dalam proses</div>
+        </div>
+
+        <!-- Kondisi 3: Selesai -->
+        <div style="border:1px dashed #ccc;padding:6px">
+          <div style="font-size:8px;font-weight:bold;margin-bottom:5px;color:#555">[KONDISI 3] Status: Selesai</div>
+          <div style="display:flex;gap:5px">
+            <div class="btn-primary btn-sm" style="flex:1;text-align:center">Beri Ulasan</div>
+            <div class="btn btn-sm" style="flex:1;text-align:center">Pesan Lagi</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

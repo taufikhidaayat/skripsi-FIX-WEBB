@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Pengumuman CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Manajemen Pengumuman — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai komponen Sidebar.tsx — 5 grup menu, halaman ini diakses via URL /announcements, tidak ada di sidebar) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">E-Commerce</div>
+      <div class="sidebar-menu">
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Main Menu</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Product Management</div>
+        <div class="sidebar-item">Brand</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Orders</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Pengeluaran</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">User Management</div>
+        <div class="sidebar-item">Pengguna</div>
+      </div>
+      <div style="padding:7px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888">Admin</div>
+        </div>
+        <div style="border:1px solid #aaa;padding:3px 5px;font-size:8px">⎋</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Manajemen Pengumuman</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <div class="cms-ph">
+          <div>
+            <div class="cms-page-title">Manajemen Pengumuman</div>
+            <div style="font-size:8px;color:#666;margin-top:2px">Kelola pengumuman untuk pelanggan, seperti info libur atau promo spesial.</div>
+          </div>
+          <div class="btn-primary btn-sm">+ Tambah Pengumuman</div>
+        </div>
+
+        <!-- Search & Sort Bar -->
+        <div class="sf-bar">
+          <div class="sf-input" style="flex:1">Cari judul / isi pengumuman...</div>
+          <div class="sf-select">Urutkan: Judul</div>
+          <div class="sf-select">Asc / Desc</div>
+          <div class="sf-select">Tampil: 10</div>
+        </div>
+
+        <!-- Tabel Pengumuman -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Judul</th>
+                <th>Isi</th>
+                <th>Status</th>
+                <th>Tanggal Mulai</th>
+                <th>Tanggal Berakhir</th>
+                <th>Update Terakhir</th>
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div style="font-weight:bold">Libur Lebaran 2026</div></td>
+                <td><div style="color:#555">Toko tutup tanggal 1-3 April untuk merayakan Idul Fitri...</div></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:4px">
+                    <div style="width:18px;height:10px;background:#000;border-radius:6px;position:relative">
+                      <div style="position:absolute;right:1px;top:1px;width:8px;height:8px;background:#fff;border-radius:50%"></div>
+                    </div>
+                    <span style="font-size:8px;font-weight:bold">Aktif</span>
+                  </div>
+                </td>
+                <td>28 Mar 2026</td>
+                <td>05 Apr 2026</td>
+                <td>
+                  <div>27 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">10:24</div>
+                </td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div><div class="act-btn">H</div></div></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div style="font-weight:bold">Promo Akhir Tahun</div></td>
+                <td><div style="color:#555">Diskon hingga 50% untuk semua produk pilihan selama Desember...</div></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:4px">
+                    <div style="width:18px;height:10px;background:#aaa;border-radius:6px;position:relative">
+                      <div style="position:absolute;left:1px;top:1px;width:8px;height:8px;background:#fff;border-radius:50%"></div>
+                    </div>
+                    <span style="font-size:8px;color:#888">Nonaktif</span>
+                  </div>
+                </td>
+                <td>01 Des 2025</td>
+                <td>31 Des 2025</td>
+                <td>
+                  <div>20 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">14:30</div>
+                </td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div><div class="act-btn">H</div></div></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div style="font-weight:bold">Jam Operasional Baru</div></td>
+                <td><div style="color:#555">Mulai 1 Mei kami buka pukul 08:00 - 21:00 setiap hari...</div></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:4px">
+                    <div style="width:18px;height:10px;background:#000;border-radius:6px;position:relative">
+                      <div style="position:absolute;right:1px;top:1px;width:8px;height:8px;background:#fff;border-radius:50%"></div>
+                    </div>
+                    <span style="font-size:8px;font-weight:bold">Aktif</span>
+                  </div>
+                </td>
+                <td>01 Mei 2026</td>
+                <td>-</td>
+                <td>
+                  <div>26 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">09:15</div>
+                </td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div><div class="act-btn">H</div></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:4px">Keterangan: [E] = Edit &bull; [H] = Hapus</div>
+
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Modal Tambah/Edit Pengumuman -->
+        <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Tambah / Edit Pengumuman:</div>
+          <div class="modal-box" style="max-width:420px">
+            <div class="modal-header">
+              <div class="modal-header-title">Tambah Pengumuman</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div class="form-group">
+                <div class="form-label">Judul Pengumuman <span style="color:#888">*</span></div>
+                <div class="form-input">Contoh: Libur Lebaran, Promo Akhir Tahun...</div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Isi Pengumuman <span style="color:#888">*</span></div>
+                <div class="form-textarea" style="min-height:50px">Tulis isi pengumuman yang akan ditampilkan ke pelanggan...</div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Status Aktif</div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <div style="width:24px;height:12px;background:#000;border-radius:6px;position:relative">
+                    <div style="position:absolute;right:1px;top:1px;width:10px;height:10px;background:#fff;border-radius:50%"></div>
+                  </div>
+                  <span style="font-size:8px;font-weight:bold">Aktif</span>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="form-group">
+                  <div class="form-label">Tanggal Mulai <span style="color:#888;font-weight:normal">(opsional)</span></div>
+                  <div class="form-input">DD / MM / YYYY</div>
+                </div>
+                <div class="form-group">
+                  <div class="form-label">Tanggal Berakhir <span style="color:#888;font-weight:normal">(opsional)</span></div>
+                  <div class="form-input">DD / MM / YYYY</div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn-primary btn-sm" style="flex:1;text-align:center">Simpan</div>
+              <div class="btn btn-sm" style="flex:1;text-align:center">Batal</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

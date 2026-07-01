@@ -7,19 +7,9 @@ import { locales, Locale } from "@/lib/i18n";
 import Cookies from "js-cookie";
 
 const languageLabels: Record<string, { label: string; native: string; flag: string }> = {
-    ar: { label: "Arabic", native: "العربية", flag: "🇸🇦" },
-    cn: { label: "Chinese", native: "中文", flag: "🇨🇳" },
-    de: { label: "German", native: "Deutsch", flag: "🇩🇪" },
-    en: { label: "English", native: "English", flag: "🇬🇧" },
-    es: { label: "Spanish", native: "Español", flag: "🇪🇸" },
-    fr: { label: "French", native: "Français", flag: "🇫🇷" },
-    hi: { label: "Hindi", native: "हिन्दी", flag: "🇮🇳" },
     id: { label: "Indonesian", native: "Bahasa Indonesia", flag: "🇮🇩" },
-    jp: { label: "Japanese", native: "日本語", flag: "🇯🇵" },
+    en: { label: "English", native: "English", flag: "🇬🇧" },
     jv: { label: "Javanese", native: "Basa Jawa", flag: "🇮🇩" },
-    ko: { label: "Korean", native: "한국어", flag: "🇰🇷" },
-    ms: { label: "Malay", native: "Bahasa Melayu", flag: "🇲🇾" },
-    pt: { label: "Portuguese", native: "Português", flag: "🇧🇷" },
 };
 
 export default function LanguageSwitcher() {
@@ -55,7 +45,7 @@ export default function LanguageSwitcher() {
                     e.stopPropagation();
                     setIsOpen((prev) => !prev);
                 }}
-                className="flex items-center justify-center w-10 h-10 bg-white/15 hover:bg-white/25 border border-white/20 backdrop-blur-sm rounded-xl text-white transition-all duration-200"
+                className="flex items-center justify-center w-10 h-10 bg-white hover:bg-gray-50 border border-gray-200 shadow-sm rounded-xl text-gray-600 hover:text-green-700 transition-all duration-200"
                 title={current.native}
             >
                 <HiGlobeAlt className="text-lg" />
@@ -74,7 +64,7 @@ export default function LanguageSwitcher() {
                                         onClick={() => handleSwitch(locale)}
                                         className={`w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors ${
                                             isActive
-                                                ? "bg-blue-50 text-blue-700 font-medium"
+                                                ? "bg-green-50 text-green-700 font-medium"
                                                 : "text-gray-700 hover:bg-gray-50"
                                         }`}
                                     >
@@ -84,7 +74,7 @@ export default function LanguageSwitcher() {
                                             <span className="block text-[11px] text-gray-400">{lang?.label}</span>
                                         </div>
                                         {isActive && (
-                                            <span className="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0"></span>
+                                            <span className="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></span>
                                         )}
                                     </button>
                                 );

@@ -6,11 +6,11 @@ type SectionDividerProps = {
 export function SectionDivider({ label, className = "" }: SectionDividerProps) {
     return (
         <div className={`flex items-center gap-4 ${className}`}>
-            <div className="flex-grow border-t border-blue-400" />
-            <span className="text-sm text-blue-700 font-semibold bg-white px-2">
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-gray-300" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                 {label}
             </span>
-            <div className="flex-grow border-t border-blue-400" />
+            <div className="flex-1 h-px bg-gradient-to-l from-transparent via-gray-300 to-gray-300" />
         </div>
     );
 }

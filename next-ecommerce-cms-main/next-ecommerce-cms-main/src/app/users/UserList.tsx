@@ -73,7 +73,7 @@ export default function UserList({
         return (
             <tr
                 key={user.id}
-                className={`hover:bg-blue-50 ${index % 2 === 0 ? "bg-white" : "bg-gray-50"} border-t ${!isActive ? "italic" : ""}`}
+                className={`hover:bg-orange-50 transition-colors ${!isActive ? "italic" : ""}`}
             >
                 <td className={`px-6 py-4 text-sm ${baseText}`}>
                     {(currentPage - 1) * pageSize + index + 1}
@@ -82,7 +82,7 @@ export default function UserList({
                     {user.name || "N/A"}
                 </td>
                 <td className={`px-6 py-4 text-sm ${baseText}`}>
-                    {user.email || "N/A"}{user.isVerified ? <MdVerified className="inline text-green-500 ml-1" /> : null}
+                    {user.email || "N/A"}{user.role === UserRole.USER && user.isVerified ? <MdVerified className="inline text-green-500 ml-1" /> : null}
                 </td>
                 <td className={`px-6 py-4 text-sm ${baseText}`}>
                     {user.phone || "N/A"}
@@ -112,7 +112,7 @@ export default function UserList({
                 <td className="px-6 py-4 text-left">
                     <button
                         onClick={() => onClickDetail(user.id)}
-                        className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded mx-2"
+                        className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded-lg mx-2 transition-colors"
                     >
                         <FaInfoCircle />
                     </button>
@@ -120,7 +120,7 @@ export default function UserList({
                 <td className="px-6 py-4 text-right">
                     <button
                         onClick={() => onUpdate(user.id)}
-                        className="bg-blue-100 text-blue-600 hover:bg-blue-200 hover:text-blue-700 px-3 py-2 rounded mx-2"
+                        className="bg-blue-100 text-blue-600 hover:bg-blue-200 hover:text-blue-700 px-3 py-2 rounded-lg mx-2 transition-colors"
                     >
                         <FaEdit />
                     </button>

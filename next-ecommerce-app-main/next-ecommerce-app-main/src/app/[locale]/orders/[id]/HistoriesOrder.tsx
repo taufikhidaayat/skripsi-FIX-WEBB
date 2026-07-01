@@ -20,7 +20,6 @@ export default function HistoriesOrder({ histories }: Props) {
     READY_FOR_PICKUP: t("readyForPickup"),
     ON_DELIVERY: t("onDelivery"),
     DELIVERED: t("delivered"),
-    DELIVERY_FAILED: t("deliveryFailed"),
     PAID: t("paid"),
     PENDING: t("pending"),
     CANCELLED: t("cancelled"),

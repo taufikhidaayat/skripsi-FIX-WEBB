@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Pengguna CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Kelola Pengguna — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai komponen Sidebar.tsx — 5 grup menu) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">E-Commerce</div>
+      <div class="sidebar-menu">
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Main Menu</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Product Management</div>
+        <div class="sidebar-item">Brand</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Orders</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Pengeluaran</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">User Management</div>
+        <div class="sidebar-item active">Pengguna</div>
+      </div>
+      <div style="padding:7px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888">Admin</div>
+        </div>
+        <div style="border:1px solid #aaa;padding:3px 5px;font-size:8px">⎋</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Kelola Pengguna</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <!-- Page Header -->
+        <div style="margin-bottom:10px">
+          <div style="font-size:13px;font-weight:bold">Kelola Pengguna</div>
+          <div style="font-size:9px;color:#666;margin-top:1px">Lihat, tambah, dan kelola pengguna dengan peran dan status berbeda.</div>
+        </div>
+
+        <!-- Search + Sort + Filter Bar -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:10px">
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+            <div class="sf-input" style="flex:1">Cari nama, email, telepon, atau alamat...</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:8px">
+            <span style="color:#666;font-weight:bold">Urutkan:</span>
+            <div class="btn btn-sm" style="background:#000;color:#fff">Update Terakhir ↑↓</div>
+            <div class="btn btn-sm">Nama</div>
+            <div class="btn btn-sm">Email</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Filter:</span>
+            <div class="sf-select" style="min-width:75px">Peran Pengguna</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Tampilkan:</span>
+            <div class="sf-select" style="min-width:55px">5 item</div>
+          </div>
+        </div>
+
+        <!-- Tabel Pengguna (8 kolom: #, Nama, Email, Telepon, Peran, Update, Detail, Aksi) -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama Pengguna<br/><span style="font-size:7px;font-weight:normal;color:#888">Nama pengguna</span></th>
+                <th>Email<br/><span style="font-size:7px;font-weight:normal;color:#888">Email pengguna</span></th>
+                <th>Telepon<br/><span style="font-size:7px;font-weight:normal;color:#888">Nomor telepon</span></th>
+                <th>Peran<br/><span style="font-size:7px;font-weight:normal;color:#888">Admin/User</span></th>
+                <th>Pembaruan Terakhir<br/><span style="font-size:7px;font-weight:normal;color:#888">Tanggal modifikasi</span></th>
+                <th>Detail<br/><span style="font-size:7px;font-weight:normal;color:#888">Info pengguna</span></th>
+                <th style="text-align:right">Aksi<br/><span style="font-size:7px;font-weight:normal;color:#888">Edit</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Budi Santoso</td>
+                <td>budi@email.com <span class="badge-solid" style="font-size:7px;margin-left:3px">&#10003;</span></td>
+                <td>0812-xxxx-xxxx</td>
+                <td><span class="badge-outline">USER</span></td>
+                <td>27 Apr 2026<br/><span style="font-size:7px;color:#888">14:30</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Admin Internal</td>
+                <td>admin@email.com</td>
+                <td>0821-xxxx-xxxx</td>
+                <td><span class="badge-solid">ADMIN</span></td>
+                <td>27 Apr 2026<br/><span style="font-size:7px;color:#888">12:00</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+              <tr style="font-style:italic;color:#888">
+                <td>3</td>
+                <td>Siti Rahayu</td>
+                <td>siti@email.com</td>
+                <td>0831-xxxx-xxxx</td>
+                <td><span class="badge-dashed">Tidak Aktif</span></td>
+                <td>26 Apr 2026<br/><span style="font-size:7px;color:#888">09:15</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:6px">
+          [&#10003;] = Email Terverifikasi (hanya untuk USER) &bull; [i] kolom Detail (hijau di sistem) → modal detail pengguna &bull; [E] kolom Aksi (biru di sistem) → modal edit pengguna (3.148) &bull; Baris pengguna nonaktif tampil dengan italic + abu-abu.
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

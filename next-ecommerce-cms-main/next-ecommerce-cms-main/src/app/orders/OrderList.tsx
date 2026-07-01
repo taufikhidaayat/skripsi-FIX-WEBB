@@ -11,6 +11,27 @@ import { capitalizeWords } from "@/utils/stringUtils";
 import { FaEdit, FaInfoCircle } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 
+const orderStatusLabel: Record<string, string> = {
+    PENDING: "Menunggu",
+    PAID: "Dibayar",
+    PROCESSING: "Diproses",
+    READY_FOR_PICKUP: "Siap Diambil",
+    SHIPPED: "Dikirim",
+    ON_DELIVERY: "Dalam Pengiriman",
+    DELIVERED: "Terkirim",
+    COMPLETED: "Selesai",
+    CANCELLED: "Dibatalkan",
+};
+
+const paymentStatusLabel: Record<string, string> = {
+    UNPAID: "Belum Bayar",
+    PENDING: "Menunggu Verifikasi",
+    CONFIRMED: "Terkonfirmasi",
+    FAILED: "Gagal",
+    CANCELLED: "Dibatalkan",
+    REJECTED: "Ditolak",
+};
+
 type OrderListProps = {
     onUpdate: (orderId: string | undefined, paymentStatus: PaymentStatus, orderStatus: OrderStatus, orderType?: string) => void;
     onClickDetail: (productId: string | undefined) => void;
@@ -80,48 +101,56 @@ export default function OrderList({
     };
 
     return (
-        <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-md border-2 border-green-200 overflow-hidden">
+            <div className="overflow-x-auto">
             <table className="min-w-full table-auto">
-                <thead className="bg-gray-100 border-b border-gray-200">
+                <thead className="bg-gradient-to-r from-green-50 to-emerald-50/60 border-b-2 border-green-200">
                     <tr>
-                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-600">#</th>
-                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-600">
+                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-700">#</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-700">
                             {t("colOrderId")}
-                            <span className="block text-xs text-gray-400">{t("colOrderIdSub")}</span>
+                            <span className="block text-xs text-gray-400 font-normal mt-0.5">{t("colOrderIdSub")}</span>
                         </th>
-                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-600">
+                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-700">
                             {t("colCustomer")}
-                            <span className="block text-xs text-gray-400">{t("colCustomerSub")}</span>
+                            <span className="block text-xs text-gray-400 font-normal mt-0.5">{t("colCustomerSub")}</span>
                         </th>
-                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-600">
+                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-700">
                             {t("colOrderStatus")}
-                            <span className="block text-xs text-gray-400">{t("colOrderStatusSub")}</span>
+                            <span className="block text-xs text-gray-400 font-normal mt-0.5">{t("colOrderStatusSub")}</span>
                         </th>
-                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-600">
+                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-700">
                             {t("colTotalPrice")}
-                            <span className="block text-xs text-gray-400">{t("colTotalPriceSub")}</span>
+                            <span className="block text-xs text-gray-400 font-normal mt-0.5">{t("colTotalPriceSub")}</span>
                         </th>
-                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-600">
+                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-700">
                             {t("colLatestUpdate")}
-                            <span className="block text-xs text-gray-400">{t("colLatestUpdateSub")}</span>
+                            <span className="block text-xs text-gray-400 font-normal mt-0.5">{t("colLatestUpdateSub")}</span>
                         </th>
-                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-600">
+                        <th className="px-6 py-4 text-left text-sm font-bold text-gray-700">
                             {t("colDetails")}
-                            <span className="block text-xs text-gray-400">{t("colDetailsSub")}</span>
+                            <span className="block text-xs text-gray-400 font-normal mt-0.5">{t("colDetailsSub")}</span>
                         </th>
-                        <th className="px-6 py-4 text-right text-sm font-bold text-gray-600">
+                        <th className="px-6 py-4 text-right text-sm font-bold text-gray-700">
                             {t("colActions")}
-                            <span className="block text-xs text-gray-400">{t("colActionsSub")}</span>
+                            <span className="block text-xs text-gray-400 font-normal mt-0.5">{t("colActionsSub")}</span>
                         </th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-gray-100">
                     {onLoading ? (
                         <OrderListSkeleton />
                     ) : paginatedOrders.length > 0 ? (
                         paginatedOrders.map((order, index) => {
                             const isFinished = order.orderStatus === OrderStatus.COMPLETED || order.orderStatus === OrderStatus.DELIVERED;
-                            const isFailed = order.orderStatus === OrderStatus.CANCELLED || order.orderStatus === OrderStatus.DELIVERY_FAILED;
+                            // Order belum bayar yang sudah lewat 24 jam dianggap dibatalkan otomatis,
+                            // walau cron/lazy-cancel di backend belum sempat mengubah statusnya.
+                            const isExpired =
+                                order.orderStatus === OrderStatus.PENDING &&
+                                order.paymentStatus === PaymentStatus.UNPAID &&
+                                !!order.createdAt &&
+                                Date.now() - new Date(order.createdAt).getTime() > 24 * 60 * 60 * 1000;
+                            const isFailed = order.orderStatus === OrderStatus.CANCELLED || isExpired;
                             const unread = !isFinished && !isFailed && (isUnread?.(order.id) ?? false);
                             const needsVerification = !unread && !isFinished && !isFailed;
 
@@ -129,12 +158,12 @@ export default function OrderList({
                                 <tr
                                     key={order.id}
                                     className={`
-                                        border-t transition-all duration-500 ease-out border-l-4
+                                        transition-all duration-500 ease-out border-l-4
                                         ${unread
                                             ? "bg-blue-50 hover:bg-blue-100 border-l-blue-500"
                                             : needsVerification
                                                 ? "bg-amber-50 hover:bg-amber-100 border-l-amber-400"
-                                                : `hover:bg-blue-50 border-l-transparent ${index % 2 === 0 ? "bg-white" : "bg-gray-50"}`
+                                                : "hover:bg-gray-100 border-l-transparent"
                                         }
                                         text-gray-800
                                     `}
@@ -166,11 +195,25 @@ export default function OrderList({
                                     <td className="px-6 py-4 text-sm font-medium">
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center space-x-2">
-                                                <span className="font-semibold text-sm">{order.orderStatus || tc("na")}</span>
-                                                <span className="text-gray-500 text-xs">
-                                                    ({order.paymentStatus
-                                                        ? capitalizeWords(order.paymentStatus)
-                                                        : tc("na")} {t("paymentStatus").toLowerCase()})
+                                                <span className={`font-semibold text-sm ${
+                                                    order.orderStatus === OrderStatus.CANCELLED || isExpired
+                                                        ? "text-red-500 line-through"
+                                                        : order.orderStatus === OrderStatus.COMPLETED || order.orderStatus === OrderStatus.DELIVERED
+                                                            ? "text-green-600"
+                                                            : "text-gray-800"
+                                                }`}>
+                                                    {isExpired
+                                                        ? "Dibatalkan Otomatis"
+                                                        : orderStatusLabel[order.orderStatus] || order.orderStatus || tc("na")}
+                                                </span>
+                                                <span className={`text-xs ${
+                                                    order.paymentStatus === PaymentStatus.CANCELLED || isExpired
+                                                        ? "text-red-400 line-through"
+                                                        : "text-gray-500"
+                                                }`}>
+                                                    ({isExpired
+                                                        ? "Pembayaran Kedaluwarsa"
+                                                        : (order.paymentStatus && paymentStatusLabel[order.paymentStatus]) || (order.paymentStatus && capitalizeWords(order.paymentStatus)) || tc("na")})
                                                 </span>
                                             </div>
                                             {order.orderType && (
@@ -204,7 +247,7 @@ export default function OrderList({
                                     <td className="px-6 py-4 text-left">
                                         <button
                                             onClick={() => handleClickDetail(order.id)}
-                                            className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded mx-2"
+                                            className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded-lg mx-2 transition-colors"
                                         >
                                             <FaInfoCircle />
                                         </button>
@@ -212,7 +255,7 @@ export default function OrderList({
                                     <td className="px-6 py-4 text-right">
                                         <button
                                             onClick={() => handleClickUpdate(order)}
-                                            className={`px-3 py-2 rounded mx-2 ${isFinished || isFailed
+                                            className={`px-3 py-2 rounded-lg mx-2 transition-colors ${isFinished || isFailed
                                                 ? "bg-gray-100 text-gray-400 cursor-not-allowed"
                                                 : unread
                                                     ? "bg-blue-500 text-white hover:bg-blue-600 shadow-md shadow-blue-200 animate-pulse"
@@ -237,6 +280,7 @@ export default function OrderList({
                     )}
                 </tbody>
             </table>
+            </div>
         </div>
     );
 }

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Daftar Pesanan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.order-card-full{border:1px solid #000;padding:10px 12px;margin-bottom:8px}
+.order-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #ddd}
+.order-card-id{font-size:10px;font-weight:bold}
+.order-card-date{font-size:8px;color:#666}
+.order-card-body{display:flex;justify-content:space-between;align-items:flex-end}
+.order-card-meta{display:flex;flex-direction:column;gap:3px}
+.order-card-badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}
+.order-card-type{font-size:8px;color:#666}
+.order-card-total{text-align:right}
+.order-card-total-label{font-size:8px;color:#666;margin-bottom:2px}
+.order-card-total-val{font-size:11px;font-weight:bold}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Daftar Pesanan Pelanggan</span></div>
+<div class="screen">
+
+  <!-- Header Stub -->
+  <div class="header-stub">
+    <div class="h-main">
+      <div class="h-logo">Logo Toko</div>
+      <div class="h-search">Cari produk...</div>
+      <div class="h-nav">
+        <span>ID/EN</span>
+        <span class="points" style="border:1px solid #000;border-radius:10px;background:#000;color:#fff;font-weight:bold;white-space:nowrap;padding:2px 7px;font-size:8px">Poin 1.250</span>
+        <span class="cart">[K]<span class="cart-dot"></span></span>
+        <span>[P]</span>
+        <span>[Profil]</span>
+      </div>
+    </div>
+    <div class="h-ann">Teks Pengumuman Aktif Toko <span class="h-ann-x">&times;</span></div>
+    <div class="h-sub">
+      <div class="h-sub-links">
+        <span class="h-sub-link">Produk</span>
+        <span class="h-sub-link">Kategori</span>
+        <span class="h-sub-link">Brand</span>
+      </div>
+      <div class="h-sub-right">
+        <span class="h-sub-link">FAQ</span>
+        <span class="h-sub-btn">Email Dukungan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten -->
+  <div style="padding:10px 14px">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">Beranda <span>&rsaquo;</span> Daftar Pesanan</div>
+
+    <!-- Judul Halaman -->
+    <div style="margin:8px 0 12px">
+      <div style="font-size:14px;font-weight:bold">Daftar Pesanan</div>
+      <div style="font-size:9px;color:#666">Kelola dan pantau semua pesanan Anda</div>
+    </div>
+
+    <!-- Filter Status (sesuai FilterStatusOrder.tsx & OrderStatus enum:
+         PENDING, PAID, PROCESSING, SHIPPED, COMPLETED, CANCELLED — tidak ada "Semua") -->
+    <div style="display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap">
+      <div class="btn-primary btn-sm">Menunggu Pembayaran</div>
+      <div class="btn btn-sm">Lunas</div>
+      <div class="btn btn-sm">Diproses</div>
+      <div class="btn btn-sm">Dalam Pengiriman</div>
+      <div class="btn btn-sm">Selesai</div>
+      <div class="btn btn-sm">Dibatalkan</div>
+    </div>
+
+    <!-- Daftar Pesanan -->
+    <!-- Kartu pesanan: header = ID + tanggal + badge tipe (Pengiriman/Ambil di Toko)
+         Body berisi pratinjau 1 item, lalu footer = total + tombol Detail/Ulasan.
+         Badge status pesanan mengikuti OrderStatus enum sistem. -->
+
+    <!-- Kartu 1: PENDING (tab aktif) -->
+    <div class="order-card-full">
+      <div class="order-card-header">
+        <div>
+          <div class="order-card-id">ORD-2024-001</div>
+          <div class="order-card-date">20 April 2024, 14:35</div>
+        </div>
+        <!-- Badge tipe: Delivery atau Pickup -->
+        <div class="badge-outline" style="font-size:8px;align-self:flex-start">[Truk] Pengiriman</div>
+      </div>
+      <!-- Pratinjau item (1 dari N, bisa expand) -->
+      <div style="padding:6px 0;border-bottom:1px solid #eee;display:flex;gap:6px;align-items:center;font-size:9px">
+        <div style="width:28px;height:28px;border:1px dashed #aaa;background:#eee;display:flex;align-items:center;justify-content:center;font-size:7px;flex-shrink:0">Gbr</div>
+        <div style="flex:1">Nama Produk A &times; 2</div>
+        <div>Rp XX.XXX</div>
+      </div>
+      <div style="font-size:8px;color:#666;margin-top:3px">+ 2 produk lainnya</div>
+      <div class="order-card-body" style="margin-top:6px">
+        <div class="order-card-meta">
+          <div class="order-card-badges">
+            <span class="badge-outline">Menunggu Pembayaran</span>
+          </div>
+        </div>
+        <div class="order-card-total">
+          <div class="order-card-total-label">Total</div>
+          <div class="order-card-total-val">Rp 185.000</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;justify-content:flex-end">
+        <div class="btn btn-sm">Detail &rsaquo;</div>
+      </div>
+    </div>
+
+    <!-- Kartu 2: COMPLETED (ada tombol Ulasan) -->
+    <div class="order-card-full">
+      <div class="order-card-header">
+        <div>
+          <div class="order-card-id">ORD-2024-002</div>
+          <div class="order-card-date">18 April 2024, 09:20</div>
+        </div>
+        <div class="badge-outline" style="font-size:8px;align-self:flex-start">[Toko] Ambil di Toko</div>
+      </div>
+      <div style="padding:6px 0;border-bottom:1px solid #eee;display:flex;gap:6px;align-items:center;font-size:9px">
+        <div style="width:28px;height:28px;border:1px dashed #aaa;background:#eee;display:flex;align-items:center;justify-content:center;font-size:7px;flex-shrink:0">Gbr</div>
+        <div style="flex:1">Nama Produk B &times; 1</div>
+        <div>Rp XX.XXX</div>
+      </div>
+      <div class="order-card-body" style="margin-top:6px">
+        <div class="order-card-meta">
+          <div class="order-card-badges">
+            <span class="badge-solid">Selesai</span>
+          </div>
+        </div>
+        <div class="order-card-total">
+          <div class="order-card-total-label">Total</div>
+          <div class="order-card-total-val">Rp 45.000</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;justify-content:flex-end">
+        <div class="btn-primary btn-sm">★ Beri Ulasan (0/1)</div>
+        <div class="btn btn-sm">Detail &rsaquo;</div>
+      </div>
+    </div>
+
+    <!-- Kartu 3: CANCELLED -->
+    <div class="order-card-full">
+      <div class="order-card-header">
+        <div>
+          <div class="order-card-id">ORD-2024-003</div>
+          <div class="order-card-date">15 April 2024, 16:00</div>
+        </div>
+        <div class="badge-outline" style="font-size:8px;align-self:flex-start">[Truk] Pengiriman</div>
+      </div>
+      <div style="padding:6px 0;border-bottom:1px solid #eee;display:flex;gap:6px;align-items:center;font-size:9px">
+        <div style="width:28px;height:28px;border:1px dashed #aaa;background:#eee;display:flex;align-items:center;justify-content:center;font-size:7px;flex-shrink:0">Gbr</div>
+        <div style="flex:1">Nama Produk C &times; 2</div>
+        <div>Rp XX.XXX</div>
+      </div>
+      <div class="order-card-body" style="margin-top:6px">
+        <div class="order-card-meta">
+          <div class="order-card-badges">
+            <span class="badge-dashed">Dibatalkan</span>
+          </div>
+        </div>
+        <div class="order-card-total">
+          <div class="order-card-total-label">Total</div>
+          <div class="order-card-total-val">Rp 92.000</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;justify-content:flex-end">
+        <div class="btn btn-sm">Detail &rsaquo;</div>
+      </div>
+    </div>
+
+    <!-- State Kosong (conditional) -->
+    <div style="border:1px dashed #ccc;padding:20px;text-align:center;margin-top:4px">
+      <div style="font-size:11px;font-weight:bold;margin-bottom:4px">[Tampil jika belum ada pesanan]</div>
+      <div style="font-size:9px;color:#666">Data pesanan tidak ditemukan.</div>
+      <div class="btn" style="margin-top:8px;display:inline-block">Mulai Belanja</div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

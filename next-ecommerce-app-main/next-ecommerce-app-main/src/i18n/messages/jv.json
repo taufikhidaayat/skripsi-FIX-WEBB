@@ -1,4 +1,26 @@
 {
+    "wishlist": {
+        "title": "Wishlist",
+        "cardDescription": "Produk sing kok simpen",
+        "viewAll": "Deleng wishlist",
+        "add": "Tambah menyang wishlist",
+        "remove": "Busak saka wishlist",
+        "added": "Wis ditambahake menyang wishlist",
+        "removed": "Wis dibusak saka wishlist",
+        "error": "Gagal nganyari wishlist",
+        "savedTitle": "Wis Disimpen ing Wishlist!",
+        "savedDesc": "Produk iki wis kok simpen.",
+        "pageTitle": "Wishlist-ku",
+        "pageSubtitle": "Produk sing kok simpen kanggo mengko.",
+        "emptyTitle": "Wishlist isih kosong",
+        "emptyDescription": "Pencet ikon <heart></heart> ing kaca produk kanggo nyimpen ing kene.",
+        "browseProducts": "Delok Kabeh Produk",
+        "breadcrumb": {
+            "dashboard": "Beranda",
+            "profile": "Profil",
+            "wishlist": "Wishlist"
+        }
+    },
     "login": {
         "welcome": "Sugeng Rawuh",
         "subtitle": "Mlebu menyang akun panjenengan",
@@ -20,11 +42,15 @@
         "subtitle": "Gabung lan entuk tawaran istimewa",
         "name": "Jeneng Lengkap",
         "email": "Email",
-        "phone": "Nomor HP",
+        "phone": "Nomor HP / WhatsApp",
         "birthdate": "Tanggal Lair",
         "gender": "Jenis Kelamin",
+        "gender_male": "Lanang",
+        "gender_female": "Wadon",
+        "gender_other": "Ora pengin ngandhani",
         "language": "Preferensi Basa",
-        "password": "Sandi",
+        "optional": "opsional",
+        "password": "Gawe Sandi",
         "confirmPassword": "Konfirmasi Sandi",
         "signUpButton": "Daftar",
         "processing": "Proses...",
@@ -36,7 +62,9 @@
         "passwordsNotMatch": "Sandi ora cocog.",
         "success": "Registrasi sukses. Priksa email kanggo verifikasi akun.",
         "failed": "Registrasi gagal",
-        "unexpectedError": "Ana kesalahan. Coba maneh utawa gunakake email liyane."
+        "unexpectedError": "Ana kesalahan. Coba maneh utawa gunakake email liyane.",
+        "gender_male": "Lanang",
+        "gender_female": "Wadon"
     },
     "forgotPassword": {
         "title": "Reset Sandi Panjenengan",
@@ -80,14 +108,20 @@
             "brands": "Brand",
             "faqs": "FAQ",
             "emailSupport": "Email Dhukungan",
-            "supportEmailUrl": "mailto:articlehub@gmail.com?subject=Permintaan Dhukungan&body=Halo, aku butuh pitulungan karo..."
+            "supportEmailUrl": "https://instagram.com/galeri_maduku"
         },
         "banner": {
-            "badge": "🎉 Entuk Diskon 10% Pesenan Pertama",
+            "badge": "🎉 Diskon 5% Pesenan Pertama",
             "title": "Bahan Pangan Sehat dikirim kanthi rega istimewa",
-            "description": "Nikmati penawaran terbaik bahan pangan berkualitas, dikirim langsung menyang omah panjenengan. Blanja saiki lan entuk diskon 10% pesenan pertama!",
-            "cta": "Blanja Saiki & Diskon 10% →",
-            "imageAlt": "Delivery Hero"
+            "description": "Nikmati penawaran terbaik bahan pangan berkualitas, dikirim langsung menyang omah panjenengan. Blanja saiki lan entuk diskon 5% pesenan pertama!",
+            "cta": "Blanja Saiki & Diskon 5%",
+            "imageAlt": "Delivery Hero",
+            "galeriMaduku": {
+                "badge": "Brand Eksklusif",
+                "title": "Madu Asli Pilihan saka Galeri Maduku",
+                "description": "Kualitas kajamin ing saben tetese, madu murni pilihan paling apik saka Kita. Jaga kesehatanmu bareng MADUKU",
+                "cta": "Deleng Koleksi Maduku"
+            }
         },
         "categories": {
             "title": "Blanja Miturut Kategori",
@@ -122,6 +156,10 @@
             "dairyProducts": {
                 "title": "Produk Olahan Susu",
                 "subtitle": "Susu & keju"
+            },
+            "galeriMaduku": {
+                "title": "Galeri Maduku",
+                "subtitle": "Madu Asli Alami"
             }
         },
         "products": {
@@ -151,8 +189,23 @@
                 {
                     "question": "Pira wektu pengiriman?",
                     "answer": "Wektu pengiriman gumantung lokasi, biasane 1-3 dina kerja."
+                },
+                {
+                    "question": "Apa bisa njupuk pesenan langsung ing toko?",
+                    "answer": "Bisa. Pilih opsi njupuk ing toko nalika mesen, banjur jupuk pesenanmu ing alamat toko awakdhewe."
+                },
+                {
+                    "question": "Kepriye carane entuk poin?",
+                    "answer": "Poin dientuk kanthi menehi ulasan ing produk sing wis dituku. Saben ulasan menehi poin sing bisa dituker dadi potongan rega ing pesenan sabanjure."
                 }
             ]
+        },
+        "storeLocation": {
+            "title": "Panggonan Toko",
+            "subtitle": "Mampir langsung menyang toko awakdhewe",
+            "openInMaps": "Bukak ing Google Maps",
+            "directions": "Deleng Rute",
+            "addressFallback": "Alamat toko durung disetel"
         }
     },
     "brands": {
@@ -246,7 +299,20 @@
                 "orders": "Pesenan"
             },
             "title": "Rincian Pesenan Panjenengan",
-            "subtitle": "Priksa rangkuman pesenan, status pembayaran, lan info pengiriman ing ngisor iki."
+            "subtitle": "Priksa rangkuman pesenan, status pembayaran, lan info pengiriman ing ngisor iki.",
+            "cancelledBannerTitle": "Pesenan iki wis dibatalake",
+            "cancelledBannerDesc": "Pesenan iki wis dibatalake lan ora diproses maneh. Sampeyan bisa pesen maneh yen perlu.",
+            "processingBannerTitle": "Pembayaran wis disetujoni",
+            "processingBannerDesc": "Pesenan sampeyan lagi diproses. Ditunggu sedhela ya, bakal cepet disiapake.",
+            "processingBannerDescDelivery": "Pesenan sampeyan lagi disiapake. Yen wis siap, bakal cepet dikirim menyang alamat sampeyan.",
+            "readyPickupBannerTitle": "Pesenan Siap Dijupuk!",
+            "readyPickupBannerDesc": "Pesenan sampeyan wis siap. Monggo dijupuk langsung neng toko ya.",
+            "readyPickupHours": "Jam bukak toko: 07.00 – 20.00 WIB",
+            "onDeliveryBannerTitle": "Pesenan Lagi Dikirim!",
+            "onDeliveryBannerDesc": "Pesenan sampeyan lagi dikirim menyang alamat sampeyan. Mangga dipesthekake ana sing siap nampani ya.",
+            "deliveredBannerTitle": "Pesenan Wis Tekan!",
+            "deliveredBannerDesc": "Pesenan sampeyan wis tekan panggonan. Matur nuwun wis blanja, aja lali menehi ulasan ya!",
+            "deliveredAtLabel": "Tekan tanggal"
         },
         "info": {
             "title": "Informasi Pesenan",
@@ -274,17 +340,28 @@
             "totalPrice": "Total Regane",
             "deliveryFee": "Biaya Pengiriman",
             "couponDiscount": "Diskon Kupon",
-            "tax": "Pajak",
+            "tax": "Biaya Admin",
             "total": "Total",
             "orderAgain": "Pesen Meneh",
             "leaveReview": "Tulis Ulasan",
             "updateReview": "Update Ulasan",
-            "completePayment": "Rampungake Pembayaran"
+            "completePayment": "Rampungake Pembayaran",
+            "cancelOrder": "Batalake Pesenan",
+            "cannotCancelNotice": "Pesenan sing wis dibayar ora bisa dibatalake. Yen butuh bantuan, hubungi admin kita.",
+            "waitingVerificationNotice": "Matur nuwun wis blanja neng Toko Langgananku. Mangga ngenteni admin mriksa pembayaranmu. Bakal dakproses sak cepete.",
+            "free": "Gratis",
+            "pointsUsed": "Diskon Poin",
+            "firstPurchaseDiscount": "Diskon Pelanggan Anyar ({percent}%)",
+            "reviewFinal": "Ulasan Final",
+            "reviewLocked": "Ulasan wis final. Saben item mung bisa diowahi 1 kali."
         },
         "modal": {
             "reorderTitle": "Pesen Meneh Barang",
             "reorderMessage": "Pesen maneh bakal ngganti isi keranjang panjenengan. Apa panjenengan yakin arep nerusake?",
-            "reorderConfirmButton": "Pesen Meneh"
+            "reorderConfirmButton": "Pesen Meneh",
+            "cancelTitle": "Batalake Pesenan",
+            "cancelMessage": "Apa sampeyan yakin arep mbatalake pesenan iki? Tindakan iki ora bisa dibatalake maneh.",
+            "cancelConfirmButton": "Ya, Batalake Pesenan"
         },
         "payment": {
             "title": "Informasi Pembayaran",
@@ -306,6 +383,7 @@
             "rejected": "Pembayaran ditolak amarga bukti ora valid.",
             "posPaid": "Pesenan wis ditandai dibayar, nanging ora ana catatan transaksi amarga liwat sistem POS.",
             "transactionId": "ID Transaksi",
+            "viewProof": "Gedhekake bukti pembayaran",
             "toast": {
                 "success": "Metode pembayaran sukses diganti.",
                 "error": "Gagal ngowahi metode pembayaran."
@@ -313,7 +391,38 @@
         },
         "toast": {
             "reorderSuccess": "Produk wis dipesen maneh! Priksa keranjang panjenengan.",
-            "reorderFailed": "Gagal pesen maneh!"
+            "reorderFailed": "Gagal pesen maneh!",
+            "cancelSuccess": "Pesenan kasil dibatalake.",
+            "cancelFailed": "Gagal mbatalake pesenan."
+        },
+        "returns": {
+            "title": "Retur Barang",
+            "description": "Iki cathetan retur sing wis sampeyan tindakake langsung ing toko. Matur nuwun konfirmasine.",
+            "quantity": "Jumlah sing Diretur",
+            "reason": "Alesan",
+            "itemsCount": "{count} item diretur",
+            "viewPhoto": "Deleng foto bukti",
+            "closePreview": "Tutup pratinjau",
+            "today": "Dina iki",
+            "yesterday": "Wingi",
+            "daysAgo": "{days} dina kepungkur",
+            "weeksAgo": "{weeks} minggu kepungkur",
+            "monthsAgo": "{months} sasi kepungkur"
+        },
+        "returnInfo": {
+            "title": "Arep Retur Barang?",
+            "description": "Cukup gawa barang sing rusak menyang toko, mengko dibantu prosese. Barang sing ora rusak ora bisa diretur.",
+            "badge": "Retur ditindakake langsung ing toko",
+            "hours": "Bukak 07.00 – 20.00 WIB"
+        },
+        "reviews": {
+            "title": "Ulasan Sampeyan",
+            "subtitle": "Klik kanggo ndeleng ulasan liyane ing kaca produk",
+            "public": "Publik",
+            "private": "Anonim",
+            "seeAllReviews": "Deleng kabeh ulasan",
+            "reviewCount": "ulasan",
+            "reviewCountPlural": "ulasan"
         }
     },
     "products": {
@@ -326,6 +435,10 @@
             "subtitle": "Jelajahi pilihan produk unggulan kanggo kebutuhan panjenengan.",
             "searching": "Nggolek produk kanthi jeneng",
             "clearSearch": "Resikna Golek",
+            "resultCount": "Nampilake {count} produk",
+            "resultCountSearch": "Nampilake {count} produk sing paling cocok",
+            "similarHeading": "Produk Sing Memper",
+            "similarSubtitle": "Mbok menawa uga cocok karo golekanmu",
             "notfound": {
                 "title": "Waduh! Ora ana produk",
                 "description": "Kayane ora ana produk cocok karo pencarian panjenengan. Coba ganti filter utawa golek liyane."
@@ -346,7 +459,14 @@
                 "DESC": "Paling Anyar",
                 "ASC": "Paling Lawas"
             },
-            "all": "Kabeh"
+            "all": "Kabeh",
+            "searchInDropdown": "Goleki...",
+            "noResults": "Ora ana asil",
+            "filterButton": "Filter",
+            "sheetTitle": "Saring Produk",
+            "apply": "Terapake",
+            "reset": "Mbalèkake",
+            "activeFilters": "{count} filter aktif"
         },
         "detail": {
             "breadcrumb": {
@@ -356,10 +476,15 @@
             "imageAlt": "Gambar Produk",
             "off": "Diskon",
             "stockInfo": "Isih ana {remaining} barang",
-            "totalPrice": "Total Regane:"
+            "totalPrice": "Total Regane:",
+            "quantity": "Jumlah",
+            "outOfStock": "Stok entek",
+            "invalidQuantity": "Jumlah ngluwihi stok sing kasedhiya",
+            "bulkStockInsufficient": "Stok ora cukup kanggo rega grosir (min. {qty})"
         },
         "button": {
             "addCart": "Tambah menyang Keranjang",
+            "addCartShort": "Keranjang",
             "adding": "Nambah...",
             "addCartSuccess": "Produk sukses ditambahake menyang keranjang!",
             "addCartFail": "Gagal nambah produk.",
@@ -386,8 +511,19 @@
                 "average": "Pengalaman rata-rata",
                 "good": "Produk apik",
                 "excellent": "Produk istimewa"
+            },
+            "reviewsHeading": "Ulasan Pelanggan",
+            "sort": {
+                "label": "Urutake",
+                "newest": "Paling Anyar",
+                "oldest": "Paling Suwe",
+                "highest": "Rating paling dhuwur",
+                "lowest": "Rating paling endhek"
             }
-        }
+        },
+        "frequentlyBoughtTogether": "Sampeyan Mbok Menawa Uga Seneng",
+        "addAllToCart": "Tambahake Kabeh menyang Karanjang",
+        "addAllSuccess": "{count} produk ditambahake menyang karanjang"
     },
     "profile": {
         "page": {
@@ -400,7 +536,12 @@
         },
         "avatar": {
             "alt": "Avatar Pengguna",
-            "upload": "Unggah Avatar",
+            "upload": "Ganti Foto",
+            "change": "Ganti",
+            "delete": "Busak Foto",
+            "deleteConfirmTitle": "Busak Foto Profil?",
+            "deleteConfirmMessage": "Foto profilmu bakal dibusak lan diganti karo foto default.",
+            "verified": "Akun Keverifikasi",
             "updating": "Nganyari..."
         },
         "form": {
@@ -412,7 +553,7 @@
             "namePlaceholder": "Jeneng panjenengan",
             "email": "Email",
             "emailPlaceholder": "sampean@example.com",
-            "phone": "Nomor HP",
+            "phone": "Nomor HP / WhatsApp",
             "phonePlaceholder": "81234567890",
             "address": "Alamat",
             "addressPlaceholder": "Lebokake alamat",
@@ -421,7 +562,31 @@
             "genderPlaceholder": "Pilih jenis kelamin",
             "gender_male": "Lanang",
             "gender_female": "Wadon",
-            "gender_other": "Liyane"
+            "gender_other": "Ora pengin ngandhani"
+        },
+        "password": {
+            "title": "Ganti Sandi",
+            "currentPassword": "Sandi Saiki",
+            "currentPasswordPlaceholder": "Lebokna sandi saiki",
+            "newPassword": "Sandi Anyar",
+            "newPasswordPlaceholder": "Lebokna sandi anyar",
+            "confirmPassword": "Konfirmasi Sandi Anyar",
+            "confirmPasswordPlaceholder": "Lebokna maneh sandi anyar",
+            "changeButton": "Ganti Sandi",
+            "changing": "Lagi ngganti...",
+            "success": "Sandi kasil diganti.",
+            "failed": "Gagal ngganti sandi.",
+            "allFieldsRequired": "Monggo isi kabeh kolom sandi.",
+            "minLength": "Sandi anyar kudu paling sithik 6 karakter.",
+            "mismatch": "Sandi anyar lan konfirmasi ora cocog.",
+            "sameAsOld": "Sandi anyar ora kena padha karo sandi lawas.",
+            "currentIncorrect": "Sandi saiki salah.",
+            "changeInfo": "Sampeyan mung bisa ngganti sandi 3 kaping kanggo siji akun.",
+            "waitInfo": "Sampeyan bisa ngganti sandi maneh sajroning {time}.",
+            "limitInfo": "Sampeyan wis tekan wates maksimal 3 kaping ngganti sandi kanggo akun iki.",
+            "confirmTitle": "Konfirmasi Ganti Sandi",
+            "confirmMessage": "Yakin arep ngganti sandi saiki?",
+            "confirmButton": "Ya, Ganti"
         },
         "button": {
             "save": "Simpen Owahan",
@@ -429,6 +594,7 @@
             "updateSuccess": "Profil sukses diupdate.",
             "updateFail": "Gagal ngupdate profil.",
             "avatarSuccess": "Avatar sukses diupdate.",
+            "avatarDeleteSuccess": "Foto profil sukses dibusak.",
             "avatarFail": "Gagal unggah avatar."
         },
         "address": {
@@ -445,7 +611,7 @@
             "labelPlaceholder": "Conto: Omah, Kantor, Kos",
             "recipientName": "Jeneng Penerima",
             "recipientNamePlaceholder": "Jeneng lengkap penerima",
-            "phone": "Nomer Telepon",
+            "phone": "Nomer Telepon / WhatsApp",
             "phonePlaceholder": "08xxxxxxxxxx",
             "address": "Detail Alamat",
             "addressPlaceholder": "Jl. Mawar No. 10, RT 02/03, Kel. Melati",
@@ -460,6 +626,7 @@
             "deleteSuccess": "Alamat kasil dibusak",
             "deleteFail": "Gagal mbusak alamat",
             "deleteConfirm": "Yakin arep mbusak alamat iki?",
+            "deleteTitle": "Busak Alamat",
             "defaultSuccess": "Alamat utama kasil diowahi",
             "defaultFail": "Gagal ngowahi alamat utama",
             "maxReached": "Maksimal 5 alamat wis kecapai",
@@ -468,7 +635,112 @@
             "locationMatch": "Lokasi cocog karo posisi sampeyan saiki",
             "locationMismatch": "Lokasi ora cocog karo posisi sampeyan saiki (jarak: {distance} km)",
             "editTitle": "Owahi Alamat",
-            "addTitle": "Tambah Alamat Anyar"
+            "addTitle": "Tambah Alamat Anyar",
+            "locationTitle": "Alamat Anyar",
+            "useMyLocation": "Gunakake Lokasi Saiki",
+            "viewOnMaps": "Deleng ing Maps",
+            "fromStore": "saka toko",
+            "inRange": "Sajroning jangkauan",
+            "outOfRange": "Njaba jangkauan",
+            "contactSection": "Informasi Kontak",
+            "addressSection": "Detail Alamat",
+            "settingsSection": "Pangaturan",
+            "region": "Provinsi, Kutha, Kecamatan, Kode Pos",
+            "regionPlaceholder": "Pilih provinsi, kutha, kecamatan, kode pos",
+            "regionTitle": "Pilih Wilayah",
+            "province": "Provinsi",
+            "regencyStep": "Kutha / Kabupaten",
+            "districtStep": "Kecamatan",
+            "villageStep": "Kelurahan / Desa",
+            "selectRegency": "Pilih Kutha / Kabupaten",
+            "selectDistrict": "Pilih Kecamatan",
+            "selectVillage": "Pilih Kelurahan / Desa",
+            "postalCode": "Kode Pos",
+            "postalCodePlaceholder": "Cth: 55653",
+            "postalSearching": "Nggoleki kode pos otomatis…",
+            "postalPick": "Pilih kode pos sing cocog:",
+            "postalManual": "Kode pos ora ana? Ketik dhewe",
+            "postalBackToList": "Pilih saka dhaftar kode pos",
+            "regionSearchPlaceholder": "Goleki...",
+            "regionLoading": "Ngemot wilayah...",
+            "regionEmpty": "Data ora ketemu",
+            "regionError": "Gagal ngemot wilayah. Priksa koneksi internet.",
+            "street": "Jeneng Dalan, Gedhong, No. Omah",
+            "streetPlaceholder": "Cth: Jl. Melati No. 10, Gedhong A",
+            "detail": "Detail Liyane",
+            "detailPlaceholder": "Cth: Blok / Unit No., Patokan (opsional)",
+            "pinpointTitle": "Pinpoint Lokasi",
+            "pinpointDesc": "Tandhani titik ing peta supaya pangiriman luwih akurat",
+            "pinpointSet": "Titik lokasi wis ditandhani",
+            "pinpointButton": "Pilih Lokasi ing Peta",
+            "pinpointChange": "Owahi Titik Lokasi",
+            "mapTitle": "Temtokake Titik Lokasi",
+            "mapConfirm": "Gunakake Lokasi Iki",
+            "markAs": "Tandhani Minangka",
+            "labelHome": "Omah",
+            "labelOffice": "Kantor",
+            "labelOther": "Liyane",
+            "labelOtherPlaceholder": "Tulis label (cth: Kos, Apartemen)",
+            "next": "Lanjut",
+            "back": "Bali",
+            "cancel": "Batal",
+            "confirm": "Konfirmasi",
+            "regionRequired": "Lengkapi wilayah (kutha, kecamatan, kelurahan, kode pos)",
+            "streetRequired": "Jeneng dalan wajib diisi",
+            "phoneInvalid": "Mangga lebokake nomer telpon sing bener",
+            "pinpointRequired": "Tandhani titik lokasi ing peta dhisik",
+            "selectedCoordinate": "Koordinat sing dipilih",
+            "locationSearchTitle": "Goleki Alamat",
+            "recommendations": "Rekomendasi panggonan adhedhasar alamatmu",
+            "searchTyping": "Ketik jeneng dalan utawa panggonan kanggo ndeleng rekomendasi",
+            "searchNoResults": "Panggonan ora ketemu. Penet \"Sabanjure\" kanggo nandhani titik ing peta kanthi manual.",
+            "searchBusy": "Pencarian lagi sibuk. Ditunggu sedhela banjur dicoba maneh ya.",
+            "searching": "Nggoleki...",
+            "nextStep": "Sabanjure",
+            "selectedAddressTitle": "Alamat sing Dipilih",
+            "pinHere": "Alamatmu ana ing kene",
+            "pinCheck": "Mangga priksa maneh lokasi peta",
+            "confirmLocationTitle": "Mangga konfirmasi lokasimu cocog karo peta",
+            "confirmLocationMessage": "Lokasi peta kudu cocog karo alamat supaya pangiriman lancar.",
+            "change": "Owahi",
+            "locationMarked": "Titik lokasi ditandhani",
+            "streetEmpty": "Klik kanggo nggoleki & nandhani lokasi",
+            "detectingLocation": "Ndeteksi lokasi...",
+            "reset": "Atur maneh",
+            "locateDenied": "Akses lokasi ditolak. Aktifake ijin lokasi ing browser.",
+            "locateTimeout": "Panjaluk lokasi kehabisan wektu. Coba maneh.",
+            "locateUnavailable": "Lokasi ora kasedhiya saiki. Coba maneh utawa pilih wilayah manual.",
+            "locateOutside": "Lokasi kadeteksi ing njaba DI Yogyakarta. Mangga pilih manual.",
+            "nearbyTitle": "Rekomendasi adhedhasar lokasimu",
+            "useCurrentLocationDesc": "Deteksi otomatis kutha & kecamatanmu"
+        },
+        "points": {
+            "title": "Poinku",
+            "description": "Tulis ulasan kanggo entuk poin, banjur gunakake nalika checkout",
+            "viewHistory": "Deleng riwayat poin"
+        },
+        "pointsHistory": {
+            "breadcrumb": {
+                "dashboard": "Beranda",
+                "profile": "Profil",
+                "points": "Riwayat Poin"
+            },
+            "back": "Bali menyang Profil",
+            "title": "Riwayat Poin",
+            "subtitle": "Deleng poin lan transaksi poin sampeyan",
+            "currentBalance": "Saldo Poin Saiki",
+            "balanceHint": "1 poin = Rp 1. Gunakake kanggo diskon ing order sabanjure.",
+            "historyTitle": "Aktivitas",
+            "loading": "Ngemot...",
+            "empty": "Durung ana transaksi poin. Ayo wiwit blanja lan tulis ulasan!",
+            "prev": "Sadurunge",
+            "next": "Sabanjure",
+            "pageOf": "Kaca {current} saka {total}",
+            "typeLabel": {
+                "EARN_REVIEW": "Poin saka ulasan",
+                "REDEEM_ORDER": "Poin dienggo nalika checkout",
+                "ADJUST": "Panyesuaian admin"
+            }
         }
     },
     "loading": {
@@ -484,7 +756,13 @@
     "header": {
         "logoAlt": "Logo Toko",
         "shipFromLabel": "Pengiriman saka",
-        "shipFromCity": "Yogyakarta"
+        "shipFromCity": "Yogyakarta",
+        "orders": "Pesenanku",
+        "points": "Poin",
+        "cartPreviewTitle": "Lagi Ditambahake",
+        "viewCart": "Tampilake Karanjang Blanja",
+        "cartEmptyShort": "Karanjang isih kosong",
+        "cartMoreItems": "+{count} produk liyane"
     },
     "button": {
         "login": "Mlebu",
@@ -507,7 +785,10 @@
         "profile": "Profil",
         "orders": "Daftar Pesenan",
         "logout": "Metu",
-        "logoutSuccess": "Metu sukses"
+        "logoutSuccess": "Metu sukses",
+        "logoutConfirmTitle": "Metu saka Akun?",
+        "logoutConfirmMessage": "Apa kowe yakin arep metu saka akun?",
+        "logoutConfirmButton": "Iyo, Metu"
     },
     "cart": {
         "title": "Keranjang Blanja",
@@ -519,7 +800,23 @@
         "checkoutFailed": "Gagal checkout.",
         "updateFailed": "Gagal ngupdate keranjang.",
         "deleteFailed": "Gagal ngilangi keranjang.",
-        "exceedsStock": "Jumlah barang ngluwihi stok"
+        "exceedsStock": "Jumlah barang ngluwihi stok",
+        "firstPurchaseBanner": "Diskon Tuku Sepisanan!",
+        "firstPurchaseBannerDesc": "Sampeyan entuk diskon {percent}% ing pesenan iki minangka pelanggan anyar!",
+        "firstPurchaseWarning": "Pesthekake pesenan wis bener. Diskon tuku sepisanan mung lumaku sepisan lan bakal ilang sawise sampeyan klik checkout.",
+        "loading": "Ngemot karanjang...",
+        "select": "Pilih",
+        "edit": "Edit",
+        "cancelSelect": "Batal",
+        "selectAll": "Pilih Kabeh",
+        "selectedCount": "{count} dipilih",
+        "deleteSelected": "Busak ({count})",
+        "deleteAll": "Busak Kabeh",
+        "confirmDeleteSelectedTitle": "Busak Item Terpilih?",
+        "confirmDeleteSelectedMessage": "Item sing dipilih bakal dibusak saka karanjang.",
+        "confirmDeleteAllTitle": "Busak Kabeh Item?",
+        "confirmDeleteAllMessage": "Kabeh item bakal dibusak saka karanjang.",
+        "deleteSelectedFailed": "Gagal mbusak item terpilih."
     },
     "cartItem": {
         "retail": "Regane Eceran",
@@ -531,7 +828,8 @@
         "delete": "Ngilangi",
         "decrease": "Kurangi jumlah",
         "increase": "Tambah jumlah",
-        "seeAll": "Lihat Kabeh ({count})"
+        "seeAll": "Lihat Kabeh ({count})",
+        "quantity": "Jumlah"
     },
     "cartPayment": {
         "title": "Rincian Pembayaran",
@@ -547,7 +845,19 @@
         "checkout": "Checkout Saiki",
         "processing": "Proses...",
         "deliveryFee": "Ongkos Kirim",
-        "free": "Gratis"
+        "free": "Gratis",
+        "firstPurchaseTitle": "Diskon Tuku Sepisanan!",
+        "firstPurchaseDesc": "Sampeyan entuk diskon {percent}% kanggo pesenan kapisananmu!",
+        "firstPurchaseDiscount": "Pelanggan Anyar ({percent}%)",
+        "youSave": "Sampeyan ngirit",
+        "pointsRedeemed": "Poin Dienggo ({count})",
+        "points": {
+            "title": "Gunakake Poinku",
+            "balance": "Saldo: {count} poin",
+            "useMax": "Gunakake Maks",
+            "hint": "Maksimum {max} poin (50% saka total). 1 poin = Rp 1.",
+            "zeroWarning": "Isi jumlah poin utawa pateni toggle. Saiki 0 poin ora bakal dienggo."
+        }
     },
     "orderList": {
         "hide": "Sembunyikan",
@@ -555,7 +865,11 @@
         "total": "Total",
         "editReview": "Edit Ulasan",
         "writeReview": "Tulis Ulasan",
-        "details": "Rincian"
+        "details": "Rincian",
+        "reviewFinal": "Ulasan Final",
+        "reviewLocked": "Ulasan wis final. Saben item mung bisa diowahi 1 kali.",
+        "delivery": "Dianter",
+        "pickup": "Jupuk ing Toko"
     },
     "orderStatus": {
         "pending": "Menunggu Pembayaran",
@@ -583,12 +897,25 @@
         "shareProfile": "Barengake profilku karo ulasan iki",
         "updateBtn": "Update Ulasan",
         "submitBtn": "Kirim Ulasan",
+        "cancel": "Batal",
         "updating": "Ngupdate...",
         "submitting": "Ngirim...",
         "updateSuccess": "Ulasan sukses diupdate",
         "updateFailed": "Gagal ngupdate ulasan",
         "addSuccess": "Ulasan sukses ditambahake",
-        "addFailed": "Gagal nambah ulasan"
+        "addFailed": "Gagal nambah ulasan",
+        "reviewed": "Wis Diulas",
+        "edited": "Wis Diedit",
+        "pointsBannerTitle": "Entuk poin loyalty",
+        "pointsBannerBody": "Tulis ulasan paling sithik {min} karakter kanggo entuk 1% poin saka rega item iki.",
+        "pointsAlreadyAwardedTitle": "Poin wis diwenehake",
+        "pointsAlreadyAwardedBody": "Sampeyan wis entuk {points} poin saka ulasan iki. Update ulasan ora nambah poin maneh.",
+        "charCountForPoints": "{current}/{min} karakter kanggo entuk poin",
+        "needRatingForPoints": "Wenehi rating lintang kanggo entuk poin",
+        "charReady": "Siap entuk poin",
+        "estimatedPoints": "Estimasi: +{points} poin",
+        "pointsEarnedToast": "Ulasan kasil! +{points} poin",
+        "pointsUpdatedToast": "Ulasan diperbarui! +{points} poin"
     },
     "orderFlow": {
         "waitingPayment": "Menunggu Pembayaran",
@@ -605,6 +932,22 @@
         "title": "Konfirmasi",
         "message": "Apa panjenengan yakin arep nerusake?",
         "confirmButton": "Ya, Ganti",
+        "cancelButton": "Wurung",
+        "processing": "Proses..."
+    },
+    "checkoutConfirm": {
+        "title": "Konfirmasi Pesenan",
+        "subtitle": "Pastikne detail pesenanmu wis bener",
+        "items": "Produk",
+        "itemCount": "{count} item",
+        "paymentMethod": "Cara Bayar",
+        "bankTransfer": "Transfer Bank",
+        "orderType": "Jenis Pesenan",
+        "pickup": "Dijupuk Dewe",
+        "delivery": "Dikirim",
+        "total": "Total Bayaran",
+        "cancel": "Wurung",
+        "confirm": "Pesen Saiki",
         "processing": "Proses..."
     },
     "paymentProof": {
@@ -613,6 +956,10 @@
         "qrisAlt": "Kode QRIS",
         "accountNumber": "Nomor Rekening",
         "accountName": "Jeneng Rekening",
+        "copy": "Salin",
+        "copied": "Wis disalin",
+        "copiedToClipboard": "Kasil disalin menyang clipboard",
+        "copyFailed": "Gagal nyalin. Salin manual wae ya.",
         "uploadLabel": "Unggah Bukti Pembayaran",
         "cancel": "Batal",
         "submit": "Kirim Pembayaran",
@@ -620,7 +967,11 @@
         "fileRequired": "File dibutuhake",
         "success": "Pembayaran sukses dikirim!",
         "failed": "Gagal ngirim pembayaran. Coba maneh.",
-        "noBankAccount": "Durung ana rekening bank sing kasedhiya."
+        "noBankAccount": "Durung ana rekening bank sing kasedhiya.",
+        "amountLabel": "Nominal sing kudu ditransfer",
+        "uniqueCodeNotice": "Wis kalebu kode unik +{code}. Mangga transfer cocog karo nominal sing kapacak.",
+        "viewProof": "Deleng bukti",
+        "alreadySubmitted": "Bukti pembayaran wis dikirim lan lagi ngenteni verifikasi."
     },
     "feedback": {
         "state": {
@@ -649,6 +1000,8 @@
         "regularPrice": "Tuku rega biasa",
         "bulkTitle": "Tuku {qty} utawa luwih",
         "savePercent": "Ngirit {percent}%",
+        "bestDeal": "Paling Laris",
+        "saveLabel": "Ngirit",
         "bulkBenefit": {
             "discount": "Diskon luwih akeh yen tuku akeh",
             "points": "Entuk poin saben blanja",
@@ -679,13 +1032,16 @@
     "reviewCard": {
         "report": "Laporke ulasan iki",
         "reported": "Ulasan wis dilaporake!",
-        "edited": "(Diubah)"
+        "edited": "(Diubah)",
+        "reportFailed": "Gagal ngirim laporan",
+        "reportSelfDisabled": "Ulasan dhewe ora bisa dilaporake",
+        "yourReview": "Ulasan Sampeyan"
     },
     "delivery": {
         "orderType": "Jenis Pesenan",
         "pickup": "Jupuk Dewe",
         "delivery": "Kirim",
-        "phone": "Nomer Telepon",
+        "phone": "Nomer Telepon / WhatsApp",
         "address": "Alamat Pengiriman",
         "addressPlaceholder": "Conto: Jl. Mawar No. 10, RT 02/03",
         "deliveryNotes": "Cathetan kanggo Pengantar",
@@ -708,6 +1064,56 @@
         "goToProfile": "Menyang Profil",
         "deliveryInfo": "Info Pengiriman",
         "deliveryProof": "Bukti Pengiriman",
-        "deliveredAt": "Dikirim Ing"
+        "deliveredAt": "Dikirim Ing",
+        "selectEligibleAddress": "Pilih Alamat Kasimpen sing Cocog",
+        "noEligibleAddressTitle": "Lokasi Sampeyan Ora Nyukupi",
+        "noEligibleAddressDesc": "Alamat kasimpenmu ana ing njaba jangkauan pangiriman (maks {radius} km saka toko). Tenang, kowe isih isa milih Jupuk ing Toko kok!"
+    },
+    "bottomNav": {
+        "home": "Beranda",
+        "categories": "Kategori",
+        "products": "Produk",
+        "cart": "Karanjang",
+        "orders": "Pesenan",
+        "profile": "Profil"
+    },
+    "reportReviewModal": {
+        "title": "Laporake ulasan",
+        "subtitle": "Bantu aku njaga kualitas ulasan. Pilih alesan sing paling cocog.",
+        "reasonLabel": "Alesan",
+        "reasons": {
+            "SPAM": "Spam utawa promosi",
+            "ABUSIVE": "Tembung kasar / nyerang",
+            "IRRELEVANT": "Ora relevan karo produk",
+            "MISLEADING": "Nyasarake / goroh",
+            "OTHER": "Liyane"
+        },
+        "noteLabel": "Cathetan tambahan (opsional)",
+        "noteLabelRequired": "Jelasake alesanmu",
+        "notePlaceholder": "Tulis konteks tambahan kanggo admin...",
+        "cancel": "Batal",
+        "submit": "Kirim laporan",
+        "submitting": "Ngirim...",
+        "needReason": "Pilih salah siji alesan dhisik",
+        "needNote": "Mangga jelasake alesanmu (min 5 karakter)"
+    },
+    "footer": {
+        "description": "Blanja kabutuhan saben dina kanthi gampang lan cepet. Produk berkualitas, rega terjangkau, pangiriman kapercaya.",
+        "quickLinks": "Tautan Cepet",
+        "products": "Produk",
+        "categories": "Kategori",
+        "brands": "Brand",
+        "orders": "Pesenanku",
+        "support": "Pitulungan",
+        "faq": "FAQ",
+        "emailSupport": "Support Kita",
+        "profile": "Profilku",
+        "contactUs": "Hubungi Kita",
+        "contactEmail": "tokolanggananku@gmail.com",
+        "contactPhone": "0812 2830 239",
+        "chatAdmin": "Chat Admin Toko",
+        "contactAddress": "Yogyakarta, Indonesia",
+        "copyright": "Hak Cipta © {year} Kabeh hak dilindhungi.",
+        "madeWith": "Toko Langgaanku 'Opo-Opo Ono'"
     }
 }

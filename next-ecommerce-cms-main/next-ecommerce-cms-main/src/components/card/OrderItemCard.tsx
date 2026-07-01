@@ -12,10 +12,11 @@ type OrderItemCardProps = {
     item: CartItem;
     onDecrease?: (id: string) => void;
     onIncrease?: (id: string) => void;
+    onQuantityChange?: (id: string, quantity: number) => void;
     onDelete?: (id: string) => void;
 };
 
-export default function OrderItemCard({ item, onDecrease, onIncrease, onDelete }: OrderItemCardProps) {
+export default function OrderItemCard({ item, onDecrease, onIncrease, onQuantityChange, onDelete }: OrderItemCardProps) {
     const priceType: PriceType =
         item.quantity < (item.minQuantityForDiscount || 0)
             ? PriceType.REGULAR
@@ -85,17 +86,41 @@ export default function OrderItemCard({ item, onDecrease, onIncrease, onDelete }
                 </div>
 
                 {/* Quantity Controls */}
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center gap-1.5">
                     <button
-                        className="bg-gray-200 text-gray-700 px-2 py-1 rounded hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-8 h-8 flex items-center justify-center bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         onClick={() => item.id && onDecrease?.(item.id)}
+                        type="button"
                     >
                         -
                     </button>
-                    <span className="text-gray-900 font-semibold">{item.quantity}</span>
+                    <input
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        value={item.quantity}
+                        onChange={(e) => {
+                            if (!item.id || !onQuantityChange) return;
+                            const raw = e.target.value.replace(/[^0-9]/g, "");
+                            if (raw === "") {
+                                onQuantityChange(item.id, 0);
+                                return;
+                            }
+                            const parsed = parseInt(raw, 10);
+                            if (!Number.isNaN(parsed)) onQuantityChange(item.id, parsed);
+                        }}
+                        onBlur={(e) => {
+                            if (!item.id || !onQuantityChange) return;
+                            const parsed = parseInt(e.target.value, 10);
+                            if (!parsed || parsed < 1) onQuantityChange(item.id, 1);
+                        }}
+                        onFocus={(e) => e.target.select()}
+                        className="w-14 h-8 text-center text-gray-900 font-semibold bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+                    />
                     <button
-                        className="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-8 h-8 flex items-center justify-center bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         onClick={() => item.id && onIncrease?.(item.id)}
+                        type="button"
                     >
                         +
                     </button>

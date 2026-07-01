@@ -25,7 +25,7 @@ export default function FilterStatusOrder({
     ];
 
     return (
-        <div className="flex w-full gap-2 rounded-2xl border border-green-200 bg-green-50 p-2 shadow-sm my-4 overflow-x-auto flex-nowrap md:overflow-x-visible md:flex-wrap">
+        <div className="flex w-full gap-2 rounded-2xl border border-green-200 bg-green-50 p-2 shadow-sm my-4 overflow-x-auto no-scrollbar flex-nowrap md:overflow-x-visible md:flex-wrap">
             {ORDER_TABS.map(({ key, label }) => {
                 const isActive = activeStatus === key;
                 const count = counts[key] ?? 0;

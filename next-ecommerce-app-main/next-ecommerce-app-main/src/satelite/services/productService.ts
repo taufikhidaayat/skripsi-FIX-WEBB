@@ -9,6 +9,12 @@ import { updateRating } from "../hook/product/useUpdateRating";
 import { addRating } from "../hook/product/useAddRating";
 import { ProductReviewsResponse } from "@/types/product/productReviewsResponse";
 import { fetchProductReviews } from "../hook/product/useProductReviews";
+import { reportReview } from "../hook/product/useReportReview";
+import { ReportReviewInput } from "@/types/product/reviewReport";
+import { fetchFrequentlyBoughtTogether } from "../hook/product/useFrequentlyBoughtTogether";
+import { FrequentlyBoughtTogetherResponse } from "@/types/product/frequentlyBoughtTogether";
+import { fetchRecommendedProducts, RecommendedProductsResponse } from "../hook/product/useRecommendedProducts";
+import { recordProductView } from "../hook/product/useRecordProductView";
 
 export const useProducts = (params: FetchProductsParams) => {
   return useQuery({
@@ -43,6 +49,32 @@ export const useProductById = (productId: string) => {
   });
 };
 
+export const useRecommendedProducts = (limit = 10) => {
+  return useQuery<RecommendedProductsResponse, Error>({
+    queryKey: ['recommended-products', limit],
+    queryFn: () => fetchRecommendedProducts(limit),
+    // Selalu refetch saat kembali ke homepage / fokus tab agar cepat mencerminkan
+    // produk yang baru dibuka/dicari (bukan ketahan cache).
+    staleTime: 0,
+    refetchOnWindowFocus: true,
+  });
+};
+
+export const useRecordProductView = () => {
+  return useMutation({
+    mutationFn: (productId: string) => recordProductView(productId),
+  });
+};
+
+export const useFrequentlyBoughtTogether = (productId: string) => {
+  return useQuery<FrequentlyBoughtTogetherResponse, Error>({
+    queryKey: ['frequently-bought-together', productId],
+    queryFn: () => fetchFrequentlyBoughtTogether(productId),
+    enabled: !!productId,
+    staleTime: 5 * 60 * 1000,
+  });
+};
+
 export const useAddRating = () => {
   return useMutation({
     mutationFn: (input: RatingInput) => addRating(input),
@@ -52,6 +84,12 @@ export const useAddRating = () => {
 export const useUpdateRating = () => {
   return useMutation({
     mutationFn: (input: RatingInput) => updateRating(input),
+  });
+};
+
+export const useReportReview = () => {
+  return useMutation({
+    mutationFn: (input: ReportReviewInput) => reportReview(input),
   });
 };
 

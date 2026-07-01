@@ -18,6 +18,7 @@ export interface Product {
     discountPercentage?: number;
     minQuantityForDiscount?: string;
     bulkDiscountPrice?: number;
+    bulkDiscountEnabled?: boolean;
     discountPrice?: number;
     canReview?: boolean;
     averageRating?: number;

@@ -19,10 +19,9 @@ export async function POST(req: NextRequest) {
         }
 
         const arrayBuffer = await file.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
 
         const backendForm = new FormData();
-        backendForm.append("file", new Blob([buffer]), file.name);
+        backendForm.append("file", new Blob([arrayBuffer]), file.name);
         backendForm.append("orderId", orderId);
 
         const response = await api.post("/payments", backendForm, {

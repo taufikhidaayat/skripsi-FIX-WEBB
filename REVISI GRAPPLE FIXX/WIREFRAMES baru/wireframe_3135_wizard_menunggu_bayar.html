@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Wizard Verifikasi: Menunggu Pembayaran</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Manajemen Pesanan — Wizard Verifikasi: Tahap 1 — Menunggu Pembayaran</span></div>
+<div class="screen">
+  <div style="padding:14px">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:1px;flex:1">
+          <div class="modal-header-title">Menunggu Pembayaran</div>
+          <div style="font-size:8px;color:#888">Order: ORD-2024-001</div>
+        </div>
+        <div class="modal-close">&times;</div>
+      </div>
+
+      <!-- Animated Stepper (6 langkah untuk DELIVERY, 5 untuk PICKUP) -->
+      <div style="padding:10px 12px;background:#fafafa;border-bottom:1px solid #ddd">
+        <div class="wizard-bar" style="border:none;padding:0;margin:0;background:transparent">
+          <div class="wz-step"><div class="wz-circle active">1</div><div>Menunggu<br/>Pembayaran</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">2</div><div>Verifikasi<br/>Pembayaran</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">3</div><div>Diproses</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">4</div><div>Dikirim<br/><i>(/Siap Diambil)</i></div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">5</div><div>Konfirmasi<br/>Pengiriman</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">6</div><div>Selesai</div></div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Box: Belum ada informasi pembayaran -->
+        <div style="border:1px solid #ddd;padding:24px;text-align:center;background:#fff;margin:8px 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)">
+          <div style="font-size:24px;color:#888;margin-bottom:8px">[!]</div>
+          <div style="font-size:11px;font-weight:bold;color:#555;margin-bottom:5px">Belum ada informasi pembayaran</div>
+          <div style="font-size:9px;color:#777;font-style:italic">Customer belum melakukan pembayaran untuk pesanan ini.</div>
+        </div>
+
+        <!-- Checkbox Persetujuan -->
+        <div class="check-row" style="margin:0 4px 8px;padding:8px;border:1px solid #ddd;background:#fafafa">
+          <div class="check-box">&#10003;</div>
+          <div>Saya memahami bahwa pesanan ini belum dibayar dan setuju untuk mengambil tindakan yang dipilih.</div>
+        </div>
+
+      </div>
+
+      <!-- Footer: Tombol Tutup + Batalkan Pesanan -->
+      <div class="modal-footer" style="flex-direction:column;gap:6px;padding:10px 12px">
+        <div class="btn btn-full" style="text-align:center;padding:7px">Tutup</div>
+        <div class="btn btn-full" style="text-align:center;padding:7px;background:#fff;border:1px solid #000;opacity:.85">⊘ Batalkan Pesanan</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div></body>
+</html>

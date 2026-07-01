@@ -32,6 +32,8 @@ export class StoreSettingsService {
           storeLongitude: 0,
           maxDeliveryRadius: 5,
           minPurchaseDelivery: 500000,
+          firstPurchaseDiscountEnabled: true,
+          firstPurchaseDiscountPercent: 5,
         },
       });
     }
@@ -50,6 +52,8 @@ export class StoreSettingsService {
     storeLongitude?: number;
     maxDeliveryRadius?: number;
     minPurchaseDelivery?: number;
+    firstPurchaseDiscountEnabled?: boolean;
+    firstPurchaseDiscountPercent?: number;
   }) {
     let settings = await this.prisma.storeSettings.findFirst();
 
@@ -62,6 +66,8 @@ export class StoreSettingsService {
           storeLongitude: data.storeLongitude ?? 0,
           maxDeliveryRadius: data.maxDeliveryRadius ?? 5,
           minPurchaseDelivery: data.minPurchaseDelivery ?? 500000,
+          firstPurchaseDiscountEnabled: data.firstPurchaseDiscountEnabled ?? true,
+          firstPurchaseDiscountPercent: data.firstPurchaseDiscountPercent ?? 5,
         },
       });
     }
@@ -84,6 +90,12 @@ export class StoreSettingsService {
         }),
         ...(data.minPurchaseDelivery !== undefined && {
           minPurchaseDelivery: data.minPurchaseDelivery ?? 500000,
+        }),
+        ...(data.firstPurchaseDiscountEnabled !== undefined && {
+          firstPurchaseDiscountEnabled: data.firstPurchaseDiscountEnabled,
+        }),
+        ...(data.firstPurchaseDiscountPercent !== undefined && {
+          firstPurchaseDiscountPercent: data.firstPurchaseDiscountPercent,
         }),
       },
     });

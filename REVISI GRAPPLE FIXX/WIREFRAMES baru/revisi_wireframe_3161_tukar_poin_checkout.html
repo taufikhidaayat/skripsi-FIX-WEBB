@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Komponen Tukar Poin saat Checkout</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.pts-box{border:1px solid #000;padding:10px;margin-bottom:12px;background:#fafafa}
+.pts-box-head{display:flex;justify-content:space-between;align-items:center}
+.pts-input{border:1px solid #000;padding:6px 8px;font-size:11px;flex:1;color:#000;font-weight:bold}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Komponen Tukar Poin saat Checkout (PointsRedeemInput)</span></div>
+<div class="screen">
+  <div style="padding:14px">
+
+    <div style="font-size:12px;font-weight:bold;border-left:3px solid #000;padding-left:6px;margin-bottom:4px">Detail Pembayaran &amp; Checkout (Keranjang)</div>
+    <div style="font-size:9px;color:#666;margin-bottom:12px;padding-left:9px">Komponen tukar poin tampil di antara kolom "Pesan untuk Penjual" dan rincian total. Hanya muncul bila saldo poin &gt; 0.</div>
+
+    <!-- KONDISI A: Toggle OFF (tertutup) -->
+    <div style="font-size:9px;font-weight:bold;margin-bottom:5px">A. Kondisi Awal — Penukaran Nonaktif</div>
+    <div class="pts-box">
+      <div class="pts-box-head">
+        <div style="display:flex;gap:7px;align-items:center">
+          <div style="width:20px;height:20px;border-radius:50%;border:1px solid #000;background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px"></div>
+          <div>
+            <div style="font-size:10px;font-weight:bold">Tukar Poin</div>
+            <div style="font-size:8px;color:#666">Saldo: 1.250 poin</div>
+          </div>
+        </div>
+        <div class="toggle off"></div>
+      </div>
+    </div>
+
+    <!-- KONDISI B: Toggle ON (terbuka) -->
+    <div style="font-size:9px;font-weight:bold;margin:14px 0 5px">B. Penukaran Aktif — Input Jumlah Poin</div>
+    <div class="pts-box">
+      <div class="pts-box-head">
+        <div style="display:flex;gap:7px;align-items:center">
+          <div style="width:20px;height:20px;border-radius:50%;border:1px solid #000;background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px"></div>
+          <div>
+            <div style="font-size:10px;font-weight:bold">Tukar Poin</div>
+            <div style="font-size:8px;color:#666">Saldo: 1.250 poin</div>
+          </div>
+        </div>
+        <div class="toggle on"></div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;margin-top:9px">
+        <div class="pts-input">500</div>
+        <div class="btn btn-sm" style="background:#000;color:#fff">Gunakan Maks</div>
+      </div>
+      <div style="font-size:8px;color:#666;margin-top:5px">Maksimal 500 poin dapat ditukar untuk pesanan ini (50% dari total).</div>
+      <div style="border:1px dashed #000;padding:4px 6px;font-size:8px;margin-top:6px;background:#fff">Jika 0 poin, penukaran tidak diterapkan. Geser ke "Gunakan Maks" untuk hemat maksimal.</div>
+    </div>
+
+    <!-- Rincian total dengan baris Poin Ditukar -->
+    <div style="font-size:9px;font-weight:bold;margin:14px 0 5px">C. Rincian Total (menampilkan potongan poin)</div>
+    <div style="border:1px solid #000;padding:10px;background:#fafafa">
+      <div class="price-row"><span>Harga Awal</span><span>Rp 75.000</span></div>
+      <div class="price-row"><span>Diskon Produk</span><span>&minus;Rp 5.000</span></div>
+      <div class="price-row"><span style="font-weight:bold">Diskon Pembelian Pertama (10%)</span><span style="font-weight:bold">&minus;Rp 7.000</span></div>
+      <div class="price-row"><span style="font-weight:bold">Poin Ditukar (500 poin)</span><span style="font-weight:bold">&minus;Rp 500</span></div>
+      <div class="price-row"><span>Ongkir</span><span>Gratis</span></div>
+      <div class="price-row total"><span>Total Pembayaran</span><span>Rp 62.500</span></div>
+    </div>
+
+    <div class="btn-primary btn-full" style="margin-top:10px">Checkout Sekarang</div>
+
+    <div style="font-size:7px;color:#888;margin-top:8px">
+      Batas maksimal penukaran = min(saldo poin, 50% &times; total setelah diskon). 1 poin = Rp 1. Baris "Poin Ditukar" hanya tampil bila poin &gt; 0.
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

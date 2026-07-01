@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Buat Pesanan Admin</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Buat Pesanan (Input Pesanan / POS) — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai ui/layout/Sidebar.tsx - 7 grup) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">Logo Toko<br/><span style="font-size:7px;font-weight:normal;letter-spacing:1px">PANEL ADMIN</span></div>
+      <div class="sidebar-menu">
+        <div class="sidebar-group-title">Menu Utama</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Pembayaran</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Konten</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-item">Pengumuman</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Produk</div>
+        <div class="sidebar-item">Brands</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-item">Restok</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Biaya Lain-Lain</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pesanan</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item active">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Pengguna</div>
+        <div class="sidebar-item">Pengguna</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pengaturan</div>
+        <div class="sidebar-item">Pengaturan Toko</div>
+      </div>
+      <div style="margin-top:auto;padding:8px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:bold">admin@email.com</div><div style="color:#888;margin-top:1px">Admin</div></div>
+        <div style="border:1px solid #000;width:20px;height:20px;display:flex;align-items:center;justify-content:center">x</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Input Pesanan</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <!-- Header: Title + Subtitle + Tombol Tambah/Cari Produk -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:13px;font-weight:bold;margin-bottom:2px">Buat Pesanan</div>
+            <div style="font-size:9px;color:#555">Pindai atau pilih produk untuk ditambahkan ke pesanan.</div>
+          </div>
+          <div class="btn-primary">+ Tambah / Cari Produk</div>
+        </div>
+
+        <!-- Scanner Status Bar -->
+        <div style="border:1px solid #000;padding:7px 10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;background:#f5f5f5">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="width:18px;height:18px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold;background:#fff">|||</div>
+            <div>
+              <div style="font-size:10px;font-weight:bold">Scanner Siap</div>
+              <div style="font-size:8px;color:#555">Arahkan scanner barcode ke produk untuk menambahkannya ke keranjang secara otomatis.</div>
+            </div>
+          </div>
+          <div class="badge-solid">Aktif</div>
+        </div>
+
+        <!-- Main Content: 2 Kolom -->
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:12px">
+
+          <!-- Kolom Kiri: Keranjang Belanja -->
+          <div style="border:1px solid #000;padding:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div style="font-size:11px;font-weight:bold">
+                Keranjang Belanja <span style="font-size:9px;color:#888;font-weight:normal">(1 item)</span>
+              </div>
+              <div class="btn btn-sm">[x] Hapus Semua</div>
+            </div>
+            <div style="border-top:1px solid #ddd;margin-bottom:8px"></div>
+
+            <!-- Item Card -->
+            <div style="border:1px solid #aaa;padding:10px;display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              <div class="img-ph" style="width:50px;height:50px;flex-shrink:0"><span>Produk</span></div>
+              <div style="flex:1">
+                <div style="font-size:10px;font-weight:bold">Nama Produk A</div>
+                <div style="font-size:9px;color:#666">1 x Rp 10.000</div>
+                <div style="font-size:8px;font-weight:bold;color:#444;margin-top:2px">Harga Eceran</div>
+              </div>
+              <div class="qty-control">
+                <div class="qty-btn">-</div>
+                <div class="qty-val">1</div>
+                <div class="qty-btn">+</div>
+              </div>
+              <div style="text-align:center;min-width:70px">
+                <div style="font-size:8px;color:#666">Subtotal</div>
+                <div style="font-size:10px;font-weight:bold">Rp 10.000</div>
+              </div>
+              <div style="border:1px solid #aaa;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px">x</div>
+            </div>
+
+            <!-- Item kedua (contoh) -->
+            <div style="border:1px solid #aaa;padding:10px;display:flex;align-items:center;gap:10px">
+              <div class="img-ph" style="width:50px;height:50px;flex-shrink:0"><span>Produk</span></div>
+              <div style="flex:1">
+                <div style="font-size:10px;font-weight:bold">Nama Produk B</div>
+                <div style="font-size:9px;color:#666">12 x Rp 8.500</div>
+                <div style="font-size:8px;font-weight:bold;color:#444;margin-top:2px">Harga Grosir</div>
+              </div>
+              <div class="qty-control">
+                <div class="qty-btn">-</div>
+                <div class="qty-val">12</div>
+                <div class="qty-btn">+</div>
+              </div>
+              <div style="text-align:center;min-width:70px">
+                <div style="font-size:8px;color:#666">Subtotal</div>
+                <div style="font-size:10px;font-weight:bold">Rp 102.000</div>
+              </div>
+              <div style="border:1px solid #aaa;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px">x</div>
+            </div>
+
+            <div class="form-note">* Empty state: ikon barcode + teks "Belum ada item di keranjang" + hint scan/cari produk.</div>
+          </div>
+
+          <!-- Kolom Kanan: Ringkasan -->
+          <div style="border:1px solid #000;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px">
+            <div>
+              <div style="font-size:11px;font-weight:bold;margin-bottom:6px">Ringkasan</div>
+              <div style="border-top:1px solid #ddd;margin-bottom:8px"></div>
+
+              <div class="price-row"><span>Subtotal</span><span>Rp 112.000</span></div>
+              <div class="price-row"><span>Biaya Pengiriman</span><span>Rp 0</span></div>
+              <div class="price-row"><span>Diskon</span><span>Rp 0</span></div>
+              <div class="price-row"><span>Pajak</span><span>Rp 0</span></div>
+              <div class="price-row total"><span>Total</span><span>Rp 112.000</span></div>
+            </div>
+
+            <div class="btn-primary btn-full" style="margin-top:14px">Kirim Pesanan (POS)</div>
+          </div>
+
+        </div>
+
+        <div class="form-note">
+          * Tombol "+ Tambah / Cari Produk" membuka <b>modal pencarian produk</b> (terpisah).<br/>
+          * Tombol "Kirim Pesanan (POS)" membuka <b>modal input pembayaran</b> (jumlah dibayar) → setelah sukses muncul <b>modal kembalian</b>.<br/>
+          * Tidak ada form data pelanggan / tipe pesanan / metode pembayaran / catatan pada halaman ini — semua flow pembayaran POS dilakukan via modal.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

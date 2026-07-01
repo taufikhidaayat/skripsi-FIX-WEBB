@@ -19,6 +19,22 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
         const element = ref.current;
         if (!element) return;
 
+        // Cek langsung: kalau elemen sudah di viewport saat mount, langsung tampilkan.
+        // Mencegah race condition saat client-side navigation + layout shift
+        // (mis. banner data masih loading) yang bikin IntersectionObserver miss timing-nya.
+        const checkInitialVisibility = () => {
+            const rect = element.getBoundingClientRect();
+            const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+            const isInViewport = rect.top < viewportHeight && rect.bottom > 0;
+            if (isInViewport) {
+                setIsVisible(true);
+                return true;
+            }
+            return false;
+        };
+
+        if (checkInitialVisibility() && once) return;
+
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -34,7 +50,20 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
         );
 
         observer.observe(element);
-        return () => observer.disconnect();
+
+        // Re-check setelah layout settle (mis. banner data baru selesai load)
+        // untuk menangkap kasus dimana elemen masuk viewport karena layout shift
+        // tapi observer miss timing-nya.
+        const settleTimeout = window.setTimeout(() => {
+            if (checkInitialVisibility() && once) {
+                observer.disconnect();
+            }
+        }, 150);
+
+        return () => {
+            window.clearTimeout(settleTimeout);
+            observer.disconnect();
+        };
     }, [threshold, rootMargin, once]);
 
     return { ref, isVisible };

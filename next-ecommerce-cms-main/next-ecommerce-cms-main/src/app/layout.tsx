@@ -12,8 +12,13 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "E-Commerce CMS",
+  title: "Admin Langgananku",
   description: "Admin Dashboard for managing E-Commerce content",
+  icons: {
+    icon: "/images/logotoko.png",
+    shortcut: "/images/logotoko.png",
+    apple: "/images/logotoko.png",
+  },
 };
 
 export default async function RootLayout({

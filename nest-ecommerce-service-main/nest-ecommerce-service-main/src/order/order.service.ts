@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from '../common/prisma/prisma.service';
 import {
   createOrderSchema,
@@ -33,6 +33,39 @@ export class OrderService {
     private readonly storeSettingsService: StoreSettingsService,
     private readonly cloudinaryService: CloudinaryService,
   ) {}
+
+  @HandleErrors(
+    ORDER_MESSAGE.SUCCESS.RETRIEVE,
+    ORDER_MESSAGE.FAILURE.RETRIEVE,
+  )
+  async checkFirstPurchaseDiscount(userId: string) {
+    // Check if user already has any order that used the first purchase discount
+    const orderWithDiscount = await this.prisma.order.findFirst({
+      where: {
+        userId,
+        firstPurchaseDiscount: true,
+      },
+      select: { id: true },
+    });
+
+    if (orderWithDiscount) {
+      return { eligible: false, discountPercent: 0 };
+    }
+
+    const storeSettingsResponse =
+      await this.storeSettingsService.getStoreSettings();
+    // getStoreSettings() is wrapped by @HandleErrors, so actual data is in .data
+    const storeSettings = (storeSettingsResponse as any).data ?? storeSettingsResponse;
+
+    if (!storeSettings.firstPurchaseDiscountEnabled) {
+      return { eligible: false, discountPercent: 0 };
+    }
+
+    return {
+      eligible: true,
+      discountPercent: storeSettings.firstPurchaseDiscountPercent,
+    };
+  }
 
   @HandleErrors(
     ORDER_MESSAGE.SUCCESS.RETRIEVE,
@@ -171,6 +204,9 @@ export class OrderService {
                 id: true,
                 rating: true,
                 comment: true,
+                isPublic: true,
+                pointsAwarded: true,
+                editCount: true,
               },
             },
           },
@@ -194,22 +230,36 @@ export class OrderService {
       new Date(order.createdAt).getTime() <= now - 24 * 60 * 60 * 1000;
 
     if (isExpired && order.orderStatus === OrderStatus.PENDING) {
-      const updatedOrder = await this.prisma.order.update({
-        where: { id: order.id },
-        data: {
-          orderStatus: OrderStatus.CANCELLED,
-          paymentStatus: PaymentStatus.CANCELLED,
-          updatedBy: DEFAULT_USER_SYSTEM,
-          histories: {
-            create: {
-              status: OrderStatus.CANCELLED,
-              createdBy: DEFAULT_USER_SYSTEM,
+      const updatedOrder = await this.prisma.$transaction(async (tx) => {
+        for (const item of order.items) {
+          await tx.product.update({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity } },
+          });
+        }
+
+        return tx.order.update({
+          where: { id: order.id },
+          data: {
+            orderStatus: OrderStatus.CANCELLED,
+            paymentStatus: PaymentStatus.CANCELLED,
+            updatedBy: DEFAULT_USER_SYSTEM,
+            histories: {
+              create: {
+                status: OrderStatus.CANCELLED,
+                createdBy: DEFAULT_USER_SYSTEM,
+                notes: 'Auto-cancelled: payment expired',
+              },
             },
           },
-        },
-        include: {
-          histories: true,
-        },
+          include: {
+            histories: true,
+          },
+        });
+      }, {
+        // Restock per item + update order bisa banyak round-trip ke pooler.
+        timeout: 15000,
+        maxWait: 5000,
       });
 
       order.orderStatus = updatedOrder.orderStatus;
@@ -246,6 +296,10 @@ export class OrderService {
         deliveryDistance: order.deliveryDistance,
         deliveryProofUrl: order.deliveryProofUrl,
         deliveredAt: order.deliveredAt,
+        firstPurchaseDiscount: order.firstPurchaseDiscount,
+        discountPercent: order.discountPercent,
+        discountAmount: order.discountAmount,
+        uniqueCode: order.uniqueCode,
         createdAt: order.createdAt,
         updatedAt: order.updatedAt,
       },
@@ -357,6 +411,25 @@ export class OrderService {
           { createdAt: { gt: expiredCutoff } },
         ],
       };
+    } else if (status === OrderStatus.SHIPPED) {
+      // Tab "Dikirim" mewakili semua pesanan yang sedang dalam perjalanan/siap diambil:
+      // delivery (ON_DELIVERY) maupun pickup (READY_FOR_PICKUP), plus SHIPPED legacy.
+      whereCondition = {
+        userId,
+        orderStatus: {
+          in: [
+            OrderStatus.SHIPPED,
+            OrderStatus.ON_DELIVERY,
+            OrderStatus.READY_FOR_PICKUP,
+          ],
+        },
+      };
+    } else if (status === OrderStatus.COMPLETED) {
+      // Tab "Selesai" mencakup pesanan delivery yang sudah DELIVERED dan pickup/POS yang COMPLETED.
+      whereCondition = {
+        userId,
+        orderStatus: { in: [OrderStatus.COMPLETED, OrderStatus.DELIVERED] },
+      };
     } else {
       whereCondition = {
         userId,
@@ -381,6 +454,8 @@ export class OrderService {
                 rating: true,
                 comment: true,
                 isPublic: true,
+                pointsAwarded: true,
+                editCount: true,
               },
             },
           },
@@ -405,7 +480,6 @@ export class OrderService {
       [OrderStatus.SHIPPED]: 0,
       [OrderStatus.ON_DELIVERY]: 0,
       [OrderStatus.DELIVERED]: 0,
-      [OrderStatus.DELIVERY_FAILED]: 0,
       [OrderStatus.COMPLETED]: 0,
       [OrderStatus.CANCELLED]: 0,
     };
@@ -413,6 +487,15 @@ export class OrderService {
     allOrders.forEach((order) => {
       if (isOrderExpired(order)) {
         statusCounts[OrderStatus.CANCELLED]++;
+      } else if (
+        order.orderStatus === OrderStatus.ON_DELIVERY ||
+        order.orderStatus === OrderStatus.READY_FOR_PICKUP
+      ) {
+        // Dikelompokkan ke tab "Dikirim" agar badge cocok dengan filternya.
+        statusCounts[OrderStatus.SHIPPED]++;
+      } else if (order.orderStatus === OrderStatus.DELIVERED) {
+        // Dikelompokkan ke tab "Selesai".
+        statusCounts[OrderStatus.COMPLETED]++;
       } else {
         statusCounts[order.orderStatus]++;
       }
@@ -457,8 +540,10 @@ export class OrderService {
         productId: string;
         quantity: number;
       }[];
+      pointsToRedeem?: number;
     },
   ) {
+    const pointsToRedeem = Math.max(0, Math.floor(Number(body.pointsToRedeem ?? 0)));
     const data = {
       ...body,
       userId,
@@ -469,6 +554,8 @@ export class OrderService {
 
     let orderItems: any[];
     let totalPrice: number;
+
+    let stockDeductions: { productId: string; quantity: number }[] = [];
 
     if (data.items && data.items.length > 0) {
       const productIds = data.items.map((item) => item.productId);
@@ -488,6 +575,8 @@ export class OrderService {
           product: product,
         };
       });
+
+      this.validateStockAvailability(itemInputs);
 
       totalPrice = calculateTotalPrice(itemInputs);
 
@@ -511,6 +600,11 @@ export class OrderService {
           latestPurchasePrice: product.purchasePrice,
         };
       });
+
+      stockDeductions = itemInputs.map((input) => ({
+        productId: input.product.id,
+        quantity: input.quantity,
+      }));
     } else {
       const cartItems = await this.prisma.cartItem.findMany({
         where: { userId: data.userId },
@@ -527,6 +621,8 @@ export class OrderService {
         product: item.product,
       }));
 
+      this.validateStockAvailability(itemInputs);
+
       totalPrice = calculateTotalPrice(itemInputs);
 
       orderItems = itemInputs.map((input) => ({
@@ -542,9 +638,30 @@ export class OrderService {
         latestPurchasePrice: input.product.purchasePrice,
       }));
 
+      stockDeductions = itemInputs.map((input) => ({
+        productId: input.product.id,
+        quantity: input.quantity,
+      }));
+
       await this.prisma.cartItem.deleteMany({
         where: { userId: data.userId },
       });
+    }
+
+    // Check first purchase discount eligibility
+    let firstPurchaseDiscount = false;
+    let discountPercent = 0;
+    let discountAmount = 0;
+
+    const firstPurchaseResult =
+      await this.checkFirstPurchaseDiscount(data.userId);
+    // checkFirstPurchaseDiscount() is wrapped by @HandleErrors, so actual data is in .data
+    const firstPurchaseCheck = (firstPurchaseResult as any).data ?? firstPurchaseResult;
+    if (firstPurchaseCheck.eligible && firstPurchaseCheck.discountPercent > 0) {
+      firstPurchaseDiscount = true;
+      discountPercent = firstPurchaseCheck.discountPercent;
+      discountAmount = Math.round(totalPrice * (discountPercent / 100));
+      totalPrice = totalPrice - discountAmount;
     }
 
     // Validate delivery eligibility
@@ -559,8 +676,10 @@ export class OrderService {
         throw new Error(ORDER_MESSAGE.DELIVERY.MISSING_FIELDS);
       }
 
-      const storeSettings =
+      const storeSettingsResult =
         await this.storeSettingsService.getStoreSettings();
+      // getStoreSettings() is wrapped by @HandleErrors, so actual data is in .data
+      const storeSettings = (storeSettingsResult as any).data ?? storeSettingsResult;
 
       deliveryDistance = calculateEuclideanDistance(
         storeSettings.storeLatitude,
@@ -588,12 +707,94 @@ export class OrderService {
       }
     }
 
+    let effectivePointsRedeemed = 0;
+    if (pointsToRedeem > 0) {
+      const user = await this.prisma.user.findUnique({
+        where: { id: data.userId },
+        select: { points: true },
+      });
+      const userPoints = user?.points ?? 0;
+      const maxRedeemable = Math.floor(totalPrice * 0.5);
+      effectivePointsRedeemed = Math.min(pointsToRedeem, userPoints, maxRedeemable);
+      if (effectivePointsRedeemed > 0) {
+        totalPrice = totalPrice - effectivePointsRedeemed;
+      }
+    }
+
     return this.createOrderRecord(
       data,
       orderItems,
       totalPrice,
       deliveryDistance,
+      firstPurchaseDiscount,
+      discountPercent,
+      discountAmount,
+      stockDeductions,
+      effectivePointsRedeemed,
     );
+  }
+
+  private async generateDailyUniqueCode(tx: any, totalPrice: number): Promise<number> {
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    const todayEnd = new Date();
+    todayEnd.setHours(23, 59, 59, 999);
+
+    // Ambil semua kode yang sudah dipakai hari ini
+    const usedOrders = await tx.order.findMany({
+      where: {
+        createdAt: { gte: todayStart, lte: todayEnd },
+        paymentMethod: { in: [PaymentMethod.BANK_TRANSFER, PaymentMethod.QRIS] },
+        uniqueCode: { gt: 0 },
+      },
+      select: { uniqueCode: true, totalPrice: true },
+    });
+
+    // Kumpulkan nominal final yang sudah terpakai hari ini. totalPrice tersimpan
+    // SUDAH termasuk kode unik (base + kode), jadi dipakai apa adanya via Number().
+    // (Bug lama: menambah o.uniqueCode lagi DAN tipe Decimal yang ter-string membuat
+    //  perbandingan tak pernah cocok, sehingga dua order ber-total sama bisa
+    //  memperoleh kode & nominal bayar identik.)
+    const usedCombinations = new Set(
+      usedOrders.map((o: { uniqueCode: number; totalPrice: unknown }) =>
+        `${Number(o.totalPrice)}`,
+      ),
+    );
+
+    // Cari kode 1–999 yang tidak menyebabkan bentrok
+    for (let code = 1; code <= 999; code++) {
+      if (!usedCombinations.has(`${totalPrice + code}`)) {
+        return code;
+      }
+    }
+
+    // Fallback: tidak ada kode tersisa hari ini untuk nominal ini
+    throw new Error('Tidak ada kode unik tersedia untuk nominal ini hari ini. Coba lagi besok.');
+  }
+
+  private validateStockAvailability(
+    itemInputs: { quantity: number; product: { name: string; stock: number } }[],
+  ) {
+    for (const input of itemInputs) {
+      if (input.product.stock <= 0) {
+        throw new Error(
+          ORDER_MESSAGE.STOCK.OUT_OF_STOCK.replace(
+            '{productName}',
+            input.product.name,
+          ),
+        );
+      }
+      if (input.product.stock < input.quantity) {
+        throw new Error(
+          ORDER_MESSAGE.STOCK.INSUFFICIENT.replace(
+            '{productName}',
+            input.product.name,
+          )
+            .replace('{available}', String(input.product.stock))
+            .replace('{requested}', String(input.quantity)),
+        );
+      }
+    }
   }
 
   @HandleErrors(ORDER_MESSAGE.SUCCESS.CREATE, ORDER_MESSAGE.FAILURE.CREATE)
@@ -633,6 +834,8 @@ export class OrderService {
         };
       });
 
+      this.validateStockAvailability(itemInputs);
+
       const totalPrice = calculateTotalPrice(itemInputs);
 
       const orderItems = itemInputs.map((input) => {
@@ -655,7 +858,17 @@ export class OrderService {
         };
       });
 
-      return this.createOrderByAdminRecord(data, orderItems, totalPrice);
+      const stockDeductions = itemInputs.map((input) => ({
+        productId: input.product.id,
+        quantity: input.quantity,
+      }));
+
+      return this.createOrderByAdminRecord(
+        data,
+        orderItems,
+        totalPrice,
+        stockDeductions,
+      );
     } else {
       throw new Error('No items provided for order creation');
     }
@@ -666,43 +879,115 @@ export class OrderService {
     orderItems: any[],
     totalPrice: number,
     deliveryDistance?: number,
+    firstPurchaseDiscount = false,
+    discountPercent = 0,
+    discountAmount = 0,
+    stockDeductions: { productId: string; quantity: number }[] = [],
+    pointsRedeemed = 0,
   ) {
+    if (data.paymentMethod === PaymentMethod.POS) {
+      throw new Error('POS payment method is only available for in-store transactions. Please choose Bank Transfer or QRIS.');
+    }
+
     const orderType =
       data.orderType === 'DELIVERY' ? OrderType.DELIVERY : OrderType.PICKUP;
 
-    const newOrder = await this.prisma.order.create({
-      data: {
-        userId: data.userId,
-        orderStatus: OrderStatus.PENDING,
-        paymentStatus: PaymentStatus.UNPAID,
-        paymentMethod: data.paymentMethod,
-        totalPrice,
-        orderId: generateId('ORD'),
-        note: data.note,
-        orderType,
-        ...(orderType === OrderType.DELIVERY && {
-          deliveryAddress: data.deliveryAddress,
-          deliveryPhone: data.deliveryPhone,
-          deliveryNotes: data.deliveryNotes,
-          deliveryLatitude: data.deliveryLatitude,
-          deliveryLongitude: data.deliveryLongitude,
-          deliveryDistance,
-        }),
-        items: { create: orderItems },
-        histories: {
-          create: { status: OrderStatus.PENDING, createdBy: data.userId },
+    const newOrder = await this.prisma.$transaction(async (tx) => {
+      for (const deduction of stockDeductions) {
+        const result = await tx.product.updateMany({
+          where: {
+            id: deduction.productId,
+            stock: { gte: deduction.quantity },
+          },
+          data: { stock: { decrement: deduction.quantity } },
+        });
+
+        if (result.count === 0) {
+          const product = await tx.product.findUnique({
+            where: { id: deduction.productId },
+            select: { name: true, stock: true },
+          });
+          throw new Error(
+            ORDER_MESSAGE.STOCK.INSUFFICIENT.replace(
+              '{productName}',
+              product?.name ?? 'Unknown',
+            )
+              .replace('{available}', String(product?.stock ?? 0))
+              .replace('{requested}', String(deduction.quantity)),
+          );
+        }
+      }
+
+      const uniqueCode = await this.generateDailyUniqueCode(tx, totalPrice);
+      const totalPriceWithCode = totalPrice + uniqueCode;
+
+      const createdOrder = await tx.order.create({
+        data: {
+          userId: data.userId,
+          orderStatus: OrderStatus.PENDING,
+          paymentStatus: PaymentStatus.UNPAID,
+          paymentMethod: data.paymentMethod,
+          totalPrice: totalPriceWithCode,
+          uniqueCode,
+          orderId: generateId('ORD'),
+          note: data.note,
+          orderType,
+          firstPurchaseDiscount,
+          discountPercent: firstPurchaseDiscount ? discountPercent : null,
+          discountAmount: firstPurchaseDiscount ? discountAmount : null,
+          pointsRedeemed,
+          ...(orderType === OrderType.DELIVERY && {
+            deliveryAddress: data.deliveryAddress,
+            deliveryPhone: data.deliveryPhone,
+            deliveryNotes: data.deliveryNotes,
+            deliveryLatitude: data.deliveryLatitude,
+            deliveryLongitude: data.deliveryLongitude,
+            deliveryDistance,
+          }),
+          items: { create: orderItems },
+          histories: {
+            create: { status: OrderStatus.PENDING, createdBy: data.userId },
+          },
+          payment: {
+            create: { paymentStatus: PaymentStatus.UNPAID },
+          },
+          createdBy: data.userId,
+          updatedBy: data.userId,
         },
-        payment: {
-          create: { paymentStatus: PaymentStatus.UNPAID },
+        include: {
+          items: true,
+          histories: true,
+          payment: true,
         },
-        createdBy: data.userId,
-        updatedBy: data.userId,
-      },
-      include: {
-        items: true,
-        histories: true,
-        payment: true,
-      },
+      });
+
+      if (pointsRedeemed > 0) {
+        const user = await tx.user.findUnique({
+          where: { id: data.userId },
+          select: { points: true },
+        });
+        if (!user || user.points < pointsRedeemed) {
+          throw new Error('Saldo poin tidak mencukupi');
+        }
+        await tx.user.update({
+          where: { id: data.userId },
+          data: { points: { decrement: pointsRedeemed } },
+        });
+        await tx.pointTransaction.create({
+          data: {
+            userId: data.userId,
+            orderId: createdOrder.id,
+            amount: -pointsRedeemed,
+            type: 'REDEEM_ORDER',
+            description: `Digunakan saat checkout order ${createdOrder.orderId}`,
+          },
+        });
+      }
+
+      return createdOrder;
+    }, {
+      timeout: 15000,
+      maxWait: 5000,
     });
 
     return {
@@ -713,6 +998,9 @@ export class OrderService {
       totalPrice: newOrder.totalPrice,
       orderId: newOrder.orderId,
       orderType: newOrder.orderType,
+      firstPurchaseDiscount: newOrder.firstPurchaseDiscount,
+      discountPercent: newOrder.discountPercent,
+      discountAmount: newOrder.discountAmount,
       items: newOrder.items,
       createdAt: newOrder.createdAt,
       updatedAt: newOrder.updatedAt,
@@ -723,30 +1011,61 @@ export class OrderService {
     data: any,
     orderItems: any[],
     totalPrice: number,
+    stockDeductions: { productId: string; quantity: number }[] = [],
   ) {
-    const newOrder = await this.prisma.order.create({
-      data: {
-        userId: data.userId,
-        orderStatus: OrderStatus.COMPLETED,
-        paymentStatus: PaymentStatus.CONFIRMED,
-        paymentMethod: PaymentMethod.COD,
-        totalPrice,
-        orderId: generateId('ADM'),
-        note: null,
-        amountPaid: data.amountPaid,
-        items: { create: orderItems },
-        histories: {
-          create: { status: OrderStatus.COMPLETED, createdBy: data.userId },
+    const newOrder = await this.prisma.$transaction(async (tx) => {
+      for (const deduction of stockDeductions) {
+        const result = await tx.product.updateMany({
+          where: {
+            id: deduction.productId,
+            stock: { gte: deduction.quantity },
+          },
+          data: { stock: { decrement: deduction.quantity } },
+        });
+
+        if (result.count === 0) {
+          const product = await tx.product.findUnique({
+            where: { id: deduction.productId },
+            select: { name: true, stock: true },
+          });
+          throw new Error(
+            ORDER_MESSAGE.STOCK.INSUFFICIENT.replace(
+              '{productName}',
+              product?.name ?? 'Unknown',
+            )
+              .replace('{available}', String(product?.stock ?? 0))
+              .replace('{requested}', String(deduction.quantity)),
+          );
+        }
+      }
+
+      return tx.order.create({
+        data: {
+          userId: data.userId,
+          orderStatus: OrderStatus.COMPLETED,
+          paymentStatus: PaymentStatus.CONFIRMED,
+          paymentMethod: PaymentMethod.POS,
+          totalPrice,
+          orderId: generateId('ADM'),
+          note: null,
+          amountPaid: data.amountPaid,
+          items: { create: orderItems },
+          histories: {
+            create: { status: OrderStatus.COMPLETED, createdBy: data.userId },
+          },
+          payment: {
+            create: { paymentStatus: PaymentStatus.CONFIRMED },
+          },
         },
-        payment: {
-          create: { paymentStatus: PaymentStatus.CONFIRMED },
+        include: {
+          items: true,
+          histories: true,
+          payment: true,
         },
-      },
-      include: {
-        items: true,
-        histories: true,
-        payment: true,
-      },
+      });
+    }, {
+      timeout: 15000,
+      maxWait: 5000,
     });
 
     return {
@@ -810,6 +1129,10 @@ export class OrderService {
     }
 
     const now = new Date();
+
+    if (body.paymentMethod === PaymentMethod.POS) {
+      throw new Error('POS payment method is only available for in-store transactions.');
+    }
 
     if (order.paymentMethod === body.paymentMethod) {
       throw new Error('Payment method is the same as current');
@@ -876,8 +1199,10 @@ export class OrderService {
     longitude: number;
     totalPrice: number;
   }) {
-    const storeSettings =
+    const storeSettingsResult =
       await this.storeSettingsService.getStoreSettings();
+    // getStoreSettings() is wrapped by @HandleErrors, so actual data is in .data
+    const storeSettings = (storeSettingsResult as any).data ?? storeSettingsResult;
 
     const distance = calculateEuclideanDistance(
       storeSettings.storeLatitude,
@@ -1017,30 +1342,80 @@ export class OrderService {
     });
   }
 
-  @HandleErrors(ORDER_MESSAGE.SUCCESS.UPDATE, ORDER_MESSAGE.FAILURE.UPDATE)
-  async markAsDeliveryFailed(userId: string, id: string, notes?: string) {
-    const order = await this.prisma.order.findUnique({ where: { id } });
-    if (!order) throw new Error(ERROR_CODE_DATA_NOT_FOUND);
-    if (order.orderStatus !== OrderStatus.ON_DELIVERY) {
-      throw new Error(
-        'Order must be ON_DELIVERY before marking as delivery failed',
+  @HandleErrors(ORDER_MESSAGE.SUCCESS.CANCEL, ORDER_MESSAGE.FAILURE.CANCEL)
+  async cancelOrder(
+    userId: string,
+    orderId: string,
+    isAdmin: boolean = false,
+  ) {
+    const order = await this.prisma.order.findUnique({
+      where: { id: orderId },
+      include: { items: true },
+    });
+
+    if (!order) {
+      throw new Error(ERROR_CODE_DATA_NOT_FOUND);
+    }
+
+    if (!isAdmin && order.userId !== userId) {
+      throw new HttpException(
+        { status: 'failure', message: 'Unauthorized access to this order.' },
+        HttpStatus.FORBIDDEN,
       );
     }
 
-    return this.prisma.order.update({
-      where: { id },
-      data: {
-        orderStatus: OrderStatus.DELIVERY_FAILED,
-        updatedBy: userId,
-        histories: {
-          create: {
-            status: OrderStatus.DELIVERY_FAILED,
-            createdBy: userId,
-            notes: notes || 'Delivery failed',
+    // Customer & Admin: hanya bisa cancel saat UNPAID (belum bayar)
+    // Karena tidak ada mekanisme refund di sistem ini
+    const canCancel =
+      order.paymentStatus === PaymentStatus.UNPAID &&
+      order.orderStatus !== OrderStatus.CANCELLED;
+
+    if (!canCancel) {
+      throw new HttpException(
+        {
+          status: 'failure',
+          message: order.orderStatus === OrderStatus.CANCELLED
+            ? 'Order is already cancelled.'
+            : 'Order can only be cancelled when payment is still unpaid. Paid orders cannot be cancelled.',
+        },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
+    return await this.prisma.$transaction(async (tx) => {
+      // Restore product stock
+      for (const item of order.items) {
+        await tx.product.update({
+          where: { id: item.productId },
+          data: { stock: { increment: item.quantity } },
+        });
+      }
+
+      // Cancel the order
+      const updatedOrder = await tx.order.update({
+        where: { id: order.id },
+        data: {
+          orderStatus: OrderStatus.CANCELLED,
+          paymentStatus: PaymentStatus.CANCELLED,
+          updatedBy: userId,
+          histories: {
+            create: {
+              status: OrderStatus.CANCELLED,
+              createdBy: userId,
+              notes: isAdmin
+                ? 'Cancelled by admin'
+                : 'Cancelled by customer',
+            },
           },
         },
-      },
-      include: { histories: true },
+        include: { histories: true },
+      });
+
+      return updatedOrder;
+    }, {
+      // Restock per item + update order: hindari timeout default 5 dtk via pooler.
+      timeout: 15000,
+      maxWait: 5000,
     });
   }
 
@@ -1048,26 +1423,43 @@ export class OrderService {
     const expiredOrders = await this.prisma.order.findMany({
       where: {
         paymentStatus: PaymentStatus.UNPAID,
+        orderStatus: { not: OrderStatus.CANCELLED },
         createdAt: { lte: cutoffDate },
       },
-      select: { id: true },
+      include: { items: true },
     });
 
     await Promise.all(
       expiredOrders.map((order) =>
-        this.prisma.order.update({
-          where: { id: order.id },
-          data: {
-            orderStatus: OrderStatus.CANCELLED,
-            paymentStatus: PaymentStatus.CANCELLED,
-            updatedBy: DEFAULT_USER_SYSTEM,
-            histories: {
-              create: {
-                status: OrderStatus.CANCELLED,
-                createdBy: DEFAULT_USER_SYSTEM,
+        this.prisma.$transaction(async (tx) => {
+          // Restore product stock for each item
+          for (const item of order.items) {
+            await tx.product.update({
+              where: { id: item.productId },
+              data: { stock: { increment: item.quantity } },
+            });
+          }
+
+          // Cancel the order
+          await tx.order.update({
+            where: { id: order.id },
+            data: {
+              orderStatus: OrderStatus.CANCELLED,
+              paymentStatus: PaymentStatus.CANCELLED,
+              updatedBy: DEFAULT_USER_SYSTEM,
+              histories: {
+                create: {
+                  status: OrderStatus.CANCELLED,
+                  createdBy: DEFAULT_USER_SYSTEM,
+                  notes: 'Auto-cancelled: payment expired',
+                },
               },
             },
-          },
+          });
+        }, {
+          // Restock per item + update order: hindari timeout default 5 dtk.
+          timeout: 15000,
+          maxWait: 5000,
         }),
       ),
     );

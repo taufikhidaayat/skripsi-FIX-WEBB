@@ -60,7 +60,7 @@ export default function CategoryList({
 
     function renderRow(category: Category, index: number) {
         return (
-            <tr key={category.id} className={`hover:bg-blue-50 ${index % 2 === 0 ? "bg-white" : "bg-gray-50"} border-t`}>
+            <tr key={category.id} className="hover:bg-orange-50 transition-colors">
                 <td className="px-6 py-4 text-sm text-gray-800">{(currentPage - 1) * pageSize + index + 1}</td>
                 <td className="px-6 py-4 text-sm font-medium text-gray-900">{category.name || tc("na")}</td>
                 <td className="px-6 py-4 text-sm text-gray-700">{truncateDescription(category.description, 100) || tc("na")}</td>
@@ -73,7 +73,7 @@ export default function CategoryList({
                 <td className="px-6 py-4 text-left">
                     <button
                         onClick={() => onClickDetail(category.id)}
-                        className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded mx-2"
+                        className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded-lg mx-2 transition-colors"
                     >
                         <FaInfoCircle />
                     </button>
@@ -81,7 +81,7 @@ export default function CategoryList({
                 <td className="px-6 py-4 text-right">
                     <button
                         onClick={() => onUpdate(category.id)}
-                        className="bg-blue-100 text-blue-600 hover:bg-blue-200 hover:text-blue-700 px-3 py-2 rounded mx-2"
+                        className="bg-blue-100 text-blue-600 hover:bg-blue-200 hover:text-blue-700 px-3 py-2 rounded-lg mx-2 transition-colors"
                     >
                         <FaEdit />
                     </button>

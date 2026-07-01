@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()
 export class CloudinaryService {
-  private readonly MAX_FILE_SIZE = 1 * 1024 * 1024;
+  private readonly MAX_FILE_SIZE = 7 * 1024 * 1024;
 
   constructor(
     @Inject('CLOUDINARY')
@@ -36,7 +36,7 @@ export class CloudinaryService {
 
     if (file.size > this.MAX_FILE_SIZE) {
       throw new BadRequestException(
-        `File size exceeds the maximum limit of 1MB (uploaded size: ${(
+        `File size exceeds the maximum limit of 7MB (uploaded size: ${(
           file.size / 1024
         ).toFixed(2)} KB)`,
       );

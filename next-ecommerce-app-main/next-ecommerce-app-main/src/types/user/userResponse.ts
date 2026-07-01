@@ -18,5 +18,7 @@ export interface UserResponse {
         languagePreference: Language;
         latitude?: number | null;
         longitude?: number | null;
+        passwordChangeCount?: number;
+        passwordChangeWaitSeconds?: number;
     };
 }

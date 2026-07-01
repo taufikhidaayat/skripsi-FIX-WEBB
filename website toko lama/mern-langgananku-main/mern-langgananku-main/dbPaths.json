@@ -1,0 +1,73 @@
+{
+  "products": [
+    {
+      "name": "Abc Kecap Ref 60Ml",
+      "image": "/images/sampleimage.jpg"
+    },
+    {
+      "name": "Abc Sari Kc Ijo 200Ml",
+      "image": "/images/sampleimage.jpg"
+    },
+    {
+      "name": "Abc Kecap Ref 225",
+      "image": "/images/sampleimage.jpg"
+    },
+    {
+      "name": "Abc Sambal Asli 22 Sct 8G",
+      "image": "/images/sampleimage.jpg"
+    },
+    {
+      "name": "Abc Saos Tomat 22 Sct 8G",
+      "image": "/images/sampleimage.jpg"
+    }
+  ],
+  "banks": [
+    {
+      "isQris": false,
+      "_id": "64c901f87d780354e5f043a7",
+      "createdAt": "2023-08-01T13:00:40.230Z",
+      "updatedAt": "2023-08-01T13:01:03.111Z",
+      "__v": 0,
+      "accountNumber": "001923823746",
+      "bankName": "BRI",
+      "holderName": "LATIEF IRFAN"
+    },
+    {
+      "isQris": true,
+      "_id": "64c902147d780354e5f043b0",
+      "createdAt": "2023-08-01T13:01:08.593Z",
+      "updatedAt": "2023-08-01T13:01:19.457Z",
+      "__v": 0,
+      "image": "/uploads/image-1690894877381.jpg"
+    },
+    {
+      "isQris": false,
+      "_id": "699973469c66f1e64eabfdd6",
+      "bankName": "BCA",
+      "holderName": "Langgananku Store",
+      "accountNumber": "1234567890",
+      "__v": 0,
+      "createdAt": "2026-02-21T08:56:38.882Z",
+      "updatedAt": "2026-02-21T08:56:38.882Z"
+    },
+    {
+      "isQris": false,
+      "_id": "699973469c66f1e64eabfdd7",
+      "bankName": "Mandiri",
+      "holderName": "Langgananku Store",
+      "accountNumber": "0987654321",
+      "__v": 0,
+      "createdAt": "2026-02-21T08:56:38.883Z",
+      "updatedAt": "2026-02-21T08:56:38.883Z"
+    },
+    {
+      "isQris": true,
+      "_id": "699973469c66f1e64eabfdd8",
+      "bankName": "QRIS",
+      "image": "/images/sample.jpg",
+      "__v": 0,
+      "createdAt": "2026-02-21T08:56:38.883Z",
+      "updatedAt": "2026-02-21T08:56:38.883Z"
+    }
+  ]
+}

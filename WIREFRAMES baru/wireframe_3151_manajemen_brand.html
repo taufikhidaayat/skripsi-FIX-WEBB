@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Brand CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Manajemen Brand — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai komponen Sidebar.tsx — 5 grup menu) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">E-Commerce</div>
+      <div class="sidebar-menu">
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Main Menu</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Product Management</div>
+        <div class="sidebar-item active">Brand</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Orders</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Pengeluaran</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">User Management</div>
+        <div class="sidebar-item">Pengguna</div>
+      </div>
+      <div style="padding:7px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888">Admin</div>
+        </div>
+        <div style="border:1px solid #aaa;padding:3px 5px;font-size:8px">⎋</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Kelola Merek</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <div class="cms-ph">
+          <div>
+            <div class="cms-page-title">Kelola Merek</div>
+            <div style="font-size:8px;color:#666;margin-top:2px">Kelola informasi merek untuk menjaga identitas dan kepercayaan produk.</div>
+          </div>
+          <div class="btn-primary btn-sm">+ Tambah Merek</div>
+        </div>
+
+        <!-- Search & Sort Bar -->
+        <div class="sf-bar">
+          <div class="sf-input" style="flex:1">Cari nama / deskripsi merek...</div>
+          <div class="sf-select">Urutkan: Nama</div>
+          <div class="sf-select">Asc / Desc</div>
+          <div class="sf-select">Tampil: 10</div>
+        </div>
+
+        <!-- Tabel Brand -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama Merek</th>
+                <th>Deskripsi</th>
+                <th>Pembaruan Terakhir</th>
+                <th>Detail</th>
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div style="font-weight:bold">Indofood</div></td>
+                <td><div style="color:#555">Produsen makanan dan minuman terbesar di Indonesia, terkenal dengan mie instan.</div></td>
+                <td>
+                  <div>27 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">10:24</div>
+                </td>
+                <td><div class="act-btn" title="Detail">D</div></td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div></div></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div style="font-weight:bold">Unilever</div></td>
+                <td><div style="color:#555">Perusahaan multinasional yang memproduksi berbagai produk kebutuhan rumah tangga.</div></td>
+                <td>
+                  <div>26 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">15:10</div>
+                </td>
+                <td><div class="act-btn" title="Detail">D</div></td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div></div></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div style="font-weight:bold">Wings Group</div></td>
+                <td><div style="color:#555">Perusahaan Indonesia yang memproduksi sabun, deterjen, dan makanan ringan.</div></td>
+                <td>
+                  <div>25 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">08:50</div>
+                </td>
+                <td><div class="act-btn" title="Detail">D</div></td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div></div></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><div style="font-weight:bold">Mayora</div></td>
+                <td><div style="color:#555">Produsen makanan ringan, biskuit, dan minuman ternama di Indonesia.</div></td>
+                <td>
+                  <div>24 Apr 2026</div>
+                  <div style="font-size:7px;color:#888">11:00</div>
+                </td>
+                <td><div class="act-btn" title="Detail">D</div></td>
+                <td><div class="act-btns" style="justify-content:flex-end"><div class="act-btn">E</div></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:4px">Keterangan: [D] = Lihat Detail Merek &bull; [E] = Edit Merek</div>
+
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">3</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Modal Tambah/Edit Brand -->
+        <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Tambah / Edit Merek:</div>
+          <div class="modal-box" style="max-width:420px">
+            <div class="modal-header">
+              <div class="modal-header-title">Tambah Merek</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div class="form-group">
+                <div class="form-label">Nama <span style="color:#888">*</span></div>
+                <div class="form-input">Masukkan nama merek</div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Deskripsi</div>
+                <div class="form-textarea" style="min-height:50px">Masukkan deskripsi merek</div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Logo Merek</div>
+                <div class="upload-area" style="padding:10px">Klik untuk upload logo merek</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn-primary btn-sm" style="flex:1;text-align:center">Simpan</div>
+              <div class="btn btn-sm" style="flex:1;text-align:center">Batal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Detail Brand -->
+        <div style="margin-top:12px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Detail Merek:</div>
+          <div class="modal-box" style="max-width:420px">
+            <div class="modal-header">
+              <div class="modal-header-title">Detail Merek</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div style="display:flex;justify-content:center;margin-bottom:8px">
+                <div class="img-ph" style="width:80px;height:80px;border-radius:50%"><span>Logo</span></div>
+              </div>
+              <div style="text-align:center;font-weight:bold;font-size:11px">Indofood</div>
+              <div style="margin-top:8px">
+                <div style="font-size:8px;color:#888;font-weight:bold">DESKRIPSI</div>
+                <div style="font-size:8px;margin-top:2px">Produsen makanan dan minuman terbesar di Indonesia, terkenal dengan mie instan dan produk konsumen.</div>
+              </div>
+              <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div>
+                  <div style="font-size:7px;color:#888;font-weight:bold">DIBUAT</div>
+                  <div style="font-size:8px">12 Jan 2025</div>
+                </div>
+                <div>
+                  <div style="font-size:7px;color:#888;font-weight:bold">DIPERBARUI</div>
+                  <div style="font-size:8px">27 Apr 2026</div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn btn-sm" style="flex:1;text-align:center">Tutup</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

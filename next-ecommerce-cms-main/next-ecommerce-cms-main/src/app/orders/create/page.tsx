@@ -89,8 +89,15 @@ export default function CreateOrderPage() {
                 setAmountPaid(amount);
                 setIsModalChangePaymentOpen(true);
             },
-            onError: () => {
-                toast.error(t("checkoutFailed"));
+            onError: (err: unknown) => {
+                const serverMsg =
+                    (err as { response?: { data?: { message?: string; error?: string } }; message?: string })
+                        ?.response?.data?.message ??
+                    (err as { response?: { data?: { message?: string; error?: string } }; message?: string })
+                        ?.response?.data?.error ??
+                    (err as { message?: string })?.message;
+                toast.error(serverMsg ? `${t("checkoutFailed")}: ${serverMsg}` : t("checkoutFailed"));
+                console.error("POS checkout error:", err);
                 inputRef.current?.focus();
             },
             onSettled: () => {
@@ -172,6 +179,14 @@ export default function CreateOrderPage() {
         );
     };
 
+    const onQuantityChange = (itemId: string, quantity: number) => {
+        setCartItems((prevItems) =>
+            prevItems.map((item) =>
+                item.id === itemId ? { ...item, quantity } : item
+            )
+        );
+    };
+
     const onDelete = (itemId: string) => {
         setCartItems((prevItems) =>
             prevItems.filter((item) => item.id !== itemId)
@@ -233,7 +248,7 @@ export default function CreateOrderPage() {
             {(isLoading || isPending) && (
                 <StateIndicator isLoading={isLoading} isOverlay />
             )}
-            <div className="p-8 min-h-screen space-y-6">
+            <div className="px-8 pb-8 pt-4 min-h-screen space-y-6">
                 {/* Header */}
                 <Header onClick={() => setIsModalSearchOpen(true)} />
 
@@ -265,7 +280,7 @@ export default function CreateOrderPage() {
                             <span className="font-semibold">{lastScanned.name}</span>
                             {lastScanned.isNew
                                 ? ` ${t("addedToCart")}`
-                                : ` — ${t("quantityUpdated")} ${lastScanned.quantity}`
+                                : ` ${t("quantityUpdated")} ${lastScanned.quantity}`
                             }
                         </p>
                         <button
@@ -286,6 +301,7 @@ export default function CreateOrderPage() {
                         setCartItems={setCartItems}
                         onDecrease={onDecrease}
                         onIncrease={onIncrease}
+                        onQuantityChange={onQuantityChange}
                         onDelete={onDelete}
                     />
 

@@ -21,6 +21,7 @@ model Product {
   createdAt              DateTime        @default(now()) @map("created_at")
   updatedAt              DateTime        @updatedAt @map("updated_at")
   brandId                String?         @map("brand_id") @db.Uuid
+  bulkDiscountEnabled    Boolean         @default(true) @map("bulk_discount_enabled")
   bulkDiscountPrice      Float?          @map("bulk_discount_price")
   discountPercentage     Float?          @map("discount_percentage")
   discountPrice          Float?          @map("discount_price")
@@ -31,12 +32,14 @@ model Product {
   ratingCount            Int?            @default(0) @map("rating_count")
   weight                 Float?          @map("weight")
   weightUnit             String?         @map("weight_unit")
-  purchasePrice          Decimal?        @map("purchase_price")
+  purchasePrice          Decimal?        @map("purchase_price") @db.Decimal(15, 2)
   brand                  Brand?          @relation(fields: [brandId], references: [id])
   category               Category?       @relation(fields: [categoryId], references: [id])
   cartItems              CartItem[]
   orderItems             OrderItem[]
   productRating          ProductRating[]
+  wishlists              Wishlist[]
+  productViews           ProductView[]
 
   @@map("mst_products")
 }
@@ -89,14 +92,59 @@ model User {
   verificationToken     String?         @unique @map("verification_token")
   resetToken            String?         @unique @map("reset_token")
   resetTokenExpiresAt   DateTime?       @map("reset_token_expires_at")
+  passwordChangeCount       Int       @default(0) @map("password_change_count")
+  passwordChangeWindowStart DateTime? @map("password_change_window_start")
   latitude              Float?          @map("latitude")
   longitude             Float?          @map("longitude")
+  points                Int             @default(0) @map("points")
   cartItems             CartItem[]
   orders                Order[]
   productRating         ProductRating[]
   addresses             UserAddress[]
+  pointTransactions     PointTransaction[]
+  reviewReports         ReviewReport[]
+  wishlists             Wishlist[]
+  productViews          ProductView[]
+  searchQueries         SearchQuery[]
 
   @@map("mst_users")
+}
+
+model SearchQuery {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  query     String
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, query])
+  @@index([userId, createdAt])
+  @@map("trx_search_queries")
+}
+
+model ProductView {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  productId String   @map("product_id") @db.Uuid
+  viewedAt  DateTime @default(now()) @map("viewed_at")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId, viewedAt])
+  @@map("trx_product_views")
+}
+
+model Wishlist {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  productId String   @map("product_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("trx_wishlists")
 }
 
 model UserAddress {
@@ -106,6 +154,17 @@ model UserAddress {
   recipientName String   @map("recipient_name")
   phone         String
   address       String
+  // Structured pieces (nullable for backward-compat) so the edit form can be
+  // pre-filled: raw street line, optional note, and the chosen DIY region.
+  street        String?
+  detail        String?
+  regencyId     String?  @map("regency_id")
+  regencyName   String?  @map("regency_name")
+  districtId    String?  @map("district_id")
+  districtName  String?  @map("district_name")
+  villageId     String?  @map("village_id")
+  villageName   String?  @map("village_name")
+  postalCode    String?  @map("postal_code")
   latitude      Float
   longitude     Float
   isDefault     Boolean  @default(false) @map("is_default")
@@ -133,7 +192,7 @@ model Order {
   orderStatus              OrderStatus     @default(PENDING) @map("order_status")
   paymentStatus            PaymentStatus   @default(UNPAID) @map("payment_status")
   paymentMethod            PaymentMethod   @map("payment_method")
-  totalPrice               Decimal         @map("total_price")
+  totalPrice               Decimal         @map("total_price") @db.Decimal(15, 2)
   createdAt                DateTime        @default(now()) @map("created_at")
   updatedAt                DateTime        @updatedAt @map("updated_at")
   orderId                  String          @unique @map("order_id")
@@ -141,7 +200,7 @@ model Order {
   paymentMethodUpdateCount Int             @default(0) @map("payment_method_update_count")
   createdBy                String?         @map("created_by")
   updatedBy                String?         @map("updated_by")
-  amountPaid               Decimal         @default(0) @map("amount_paid")
+  amountPaid               Decimal         @default(0) @map("amount_paid") @db.Decimal(15, 2)
   orderType                OrderType       @default(PICKUP) @map("order_type")
   deliveryAddress          String?         @map("delivery_address")
   deliveryPhone            String?         @map("delivery_phone")
@@ -151,11 +210,17 @@ model Order {
   deliveryDistance         Float?          @map("delivery_distance")
   deliveryProofUrl         String?         @map("delivery_proof_url")
   deliveredAt              DateTime?       @map("delivered_at")
+  firstPurchaseDiscount    Boolean         @default(false) @map("first_purchase_discount")
+  discountPercent          Float?          @map("discount_percent")
+  discountAmount           Decimal?        @map("discount_amount") @db.Decimal(15, 2)
+  pointsRedeemed           Int             @default(0) @map("points_redeemed")
+  uniqueCode               Int             @default(0) @map("unique_code")
   histories                OrderHistory[]
   items                    OrderItem[]
   user                     User            @relation(fields: [userId], references: [id])
   payment                  Payment?
   productRatings           ProductRating[] @relation("OrderToProductRating")
+  pointTransactions        PointTransaction[]
 
   @@map("trx_orders")
 }
@@ -165,22 +230,44 @@ model OrderItem {
   orderId             String          @map("order_id") @db.Uuid
   productId           String          @map("product_id") @db.Uuid
   quantity            Int
-  subtotal            Decimal         @default(0) @map("subtotal")
+  subtotal            Decimal         @default(0) @map("subtotal") @db.Decimal(15, 2)
   createdAt           DateTime        @default(now()) @map("created_at")
   updatedAt           DateTime        @updatedAt @map("updated_at")
-  priceAtOrder        Decimal?        @map("price_at_order")
+  priceAtOrder        Decimal?        @map("price_at_order") @db.Decimal(15, 2)
   productName         String?         @map("product_name")
   priceType           String          @default("REGULAR") @map("price_type")
   productImageUrl     String?         @map("product_image_url")
-  actualPriceAtOrder  Decimal?        @map("actual_price_at_order")
-  actualSubtotal      Decimal?        @map("actual_subtotal")
+  actualPriceAtOrder  Decimal?        @map("actual_price_at_order") @db.Decimal(15, 2)
+  actualSubtotal      Decimal?        @map("actual_subtotal") @db.Decimal(15, 2)
   isReviewed          Boolean         @default(false) @map("is_reviewed")
-  latestPurchasePrice Decimal?        @map("latest_purchase_price")
+  latestPurchasePrice Decimal?        @map("latest_purchase_price") @db.Decimal(15, 2)
   order               Order           @relation(fields: [orderId], references: [id])
   product             Product         @relation(fields: [productId], references: [id])
   productRating       ProductRating[]
+  returns             Return[]
 
   @@map("trx_order_items")
+}
+
+model Return {
+  id                       String    @id @default(uuid()) @db.Uuid
+  orderItemId              String    @map("order_item_id") @db.Uuid
+  quantity                 Int
+  reason                   String
+  photoUrl                 String    @map("photo_url")
+  refundAmount             Decimal   @map("refund_amount") @db.Decimal(15, 2)
+  adminNotes               String?   @map("admin_notes")
+  resolution               ReturnResolution? @map("resolution")
+  replacedFromDistributor  Boolean   @default(false) @map("replaced_from_distributor")
+  replacedAt               DateTime? @map("replaced_at")
+  replacementNotes         String?   @map("replacement_notes")
+  replacedBy               String?   @map("replaced_by")
+  createdBy                String    @map("created_by")
+  createdAt                DateTime  @default(now()) @map("created_at")
+  updatedAt                DateTime  @updatedAt @map("updated_at")
+  orderItem                OrderItem @relation(fields: [orderItemId], references: [id])
+
+  @@map("trx_returns")
 }
 
 model Payment {
@@ -258,29 +345,85 @@ model CartItem {
 }
 
 model ProductRating {
-  id          String    @id @default(uuid()) @db.Uuid
-  productId   String    @map("product_id") @db.Uuid
-  userId      String    @map("user_id") @db.Uuid
-  rating      Int
-  comment     String?
-  createdAt   DateTime  @default(now()) @map("created_at")
-  orderItemId String    @map("order_item_id") @db.Uuid
-  isPublic    Boolean   @default(true) @map("is_public")
-  updatedAt   DateTime? @updatedAt @map("updated_at")
-  orderItem   OrderItem @relation(fields: [orderItemId], references: [id])
-  product     Product   @relation(fields: [productId], references: [id])
-  user        User      @relation(fields: [userId], references: [id])
-  order       Order[]   @relation("OrderToProductRating")
+  id            String    @id @default(uuid()) @db.Uuid
+  productId     String    @map("product_id") @db.Uuid
+  userId        String    @map("user_id") @db.Uuid
+  rating        Int
+  comment       String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  orderItemId   String    @map("order_item_id") @db.Uuid
+  isPublic      Boolean   @default(true) @map("is_public")
+  updatedAt     DateTime? @updatedAt @map("updated_at")
+  pointsAwarded Int       @default(0) @map("points_awarded")
+  editCount     Int       @default(0) @map("edit_count")
+  isHidden      Boolean   @default(false) @map("is_hidden")
+  hiddenAt      DateTime? @map("hidden_at")
+  hiddenBy      String?   @map("hidden_by") @db.Uuid
+  orderItem     OrderItem @relation(fields: [orderItemId], references: [id])
+  product       Product   @relation(fields: [productId], references: [id])
+  user          User      @relation(fields: [userId], references: [id])
+  order         Order[]   @relation("OrderToProductRating")
+  reports       ReviewReport[]
 
   @@unique([orderItemId, userId])
+  @@index([productId, isHidden])
   @@map("trx_product_ratings")
+}
+
+model ReviewReport {
+  id         String             @id @default(uuid()) @db.Uuid
+  reviewId   String             @map("review_id") @db.Uuid
+  reporterId String             @map("reporter_id") @db.Uuid
+  reason     ReviewReportReason
+  note       String?
+  createdAt  DateTime           @default(now()) @map("created_at")
+  review     ProductRating      @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  reporter   User               @relation(fields: [reporterId], references: [id])
+
+  @@unique([reviewId, reporterId])
+  @@index([reviewId])
+  @@map("trx_review_reports")
+}
+
+enum ReviewReportReason {
+  SPAM
+  ABUSIVE
+  IRRELEVANT
+  MISLEADING
+  OTHER
+}
+
+enum ReturnResolution {
+  REPLACEMENT
+  REFUND
+}
+
+model PointTransaction {
+  id          String                 @id @default(uuid()) @db.Uuid
+  userId      String                 @map("user_id") @db.Uuid
+  orderId     String?                @map("order_id") @db.Uuid
+  amount      Int
+  type        PointTransactionType
+  description String?
+  createdAt   DateTime               @default(now()) @map("created_at")
+  user        User                   @relation(fields: [userId], references: [id])
+  order       Order?                 @relation(fields: [orderId], references: [id])
+
+  @@index([userId, createdAt])
+  @@map("trx_point_transactions")
+}
+
+enum PointTransactionType {
+  EARN_REVIEW
+  REDEEM_ORDER
+  ADJUST
 }
 
 model Distributor {
   id              String   @id @default(uuid()) @db.Uuid
   name            String
   transactionDate DateTime @map("transaction_date")
-  amount          Decimal  @map("amount")
+  amount          Decimal  @map("amount") @db.Decimal(15, 2)
   note            String?
   createdBy       String   @map("created_by")
   updatedBy       String?  @map("updated_by")
@@ -294,8 +437,8 @@ model Expense {
   id              String   @id @default(uuid()) @db.Uuid
   name            String
   quantity        Int      @default(1)
-  unitPrice       Decimal  @map("unit_price")
-  totalPrice      Decimal  @map("total_price")
+  unitPrice       Decimal  @map("unit_price") @db.Decimal(15, 2)
+  totalPrice      Decimal  @map("total_price") @db.Decimal(15, 2)
   transactionDate DateTime @map("transaction_date")
   note            String?
   createdBy       String   @map("created_by")
@@ -307,15 +450,17 @@ model Expense {
 }
 
 model StoreSettings {
-  id                  String   @id @default(uuid()) @db.Uuid
-  storeName           String   @map("store_name")
-  storeAddress        String?  @map("store_address")
-  storeLatitude       Float    @map("store_latitude")
-  storeLongitude      Float    @map("store_longitude")
-  maxDeliveryRadius   Float    @default(5) @map("max_delivery_radius")
-  minPurchaseDelivery Float    @default(500000) @map("min_purchase_delivery")
-  createdAt           DateTime @default(now()) @map("created_at")
-  updatedAt           DateTime @updatedAt @map("updated_at")
+  id                             String   @id @default(uuid()) @db.Uuid
+  storeName                      String   @map("store_name")
+  storeAddress                   String?  @map("store_address")
+  storeLatitude                  Float    @map("store_latitude")
+  storeLongitude                 Float    @map("store_longitude")
+  maxDeliveryRadius              Float    @default(5) @map("max_delivery_radius")
+  minPurchaseDelivery            Float    @default(500000) @map("min_purchase_delivery")
+  firstPurchaseDiscountEnabled   Boolean  @default(true) @map("first_purchase_discount_enabled")
+  firstPurchaseDiscountPercent   Float    @default(5) @map("first_purchase_discount_percent")
+  createdAt                      DateTime @default(now()) @map("created_at")
+  updatedAt                      DateTime @updatedAt @map("updated_at")
 
   @@map("mst_store_settings")
 }
@@ -348,7 +493,6 @@ enum OrderStatus {
   SHIPPED
   ON_DELIVERY
   DELIVERED
-  DELIVERY_FAILED
   COMPLETED
   CANCELLED
 }
@@ -370,7 +514,7 @@ enum PaymentStatus {
 enum PaymentMethod {
   BANK_TRANSFER
   QRIS
-  COD
+  POS
 }
 
 enum Gender {

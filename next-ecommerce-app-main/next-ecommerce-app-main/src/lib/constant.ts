@@ -4,7 +4,7 @@ export const SORT_ORDER_DESC = '';
 export const NO_HEADER_ROUTES = ["/login", "/register", "/verify", "/reset-password"];
 export const PUBLIC_ROUTES = ["/", "/login", "/register", "/verify", "/reset-password"];
 
-export const DEFAULT_PROMO_IMAGE = "/images/sample-promo.png";
+export const DEFAULT_PROMO_IMAGE = "/images/banners/sample-promo-clean.svg";
 export const DEFAULT_BANNER_FAQ = "/images/banner-faq.png"
 
 export const DEFAULT_PRODUCT_URL = '/images/default-product.png'
@@ -12,8 +12,8 @@ export const DEFAULT_IMAGE_URL = '/images/default-product-image.webp';
 export const DEFAULT_BRAND_URL = '/images/default-brand-image.webp';
 export const DEFAULT_USER_URL = '/images/default-profile.png';
 
-export const WEB_APP_NAME = "Shop";
-export const WEB_APP_NAME_DESCRIPTION = "A modern e-commerce platform";
+export const WEB_APP_NAME = "Toko Langgananku";
+export const WEB_APP_NAME_DESCRIPTION = "Belanja mudah, harga terjangkau – Toko Langgananku";
 
 export const WEB_APP_NAME_CATEGORIES = "All Categories | " + WEB_APP_NAME;
 export const WEB_APP_NAME_CATEGORIES_DESCRIPTION = "Browse through our wide range of categories to find the products you're looking for. From electronics to fashion, we've got it all!";

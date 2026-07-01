@@ -29,6 +29,11 @@ export interface Order {
     deliveryDistance?: number;
     deliveryProofUrl?: string;
     deliveredAt?: string;
+    firstPurchaseDiscount?: boolean;
+    discountPercent?: number;
+    discountAmount?: number;
+    uniqueCode?: number;
+    pointsRedeemed?: number;
     user?: {
         name?: string;
     }

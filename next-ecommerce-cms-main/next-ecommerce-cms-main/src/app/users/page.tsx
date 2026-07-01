@@ -80,6 +80,7 @@ export default function UserPage() {
         <>
             <div className="p-8 min-h-screen space-y-8">
                 <PageHeader
+                    variant="full"
                     title={t("title")}
                     subtitle={t("subtitle")}
                 />

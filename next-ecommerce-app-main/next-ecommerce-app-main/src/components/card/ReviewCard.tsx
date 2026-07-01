@@ -1,30 +1,47 @@
 import { useEffect, useRef, useState } from "react";
 import RatingStars from "../ui/layout/RatingStar";
-import { FiMoreVertical } from "react-icons/fi";
-import { toast } from "react-toastify";
+import { FiMoreVertical, FiFlag } from "react-icons/fi";
+import { BsPatchCheckFill } from "react-icons/bs";
 import { maskFirstLast } from "@/utils/maskFirstLast";
 import { getTimeDifference } from "@/utils/getTimeDifference";
 import Image from "next/image";
 import { ProductReview } from "@/types/product/productReview";
 import { FaUserCircle } from "react-icons/fa";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/satelite/services/authService";
+import ReportReviewModal from "../modal/ReportReviewModal";
+
+const DEFAULT_AVATAR = "/images/default-profile.png";
 
 type ReviewCardProps = {
     review: ProductReview;
+    isOwner?: boolean;
 };
 
-export default function ReviewCard({ review }: ReviewCardProps) {
-    const [report, setReport] = useState(false);
-    const reportRef = useRef<HTMLDivElement>(null);
+export default function ReviewCard({ review, isOwner = false }: ReviewCardProps) {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [reportModalOpen, setReportModalOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
     const t = useTranslations("reviewCard");
+    const router = useRouter();
+    const { data: user } = useAuth();
+
+    // Avatar reviewer: kosong → default (lewat ||); URL rusak/menggantung → default (lewat onError).
+    const [avatarSrc, setAvatarSrc] = useState(review.user.avatar || DEFAULT_AVATAR);
+
+    // Sinkronkan ulang kalau data avatar berubah (mis. setelah refetch / ganti foto).
+    useEffect(() => {
+        setAvatarSrc(review.user.avatar || DEFAULT_AVATAR);
+    }, [review.user.avatar]);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (
-                reportRef.current &&
-                !reportRef.current.contains(event.target as Node)
+                menuRef.current &&
+                !menuRef.current.contains(event.target as Node)
             ) {
-                setReport(false);
+                setMenuOpen(false);
             }
         };
 
@@ -32,86 +49,108 @@ export default function ReviewCard({ review }: ReviewCardProps) {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    const handleReport = () => {
-        setReport(false);
-        toast.info(t("reported"));
+    const handleOpenReport = () => {
+        setMenuOpen(false);
+        // Lapor ulasan butuh login (anti-spam & bisa dipertanggungjawabkan).
+        if (!user) {
+            router.push("/login");
+            return;
+        }
+        setReportModalOpen(true);
     };
 
     return (
-        <div className="relative bg-white/80 shadow-sm rounded-2xl p-6 sm:p-5 border border-green-100 hover:shadow-md transition-shadow">
-            {/* Header: Avatar + Name + Time + Menu */}
-            <div className="flex items-start justify-between mb-3">
-                <div className="flex items-center gap-3">
-                    {review.isPublic
-                        ? (
-                            <Image
-                                src={review.user.avatar}
-                                alt="User Avatar"
-                                className="w-9 h-9 rounded-full object-cover"
-                                width={36}
-                                height={36}
-                            />
-                        )
-                        : <FaUserCircle className="w-9 h-9 text-gray-400" />
-                    }
-
-                    <div className="leading-tight">
-                        {review.user.name && (
-                            <p className="font-semibold text-gray-900 text-sm">
-                                {review.isPublic
-                                    ? review.user.name
-                                    : maskFirstLast(review.user.name)
-                                }
-                            </p>
-                        )}
-                        {review.createdAt && (
-                            <p className="text-xs text-gray-400 mt-0.5">
-                                {getTimeDifference(review.createdAt)}
-                            </p>
-                        )}
-                    </div>
-                </div>
-
-                <div className="relative" ref={reportRef}>
+        <div className={`relative shadow-sm rounded-2xl p-4 sm:p-5 border hover:shadow-md transition-shadow ${
+            isOwner
+                ? 'bg-green-50/50 border-green-200 ring-1 ring-green-100'
+                : 'bg-white border-gray-200'
+        }`}>
+            {/* Top-right: owner badge or report menu */}
+            {isOwner ? (
+                <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700 ring-1 ring-green-200">
+                    <BsPatchCheckFill size={12} />
+                    {t("yourReview")}
+                </span>
+            ) : (
+                <div className="absolute right-3 top-3" ref={menuRef}>
                     <button
-                        onClick={() => setReport(!report)}
+                        onClick={() => setMenuOpen(!menuOpen)}
                         className="p-1.5 rounded-full hover:bg-gray-100 transition-colors"
+                        aria-label={t("report")}
                     >
-                        <FiMoreVertical size={18} className="text-gray-500" />
+                        <FiMoreVertical size={18} className="text-gray-400" />
                     </button>
 
-                    {report && (
-                        <div className="absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-lg shadow-lg text-sm">
+                    {menuOpen && (
+                        <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg text-sm overflow-hidden z-10">
                             <button
-                                onClick={handleReport}
-                                disabled
-                                className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-50 transition-colors disabled:cursor-not-allowed disabled:text-gray-400"
+                                onClick={handleOpenReport}
+                                className="w-full flex items-center gap-2 px-4 py-2.5 text-red-600 hover:bg-red-50 transition-colors"
                             >
-                                {t("report")}
+                                <FiFlag size={14} />
+                                <span>{t("report")}</span>
                             </button>
                         </div>
                     )}
                 </div>
-            </div>
+            )}
 
-            {/* Rating */}
-            <div className="flex items-center gap-2 mb-2">
-                <RatingStars
-                    value={review.rating}
-                    className="flex gap-1 text-yellow-400 text-base"
-                />
-
-                {review.updatedAt > review.createdAt && (
-                    <span className="text-xs text-gray-400 italic">
-                        {t("edited")}
-                    </span>
+            {/* Header: Avatar + Name + Rating + Time */}
+            <div className={`flex items-start gap-3 ${isOwner ? "pr-24" : "pr-10"}`}>
+                {review.isPublic ? (
+                    <Image
+                        src={avatarSrc}
+                        alt="User Avatar"
+                        onError={() => setAvatarSrc(DEFAULT_AVATAR)}
+                        className="w-10 h-10 rounded-full object-cover ring-2 ring-white shadow-sm"
+                        width={40}
+                        height={40}
+                    />
+                ) : (
+                    <FaUserCircle className="w-10 h-10 text-gray-300" />
                 )}
+
+                <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2">
+                        {review.user.name && (
+                            <p className={`font-semibold text-sm ${isOwner ? 'text-green-800' : 'text-gray-900'}`}>
+                                {review.isPublic
+                                    ? review.user.name
+                                    : maskFirstLast(review.user.name)}
+                            </p>
+                        )}
+                        {review.createdAt && (
+                            <span className="text-xs text-gray-400">
+                                {getTimeDifference(review.createdAt)}
+                            </span>
+                        )}
+                    </div>
+                    <div className="mt-1 flex items-center gap-2">
+                        <RatingStars
+                            value={review.rating}
+                            className="flex gap-0.5 text-yellow-400 text-sm"
+                        />
+                        {review.updatedAt > review.createdAt && (
+                            <span className="text-xs text-gray-400 italic">
+                                {t("edited")}
+                            </span>
+                        )}
+                    </div>
+                </div>
             </div>
 
             {/* Review Content */}
-            <p className="text-gray-700 text-sm leading-relaxed">
-                {review.review}
-            </p>
+            {review.review && (
+                <p className="mt-3 text-gray-700 text-sm leading-relaxed">
+                    {review.review}
+                </p>
+            )}
+
+            <ReportReviewModal
+                isOpen={reportModalOpen}
+                onClose={() => setReportModalOpen(false)}
+                reviewId={review.id}
+            />
         </div>
     );
 }

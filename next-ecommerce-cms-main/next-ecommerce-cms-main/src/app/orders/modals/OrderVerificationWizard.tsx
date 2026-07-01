@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
 import Image from "next/image";
 import {
     FaSpinner, FaCheckCircle, FaClock, FaClipboardCheck,
     FaShippingFast, FaTruck, FaStore, FaExclamationTriangle,
-    FaExclamationCircle, FaBoxOpen
+    FaExclamationCircle, FaBoxOpen, FaBan, FaCloudUploadAlt, FaTimes,
+    FaUser, FaPhoneAlt, FaMapMarkerAlt, FaStickyNote, FaRoute
 } from "react-icons/fa";
 
 import { OrderStatus } from "@/enum/orderStatus";
@@ -25,16 +27,18 @@ import {
     useMarkAsReadyForPickup,
     useMarkAsOnDelivery,
     useMarkAsDelivered,
-    useMarkAsDeliveryFailed,
     useMarkAsDoneOrder,
+    useCancelOrder,
 } from "@/satelite/services/orderService";
 
+import { useStoreSettings } from "@/satelite/services/storeSettingsService";
 import AgreementCheckbox from "@/components/ui/forms/AgreementCheckbox";
 import StateIndicator from "@/components/ui/feedback/StateIndicator";
 import ItemOrderView from "@/components/card/ItemOrderView";
 import PopupImage from "@/components/ui/modal/PopupImage";
 import Button from "@/components/ui/button/Button";
-import ModalBox from "@/components/ui/modal/ModalBox";
+import { formatPaymentMethod } from "@/utils/formatPaymentMethod";
+import { formatPaymentStatus } from "@/utils/formatPaymentStatus";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -75,7 +79,7 @@ function getWizardStep(
             if (orderType === "DELIVERY") return "on_delivery";
             return "processing";
         }
-        if (orderStatus === OrderStatus.ON_DELIVERY) return "delivery_completion";
+        if (orderStatus === OrderStatus.ON_DELIVERY) return "delivery_completion"; // confirm delivery with proof photo
         if (orderStatus === OrderStatus.READY_FOR_PICKUP || orderStatus === OrderStatus.SHIPPED) return "finalization";
         if (orderStatus === OrderStatus.COMPLETED || orderStatus === OrderStatus.DELIVERED) return "completed";
     }
@@ -118,6 +122,27 @@ function getStepperSteps(orderType: string) {
     }
 
     return base;
+}
+
+// ─── Google Maps Logo (pin warna-warni resmi) ───────────────────────────────
+
+function GoogleMapsLogo({ size = 18 }: { size?: number }) {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height={size}
+            width={(size * 92.3) / 132.3}
+            viewBox="0 0 92.3 132.3"
+            aria-hidden="true"
+            className="shrink-0"
+        >
+            <path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z" />
+            <path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l27.9-33.3-21.7-18.3z" />
+            <path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.4 34.8c3.3-3.8 8.1-6.3 13.8-6.3" />
+            <path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3L4.6 68.1c4.8 10.6 12.8 19.2 21 29.9l34.8-41.3c-3.3 4.3-8.5 7.1-14.2 7.1" />
+            <path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2" />
+        </svg>
+    );
 }
 
 // ─── Success Celebration Component ───────────────────────────────────────────
@@ -246,46 +271,54 @@ function AnimatedStepper({ steps, currentIndex }: { steps: { label: string; icon
 // ─── Wizard Footer ───────────────────────────────────────────────────────
 
 function WizardFooter({
-    currentStep, deliveryMode, deliveryFile,
+    currentStep, deliveryFile,
     isMutating, isVerifying, isRejecting, isProcessing, isReadying,
-    isSending, isDelivering, isFailing, isCompleting,
+    isSending, isDelivering, isCompleting, isCancelling,
     onClose, onVerify, onReject, onProcess, onReadyForPickup,
-    onDelivery, onDelivered, onDeliveryFailed, onDone,
+    onDelivery, onDelivered, onDone, onCancel,
 }: {
     currentStep: WizardStep;
-    deliveryMode: "delivered" | "failed";
     deliveryFile: File | null;
     isMutating: boolean;
     isVerifying: boolean; isRejecting: boolean; isProcessing: boolean;
     isReadying: boolean; isSending: boolean; isDelivering: boolean;
-    isFailing: boolean; isCompleting: boolean;
+    isCompleting: boolean; isCancelling: boolean;
     onClose: () => void; onVerify: () => void; onReject: () => void;
     onProcess: () => void; onReadyForPickup: () => void;
     onDelivery: () => void; onDelivered: () => void;
-    onDeliveryFailed: () => void; onDone: () => void;
+    onDone: () => void; onCancel: () => void;
 }) {
-    // Verify payment: 2 buttons side-by-side
+    // Verify payment: buttons (reject, verify) - no cancel because payment is in progress
     if (currentStep === "verify_payment") {
         return (
-            <div className="grid grid-cols-2 gap-4 my-4 px-1">
-                <Button onClick={onReject} loading={isRejecting} disabled={isMutating} variant="danger" className="w-full">
-                    Tolak
-                </Button>
-                <Button onClick={onVerify} loading={isVerifying} disabled={isMutating} variant="primary" className="w-full">
-                    Verifikasi
-                </Button>
+            <div className="my-4 px-1 space-y-3">
+                <div className="grid grid-cols-2 gap-4">
+                    <Button onClick={onReject} loading={isRejecting} disabled={isMutating} variant="danger" className="w-full">
+                        Tolak
+                    </Button>
+                    <Button onClick={onVerify} loading={isVerifying} disabled={isMutating} variant="primary" className="w-full">
+                        Verifikasi
+                    </Button>
+                </div>
             </div>
         );
     }
 
-    // All other steps: single full-width button
+    // All other steps: primary action (cancel only available on awaiting_payment)
     const renderButton = () => {
         switch (currentStep) {
             case "awaiting_payment":
                 return (
-                    <Button onClick={onClose} variant="secondary" className="w-full">
-                        Tutup
-                    </Button>
+                    <div className="space-y-3">
+                        <Button onClick={onClose} variant="secondary" className="w-full">
+                            Tutup
+                        </Button>
+                        <Button onClick={onCancel} loading={isCancelling} disabled={isMutating} variant="danger" className="w-full opacity-80"
+                            icon={isCancelling ? <FaSpinner className="animate-spin" /> : <FaBan />}
+                        >
+                            Batalkan Pesanan
+                        </Button>
+                    </div>
                 );
             case "processing":
                 return (
@@ -306,15 +339,9 @@ function WizardFooter({
                     </Button>
                 );
             case "delivery_completion":
-                return deliveryMode === "delivered" ? (
+                return (
                     <Button onClick={onDelivered} loading={isDelivering} disabled={isMutating || !deliveryFile} variant="primary" className="w-full">
                         Konfirmasi Terkirim
-                    </Button>
-                ) : (
-                    <Button onClick={onDeliveryFailed} loading={isFailing} disabled={isMutating} variant="danger" className="w-full"
-                        icon={isFailing ? <FaSpinner className="animate-spin" /> : <FaExclamationTriangle />}
-                    >
-                        Konfirmasi Gagal
                     </Button>
                 );
             case "finalization":
@@ -358,16 +385,19 @@ export default function OrderVerificationWizard({
     const [contentVisible, setContentVisible] = useState(true);
 
     // Delivery completion specific
-    const [deliveryMode, setDeliveryMode] = useState<"delivered" | "failed">("delivered");
     const [deliveryFile, setDeliveryFile] = useState<File | null>(null);
-    const [failNotes, setFailNotes] = useState("");
 
-    // Ref to track if wizard was just opened
-    const isFirstRender = useRef(true);
+    // Portal mount guard (replaces ModalBox's internal mount handling).
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        setMounted(true);
+        return () => setMounted(false);
+    }, []);
 
     // Hooks for data fetching
     const { data: orderData, isPending: isOrderLoading, isError: isOrderError, refetch: refetchOrder } = useOrderById(orderId);
     const { data: itemsData, isPending: isItemsLoading, refetch: refetchItems } = useItemsOrderById(orderId);
+    const { data: storeSettingsData } = useStoreSettings();
 
     // Hooks for mutations
     const { mutate: verifyPayment, isPending: isVerifying } = useVerifyPayment();
@@ -376,10 +406,10 @@ export default function OrderVerificationWizard({
     const { mutate: markReadyForPickup, isPending: isReadying } = useMarkAsReadyForPickup();
     const { mutate: markOnDelivery, isPending: isSending } = useMarkAsOnDelivery();
     const { mutate: markDelivered, isPending: isDelivering } = useMarkAsDelivered();
-    const { mutate: markFailed, isPending: isFailing } = useMarkAsDeliveryFailed();
     const { mutate: markDone, isPending: isCompleting } = useMarkAsDoneOrder();
+    const { mutate: cancelOrderMutate, isPending: isCancelling } = useCancelOrder();
 
-    const isMutating = isVerifying || isRejecting || isProcessing || isReadying || isSending || isDelivering || isFailing || isCompleting;
+    const isMutating = isVerifying || isRejecting || isProcessing || isReadying || isSending || isDelivering || isCompleting || isCancelling;
 
     // Initialize step on open
     useEffect(() => {
@@ -387,12 +417,16 @@ export default function OrderVerificationWizard({
             const step = getWizardStep(initialPaymentStatus, initialOrderStatus, initialOrderType);
             setCurrentStep(step);
             setOrderType(initialOrderType);
-            isFirstRender.current = true;
             setShowCelebration(false);
             setContentVisible(true);
             setIsAnimating(false);
+            // The wizard stays mounted, so opening it again won't auto-refetch the
+            // cached order detail. Force a fresh fetch so a status that changed
+            // server-side (e.g. customer just paid) shows without a manual refresh.
+            refetchOrder();
+            refetchItems();
         }
-    }, [isOpen, initialPaymentStatus, initialOrderStatus, initialOrderType]);
+    }, [isOpen, initialPaymentStatus, initialOrderStatus, initialOrderType, refetchOrder, refetchItems]);
 
     // Transition to next step with animation
     const transitionToStep = useCallback((nextStep: WizardStep, message: string) => {
@@ -440,9 +474,12 @@ export default function OrderVerificationWizard({
         }, 200);
     }, [refetchOrder, refetchItems, onDone, orderData, orderType]);
 
-    // Also update step when order data changes (after refetch)
+    // Keep the step in sync with the actual fetched order whenever data arrives
+    // (initial load, open-refetch, or window-focus refetch) and we're not mid
+    // animation. The initial* props only seed the step for instant display before
+    // the fresh fetch resolves — once real data is in, it always wins.
     useEffect(() => {
-        if (isOpen && orderData?.data && !showCelebration && !isAnimating && !isFirstRender.current) {
+        if (isOpen && orderData?.data && !showCelebration && !isAnimating) {
             const order = orderData.data.order;
             const payment = orderData.data.payment;
             if (order && payment) {
@@ -456,16 +493,11 @@ export default function OrderVerificationWizard({
                 setCurrentStep(newStep);
             }
         }
-        if (isFirstRender.current && orderData?.data) {
-            isFirstRender.current = false;
-        }
     }, [orderData, isOpen, showCelebration, isAnimating, orderType]);
 
     const handleClose = () => {
         setStatusAgreement(false);
         setDeliveryFile(null);
-        setFailNotes("");
-        setDeliveryMode("delivered");
         setShowCelebration(false);
         setContentVisible(true);
         setIsAnimating(false);
@@ -613,28 +645,6 @@ export default function OrderVerificationWizard({
         );
     };
 
-    const handleMarkDeliveryFailed = () => {
-        if (!checkAgreement()) return;
-        markFailed(
-            { orderId: orderId!, notes: failNotes },
-            {
-                onSuccess: () => {
-                    toast.success("Pesanan ditandai gagal kirim.");
-                    onDone();
-                    handleClose();
-                },
-                onError: (error: unknown) => {
-                    if (error instanceof AxiosError && error.response?.data?.message) {
-                        toast.error("Gagal: " + error.response.data.message);
-                    } else {
-                        toast.error("Gagal update pesanan.");
-                    }
-                    setStatusAgreement(false);
-                },
-            }
-        );
-    };
-
     const handleMarkDone = () => {
         if (!checkAgreement()) return;
         const updatedOrder: Order = { id: orderId, orderStatus: OrderStatus.COMPLETED };
@@ -651,6 +661,26 @@ export default function OrderVerificationWizard({
                     toast.error("Gagal: " + error.response.data.message);
                 } else {
                     toast.error("Gagal menyelesaikan pesanan.");
+                }
+                setStatusAgreement(false);
+            },
+        });
+    };
+
+    const handleCancelOrder = () => {
+        if (!checkAgreement()) return;
+        const updatedOrder: Order = { id: orderId, orderStatus: OrderStatus.CANCELLED };
+        cancelOrderMutate(updatedOrder, {
+            onSuccess: () => {
+                toast.success("Pesanan berhasil dibatalkan.");
+                onDone();
+                handleClose();
+            },
+            onError: (error: unknown) => {
+                if (error instanceof AxiosError && error.response?.data?.message) {
+                    toast.error("Gagal membatalkan: " + error.response.data.message);
+                } else {
+                    toast.error("Gagal membatalkan pesanan.");
                 }
                 setStatusAgreement(false);
             },
@@ -678,20 +708,30 @@ export default function OrderVerificationWizard({
         return titles[currentStep];
     };
 
-    return (
-        <ModalBox isOpen={isOpen} onClose={handleClose} size="lg">
-            <ModalBox.Header>
-                <div className="flex flex-col items-center gap-1">
-                    <h2 className="text-lg">{getStepTitle()}</h2>
+    if (!isOpen || !mounted) return null;
+
+    return createPortal(
+        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+            <div className="flex w-full max-w-3xl flex-col rounded-t-3xl sm:rounded-3xl bg-gray-50 shadow-2xl max-h-[94vh] sm:h-[88vh] overflow-hidden">
+                {/* Header */}
+                <div className="relative flex flex-col items-center justify-center bg-white px-5 pt-6 pb-5 border-b border-gray-100">
+                    <h3 className="text-xl font-bold text-blue-600 text-center">{getStepTitle()}</h3>
                     {orderData?.data?.order?.orderId && (
-                        <span className="text-xs text-gray-400 font-normal">
+                        <span className="mt-0.5 text-xs font-normal text-gray-400">
                             Order: {orderData.data.order.orderId}
                         </span>
                     )}
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full text-gray-400 hover:bg-red-50 hover:text-red-600 transition"
+                        aria-label="Close"
+                    >
+                        <FaTimes size={20} />
+                    </button>
                 </div>
-            </ModalBox.Header>
 
-            <ModalBox.Body>
+                <div className="flex-1 overflow-y-auto p-4">
                 {/* Animated Stepper */}
                 <AnimatedStepper steps={stepperSteps} currentIndex={stepIndex} />
 
@@ -722,16 +762,23 @@ export default function OrderVerificationWizard({
                     >
                         {/* ── STEP: Awaiting Payment ── */}
                         {currentStep === "awaiting_payment" && (
-                            <div className="flex justify-center items-center py-8">
-                                <div className="w-full bg-white shadow-lg rounded-lg p-6 mx-4 flex flex-col items-center justify-center border border-gray-200">
-                                    <FaExclamationCircle className="text-gray-400 mb-4 text-4xl" />
-                                    <p className="text-gray-600 text-lg font-semibold text-center">
-                                        Belum ada informasi pembayaran
-                                    </p>
-                                    <p className="text-gray-500 text-sm font-bold text-center mt-2 italic">
-                                        Customer belum melakukan pembayaran untuk pesanan ini.
-                                    </p>
+                            <div className="space-y-4 mx-4">
+                                <div className="flex justify-center items-center py-8">
+                                    <div className="w-full bg-white shadow-lg rounded-lg p-6 flex flex-col items-center justify-center border border-gray-200">
+                                        <FaExclamationCircle className="text-gray-400 mb-4 text-4xl" />
+                                        <p className="text-gray-600 text-lg font-semibold text-center">
+                                            Belum ada informasi pembayaran
+                                        </p>
+                                        <p className="text-gray-500 text-sm font-bold text-center mt-2 italic">
+                                            Customer belum melakukan pembayaran untuk pesanan ini.
+                                        </p>
+                                    </div>
                                 </div>
+                                <AgreementCheckbox
+                                    status={statusAgreement}
+                                    onStatusChange={setStatusAgreement}
+                                    message="Saya memahami bahwa pesanan ini belum dibayar dan setuju untuk mengambil tindakan yang dipilih."
+                                />
                             </div>
                         )}
 
@@ -744,7 +791,7 @@ export default function OrderVerificationWizard({
                                     <div className="grid grid-cols-3 gap-3">
                                         <div className="bg-white rounded-lg p-3 border border-gray-100">
                                             <p className="text-xs text-gray-400 mb-1">Metode</p>
-                                            <p className="font-semibold text-gray-800 text-sm">{orderData.data.order.paymentMethod || "Unknown"}</p>
+                                            <p className="font-semibold text-gray-800 text-sm">{formatPaymentMethod(orderData.data.order.paymentMethod)}</p>
                                         </div>
                                         <div className="bg-white rounded-lg p-3 border border-gray-100">
                                             <p className="text-xs text-gray-400 mb-1">Total Harga</p>
@@ -757,7 +804,7 @@ export default function OrderVerificationWizard({
                                         <div className="bg-white rounded-lg p-3 border border-gray-100">
                                             <p className="text-xs text-gray-400 mb-1">Status</p>
                                             <span className="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
-                                                {orderData.data.payment.paymentStatus || "Unknown"}
+                                                {formatPaymentStatus(orderData.data.payment.paymentStatus)}
                                             </span>
                                         </div>
                                     </div>
@@ -788,17 +835,6 @@ export default function OrderVerificationWizard({
                                             </span>
                                         </div>
                                     </div>
-                                    {/* Explicit button below image */}
-                                    <button
-                                        onClick={() => setPopupVisible(true)}
-                                        className="mt-3 w-full flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2.5 px-4 rounded-xl transition-all duration-300 shadow-sm hover:shadow-md"
-                                    >
-                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                        </svg>
-                                        Lihat Bukti Pembayaran
-                                    </button>
                                 </div>
 
                                 {isPopupVisible && (
@@ -812,7 +848,11 @@ export default function OrderVerificationWizard({
                                     />
                                 )}
 
-                                <AgreementCheckbox status={statusAgreement} onStatusChange={setStatusAgreement} />
+                                <AgreementCheckbox
+                                    status={statusAgreement}
+                                    onStatusChange={setStatusAgreement}
+                                    message="Saya telah memeriksa bukti pembayaran dan setuju untuk memverifikasi atau menolak pembayaran ini."
+                                />
                             </div>
                         )}
 
@@ -826,7 +866,11 @@ export default function OrderVerificationWizard({
                                 {itemsData?.data?.items && (
                                     <ItemOrderView itemsOrder={itemsData.data.items} showLess={true} />
                                 )}
-                                <AgreementCheckbox status={statusAgreement} onStatusChange={setStatusAgreement} />
+                                <AgreementCheckbox
+                                    status={statusAgreement}
+                                    onStatusChange={setStatusAgreement}
+                                    message="Saya telah memeriksa item pesanan dan setuju untuk memproses pesanan ini."
+                                />
                             </div>
                         )}
 
@@ -840,7 +884,11 @@ export default function OrderVerificationWizard({
                                 {itemsData?.data?.items && (
                                     <ItemOrderView itemsOrder={itemsData.data.items} showLess={true} />
                                 )}
-                                <AgreementCheckbox status={statusAgreement} onStatusChange={setStatusAgreement} />
+                                <AgreementCheckbox
+                                    status={statusAgreement}
+                                    onStatusChange={setStatusAgreement}
+                                    message="Saya telah memeriksa item dan setuju untuk menandai pesanan ini siap diambil oleh customer."
+                                />
                             </div>
                         )}
 
@@ -854,72 +902,177 @@ export default function OrderVerificationWizard({
                                 {itemsData?.data?.items && (
                                     <ItemOrderView itemsOrder={itemsData.data.items} showLess={true} />
                                 )}
-                                <AgreementCheckbox status={statusAgreement} onStatusChange={setStatusAgreement} />
+                                <AgreementCheckbox
+                                    status={statusAgreement}
+                                    onStatusChange={setStatusAgreement}
+                                    message="Saya telah memeriksa item dan setuju untuk mengirimkan pesanan ini ke customer."
+                                />
                             </div>
                         )}
 
                         {/* ── STEP: Delivery Completion ── */}
                         {currentStep === "delivery_completion" && (
                             <div className="mt-4 space-y-4 mx-4">
-                                {/* Mode Toggle */}
-                                <div className="flex gap-3">
-                                    <button
-                                        onClick={() => { setDeliveryMode("delivered"); setStatusAgreement(false); }}
-                                        className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border-2 font-semibold transition-all duration-300 ${
-                                            deliveryMode === "delivered"
-                                                ? "border-green-500 bg-green-50 text-green-700 shadow-md shadow-green-100 scale-[1.02]"
-                                                : "border-gray-200 bg-white text-gray-500 hover:bg-gray-50"
-                                        }`}
-                                    >
-                                        <FaTruck /> Berhasil Dikirim
-                                    </button>
-                                    <button
-                                        onClick={() => { setDeliveryMode("failed"); setStatusAgreement(false); }}
-                                        className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border-2 font-semibold transition-all duration-300 ${
-                                            deliveryMode === "failed"
-                                                ? "border-red-500 bg-red-50 text-red-700 shadow-md shadow-red-100 scale-[1.02]"
-                                                : "border-gray-200 bg-white text-gray-500 hover:bg-gray-50"
-                                        }`}
-                                    >
-                                        <FaExclamationTriangle /> Gagal Kirim
-                                    </button>
-                                </div>
+                                {/* Informasi pengiriman — biar admin gampang antar & hubungi pelanggan */}
+                                {(() => {
+                                    const dord = orderData?.data?.order;
+                                    const recipient = orderData?.data?.user?.name;
+                                    const lat = dord?.deliveryLatitude;
+                                    const lng = dord?.deliveryLongitude;
+                                    const mapsUrl =
+                                        lat != null && lng != null
+                                            ? (() => {
+                                                  const dest = `${lat},${lng}`;
+                                                  const sLat = storeSettingsData?.data?.storeLatitude;
+                                                  const sLng = storeSettingsData?.data?.storeLongitude;
+                                                  return sLat != null && sLng != null
+                                                      ? `https://www.google.com/maps/dir/?api=1&origin=${sLat},${sLng}&destination=${dest}`
+                                                      : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+                                              })()
+                                            : null;
 
-                                {deliveryMode === "delivered" ? (
-                                    <div className="space-y-4">
-                                        <div>
-                                            <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                Foto Bukti Pengiriman <span className="text-red-500">*</span>
-                                            </label>
+                                    return (
+                                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-3">
+                                            <h4 className="text-sm font-bold text-gray-800">Informasi Pengiriman</h4>
+
+                                            <div className="space-y-2.5">
+                                                <div className="flex items-start gap-3">
+                                                    <FaUser className="mt-0.5 shrink-0 text-gray-400" size={13} />
+                                                    <div className="min-w-0">
+                                                        <p className="text-[11px] leading-none text-gray-400 mb-1">Penerima</p>
+                                                        <p className="text-sm font-medium text-gray-800 break-words">{recipient || "-"}</p>
+                                                    </div>
+                                                </div>
+
+                                                {dord?.deliveryPhone && (
+                                                    <div className="flex items-start gap-3">
+                                                        <FaPhoneAlt className="mt-0.5 shrink-0 text-gray-400" size={12} />
+                                                        <div className="min-w-0">
+                                                            <p className="text-[11px] leading-none text-gray-400 mb-1">Telepon / WhatsApp</p>
+                                                            <a href={`tel:${dord.deliveryPhone}`} className="text-sm font-semibold text-indigo-600 hover:underline">
+                                                                {dord.deliveryPhone}
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                                {dord?.deliveryAddress && (
+                                                    <div className="flex items-start gap-3">
+                                                        <FaMapMarkerAlt className="mt-0.5 shrink-0 text-gray-400" size={13} />
+                                                        <div className="min-w-0">
+                                                            <p className="text-[11px] leading-none text-gray-400 mb-1">Alamat</p>
+                                                            <p className="text-sm text-gray-700 break-words">{dord.deliveryAddress}</p>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                                {dord?.deliveryNotes && (
+                                                    <div className="flex items-start gap-3">
+                                                        <FaStickyNote className="mt-0.5 shrink-0 text-amber-400" size={12} />
+                                                        <div className="min-w-0">
+                                                            <p className="text-[11px] leading-none text-gray-400 mb-1">Catatan</p>
+                                                            <p className="text-sm italic text-gray-600 break-words">{dord.deliveryNotes}</p>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                                {dord?.deliveryDistance != null && (
+                                                    <div className="flex items-start gap-3">
+                                                        <FaRoute className="mt-0.5 shrink-0 text-gray-400" size={12} />
+                                                        <div className="min-w-0">
+                                                            <p className="text-[11px] leading-none text-gray-400 mb-1">Jarak dari toko</p>
+                                                            <p className="text-sm text-gray-700">{dord.deliveryDistance} km</p>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            {mapsUrl && (
+                                                <a
+                                                    href={mapsUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="block w-full rounded-xl p-[1.5px] shadow-sm transition hover:shadow-md"
+                                                    style={{
+                                                        background:
+                                                            "linear-gradient(to right, #4285F4, #EA4335, #FBBC05, #34A853)",
+                                                    }}
+                                                >
+                                                    <span className="flex items-center justify-center gap-2.5 w-full rounded-[10px] bg-gray-50 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-blue-700">
+                                                        <GoogleMapsLogo size={18} />
+                                                        Buka Rute di Google Maps
+                                                    </span>
+                                                </a>
+                                            )}
+                                        </div>
+                                    );
+                                })()}
+
+                                <div className="space-y-4">
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                            Foto Bukti Pengiriman <span className="text-red-500">*</span>
+                                        </label>
+                                        <label
+                                            className={`relative flex flex-col items-center justify-center gap-2 w-full rounded-xl border-2 border-dashed px-4 py-6 cursor-pointer transition ${
+                                                deliveryFile
+                                                    ? "border-green-300 bg-green-50/60 hover:bg-green-50"
+                                                    : "border-gray-300 bg-gray-50 hover:border-blue-400 hover:bg-blue-50/40"
+                                            }`}
+                                        >
                                             <input
                                                 type="file"
                                                 accept="image/*"
                                                 onChange={(e) => setDeliveryFile(e.target.files?.[0] || null)}
-                                                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"
+                                                className="hidden"
                                             />
-                                            {!deliveryFile && (
-                                                <p className="mt-1 text-xs text-red-500">Wajib upload bukti pengiriman sebelum konfirmasi</p>
+                                            {deliveryFile ? (
+                                                <>
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                            e.preventDefault();
+                                                            e.stopPropagation();
+                                                            setDeliveryFile(null);
+                                                        }}
+                                                        className="absolute top-2 right-2 z-10 flex items-center justify-center w-7 h-7 rounded-full bg-white text-red-500 shadow hover:bg-red-50 hover:text-red-700 transition"
+                                                        aria-label="Hapus foto"
+                                                    >
+                                                        <FaTimes size={14} />
+                                                    </button>
+                                                    <Image
+                                                        src={URL.createObjectURL(deliveryFile)}
+                                                        alt="Bukti pengiriman"
+                                                        width={160}
+                                                        height={160}
+                                                        unoptimized
+                                                        onLoad={(e) => URL.revokeObjectURL((e.target as HTMLImageElement).src)}
+                                                        className="h-40 w-auto max-w-full rounded-lg object-contain shadow-sm"
+                                                    />
+                                                    <span className="text-sm font-semibold text-gray-700 truncate max-w-[260px]">{deliveryFile.name}</span>
+                                                    <span className="text-xs font-medium text-blue-600">Klik untuk ganti foto</span>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 text-blue-600">
+                                                        <FaCloudUploadAlt size={20} />
+                                                    </span>
+                                                    <span className="text-sm font-semibold text-gray-600">Klik untuk pilih foto</span>
+                                                    <span className="text-xs text-gray-400">Format PNG atau JPG</span>
+                                                </>
                                             )}
-                                        </div>
+                                        </label>
+                                        {!deliveryFile && (
+                                            <p className="mt-1.5 text-xs text-red-500">Wajib upload bukti pengiriman sebelum konfirmasi</p>
+                                        )}
                                     </div>
-                                ) : (
-                                    <div className="space-y-4">
-                                        <div>
-                                            <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                Catatan Kegagalan
-                                            </label>
-                                            <textarea
-                                                value={failNotes}
-                                                onChange={(e) => setFailNotes(e.target.value)}
-                                                className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-300"
-                                                rows={3}
-                                                placeholder="Jelaskan alasan pengiriman gagal..."
-                                            />
-                                        </div>
-                                    </div>
-                                )}
+                                </div>
 
-                                <AgreementCheckbox status={statusAgreement} onStatusChange={setStatusAgreement} />
+                                <AgreementCheckbox
+                                    status={statusAgreement}
+                                    onStatusChange={setStatusAgreement}
+                                    message="Saya setuju untuk mengonfirmasi pengiriman pesanan ini."
+                                />
                             </div>
                         )}
 
@@ -934,7 +1087,7 @@ export default function OrderVerificationWizard({
                                         <div className="grid gap-4 text-sm text-gray-600">
                                             <div className="flex justify-between">
                                                 <span className="font-medium text-gray-800">Metode:</span>
-                                                <span className="font-bold">{orderData.data.order.paymentMethod || "Unknown"}</span>
+                                                <span className="font-bold">{formatPaymentMethod(orderData.data.order.paymentMethod)}</span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="font-medium text-gray-800">Total:</span>
@@ -946,7 +1099,7 @@ export default function OrderVerificationWizard({
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="font-medium text-gray-800">Status:</span>
-                                                <span className="font-bold">{orderData.data.payment.paymentStatus || "Unknown"}</span>
+                                                <span className="font-bold">{formatPaymentStatus(orderData.data.payment.paymentStatus)}</span>
                                             </div>
                                         </div>
                                     </>
@@ -961,39 +1114,46 @@ export default function OrderVerificationWizard({
                                     </div>
                                 )}
 
-                                <AgreementCheckbox status={statusAgreement} onStatusChange={setStatusAgreement} />
+                                <AgreementCheckbox
+                                    status={statusAgreement}
+                                    onStatusChange={setStatusAgreement}
+                                    message="Saya telah memverifikasi semua item dan setuju untuk menyelesaikan pesanan ini."
+                                />
                             </div>
                         )}
                     </div>
                 )}
-            </ModalBox.Body>
+                </div>
 
-            {/* Footer - action buttons per step */}
-            {!showCelebration && currentStep !== "completed" && !isOrderLoading && !isOrderError && (
-                <WizardFooter
-                    currentStep={currentStep}
-                    deliveryMode={deliveryMode}
-                    deliveryFile={deliveryFile}
-                    isMutating={isMutating}
-                    isVerifying={isVerifying}
-                    isRejecting={isRejecting}
-                    isProcessing={isProcessing}
-                    isReadying={isReadying}
-                    isSending={isSending}
-                    isDelivering={isDelivering}
-                    isFailing={isFailing}
-                    isCompleting={isCompleting}
-                    onClose={handleClose}
-                    onVerify={handleVerify}
-                    onReject={handleReject}
-                    onProcess={handleMarkProcessing}
-                    onReadyForPickup={handleMarkReadyForPickup}
-                    onDelivery={handleMarkOnDelivery}
-                    onDelivered={handleMarkDelivered}
-                    onDeliveryFailed={handleMarkDeliveryFailed}
-                    onDone={handleMarkDone}
-                />
-            )}
-        </ModalBox>
+                {/* Footer - action buttons per step */}
+                {!showCelebration && currentStep !== "completed" && !isOrderLoading && !isOrderError && (
+                    <div className="border-t border-gray-100 bg-white px-4 py-2">
+                        <WizardFooter
+                            currentStep={currentStep}
+                            deliveryFile={deliveryFile}
+                            isMutating={isMutating}
+                            isVerifying={isVerifying}
+                            isRejecting={isRejecting}
+                            isProcessing={isProcessing}
+                            isReadying={isReadying}
+                            isSending={isSending}
+                            isDelivering={isDelivering}
+                            isCompleting={isCompleting}
+                            isCancelling={isCancelling}
+                            onClose={handleClose}
+                            onVerify={handleVerify}
+                            onReject={handleReject}
+                            onProcess={handleMarkProcessing}
+                            onReadyForPickup={handleMarkReadyForPickup}
+                            onDelivery={handleMarkOnDelivery}
+                            onDelivered={handleMarkDelivered}
+                            onDone={handleMarkDone}
+                            onCancel={handleCancelOrder}
+                        />
+                    </div>
+                )}
+            </div>
+        </div>,
+        document.body
     );
 }

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Wishlist Pelanggan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Wishlist (Daftar Favorit) — Aplikasi Pelanggan</span></div>
+<div class="screen">
+
+  <!-- Header Stub -->
+  <div class="header-stub">
+    <div class="h-main">
+      <div class="h-logo">Logo Toko</div>
+      <div class="h-search">Cari produk...</div>
+      <div class="h-nav">
+        <span>ID/EN</span>
+        <span class="points" style="border:1px solid #000;border-radius:10px;background:#000;color:#fff;font-weight:bold;white-space:nowrap;padding:2px 7px;font-size:8px">Poin 1.250</span>
+        <span class="cart">[K]<span class="cart-dot"></span></span>
+        <span>[P]</span>
+        <span>[Profil]</span>
+      </div>
+    </div>
+    <div class="h-ann">Teks Pengumuman Aktif Toko <span class="h-ann-x">&times;</span></div>
+    <div class="h-sub">
+      <div class="h-sub-links">
+        <span class="h-sub-link">Produk</span>
+        <span class="h-sub-link">Kategori</span>
+        <span class="h-sub-link">Brand</span>
+      </div>
+      <div class="h-sub-right">
+        <span class="h-sub-link">FAQ</span>
+        <span class="h-sub-btn">Email Dukungan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten -->
+  <div style="padding:10px 14px">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">Beranda <span>&rsaquo;</span> Profil <span>&rsaquo;</span> Wishlist</div>
+
+    <!-- Judul Halaman -->
+    <div style="margin:8px 0 12px">
+      <div style="font-size:14px;font-weight:bold">Wishlist Saya</div>
+      <div style="font-size:9px;color:#666">Produk favorit yang Anda simpan untuk dibeli nanti</div>
+    </div>
+
+    <!-- Grid Produk Favorit (5 kolom) — kartu ProductCard standar (tanpa tombol hati) -->
+    <div class="product-grid-5">
+
+      <div class="product-card">
+        <div class="p-img-wrap">
+          <div class="img-ph" style="height:70px"><span>Gambar</span></div>
+          <div class="disc-badge">-15%</div>
+        </div>
+        <div class="product-body">
+          <div class="p-brand">BRAND</div>
+          <div class="p-name">Nama Produk A</div>
+          <div class="p-weight">500 Gram</div>
+          <div class="p-stars">★★★★☆</div>
+          <div class="p-old">Rp 30.000</div>
+          <div class="p-new">Rp 25.500</div>
+          <div class="p-add-btn">+ Keranjang</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="p-img-wrap">
+          <div class="img-ph" style="height:70px"><span>Gambar</span></div>
+        </div>
+        <div class="product-body">
+          <div class="p-brand">BRAND</div>
+          <div class="p-name">Nama Produk B</div>
+          <div class="p-weight">1 Liter</div>
+          <div class="p-stars">★★★★★</div>
+          <div class="p-new">Rp 18.000</div>
+          <div class="p-add-btn">+ Keranjang</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="p-img-wrap">
+          <div class="img-ph" style="height:70px"><span>Gambar</span></div>
+        </div>
+        <div class="product-body">
+          <div class="p-brand">BRAND</div>
+          <div class="p-name">Nama Produk C</div>
+          <div class="p-weight">250 Gram</div>
+          <div class="p-stars">★★★☆☆</div>
+          <div class="p-new">Rp 12.500</div>
+          <div class="p-add-btn">+ Keranjang</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="p-img-wrap">
+          <div class="img-ph" style="height:70px"><span>Gambar</span></div>
+          <div class="disc-badge">-20%</div>
+        </div>
+        <div class="product-body">
+          <div class="p-brand">BRAND</div>
+          <div class="p-name">Nama Produk D</div>
+          <div class="p-weight">2 Kilogram</div>
+          <div class="p-stars">★★★★☆</div>
+          <div class="p-old">Rp 75.000</div>
+          <div class="p-new">Rp 60.000</div>
+          <div class="p-add-btn">+ Keranjang</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="p-img-wrap">
+          <div class="img-ph" style="height:70px"><span>Gambar</span></div>
+        </div>
+        <div class="product-body">
+          <div class="p-brand">BRAND</div>
+          <div class="p-name">Nama Produk E</div>
+          <div class="p-weight">330 Mililiter</div>
+          <div class="p-stars">★★★★★</div>
+          <div class="p-new">Rp 9.000</div>
+          <div class="p-add-btn">+ Keranjang</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="font-size:7px;color:#888;margin-top:8px">
+      Kartu produk = komponen ProductCard standar (identik dengan beranda/daftar produk), tanpa tombol hati. Menambah/menghapus dari wishlist dilakukan lewat ikon hati di halaman <b>Detail Produk</b> (Gambar 3.107).
+    </div>
+
+    <!-- State Kosong (conditional) -->
+    <div style="border:1px dashed #ccc;padding:20px;text-align:center;margin-top:12px">
+      <div class="img-ph circle" style="width:46px;height:46px;margin:0 auto 6px"><span>img</span></div>
+      <div style="font-size:11px;font-weight:bold;margin-bottom:4px">[Tampil jika wishlist kosong]</div>
+      <div style="font-size:9px;color:#666">Belum ada produk favorit. Buka detail produk dan tekan ikon hati &#9825; untuk menyimpannya.</div>
+      <div class="btn-primary" style="margin-top:8px;display:inline-block">Jelajahi Produk</div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

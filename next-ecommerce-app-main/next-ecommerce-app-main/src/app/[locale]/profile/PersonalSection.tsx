@@ -3,6 +3,7 @@ import FormSelect from "@/components/ui/forms/FormSelect";
 import { SectionDivider } from "@/components/ui/layout/SectionDivider";
 import { Gender } from "@/enum/gender";
 import { FaSpinner } from "react-icons/fa";
+import { FiSave } from "react-icons/fi";
 import { useTranslations } from "next-intl";
 
 type PersonalSectionProps = {
@@ -34,8 +35,8 @@ export default function PersonalSection({
     const tBtn = useTranslations("profile.button");
 
     return (
-        <div className="w-full bg-white rounded-2xl shadow-md px-8 py-10 space-y-8 border border-gray-100">
-            <form onSubmit={handleSubmit} className="space-y-8">
+        <div className="w-full bg-white rounded-2xl shadow-md px-8 py-10 space-y-6 border border-gray-100">
+            <form onSubmit={handleSubmit} className="space-y-6">
                 <SectionDivider label={t("personal")} className="mt-[-16px]" />
 
                 <div className="space-y-6">
@@ -65,11 +66,9 @@ export default function PersonalSection({
                         label={t("phone")}
                         id="phone"
                         type="tel"
-                        pattern="[0-9]{9,13}"
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder={t("phonePlaceholder")}
-                        required
                         prefix="+62"
                         disabled={isPendingUpdateUser}
                     />
@@ -93,28 +92,32 @@ export default function PersonalSection({
                             value: genderOption,
                             label: t(`gender_${genderOption.toLowerCase()}`),
                         }))}
-                        required
                         placeholder={t("genderPlaceholder")}
                         disabled={isPendingUpdateUser}
                     />
                 </div>
 
-                <div className="pt-6 flex justify-end">
+                <div className="flex flex-col-reverse sm:flex-row sm:justify-end">
                     <button
                         type="submit"
                         disabled={!isFormChanged || isPendingUpdateUser}
-                        className={`px-6 py-2 rounded-lg font-semibold shadow transition duration-150 focus:ring-2 focus:outline-none ${isFormChanged && !isPendingUpdateUser
-                            ? "bg-emerald-600 hover:bg-emerald-700 text-white focus:ring-emerald-500"
-                            : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                        className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3 rounded-full font-semibold shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-[0.98] ${isPendingUpdateUser
+                            ? "bg-emerald-600 text-white cursor-wait focus:ring-emerald-500"
+                            : isFormChanged
+                                ? "bg-emerald-600 hover:bg-emerald-700 text-white focus:ring-emerald-500"
+                                : "bg-gray-200 text-gray-400 cursor-not-allowed"
                             }`}
                     >
                         {isPendingUpdateUser ? (
-                            <div className="flex items-center gap-2">
-                                <FaSpinner className="animate-spin text-gray-500" />
+                            <>
+                                <FaSpinner className="animate-spin" />
                                 <span>{tBtn("saving")}</span>
-                            </div>
+                            </>
                         ) : (
-                            tBtn("save")
+                            <>
+                                <FiSave className="text-base" />
+                                <span>{tBtn("save")}</span>
+                            </>
                         )}
                     </button>
                 </div>

@@ -4,11 +4,11 @@ import "react-loading-skeleton/dist/skeleton.css";
 export default function OrdersSkeleton() {
     return (
         <div>
-            <div className="flex w-full gap-2 rounded-2xl border border-green-200 bg-green-50 p-2 shadow-sm my-4">
-                {[...Array(5)].map((_, i) => (
+            <div className="flex w-full gap-2 rounded-2xl border border-green-200 bg-green-50 p-2 shadow-sm my-4 overflow-x-auto no-scrollbar flex-nowrap md:overflow-x-visible md:flex-wrap">
+                {[...Array(6)].map((_, i) => (
                     <div
                         key={i}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 bg-green-100"
+                        className="flex flex-shrink-0 min-w-[100px] md:min-w-0 md:flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 bg-green-100"
                     >
                         <Skeleton width={50} height={16} />
                         <Skeleton width={20} height={20} borderRadius="50%" />

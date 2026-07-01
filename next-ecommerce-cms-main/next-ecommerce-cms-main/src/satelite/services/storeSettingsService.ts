@@ -6,6 +6,8 @@ export const useStoreSettings = () => {
     return useQuery<StoreSettingsResponse, Error>({
         queryKey: ['storeSettings'],
         queryFn: fetchStoreSettings,
+        staleTime: 5 * 60 * 1000,
+        refetchOnWindowFocus: false,
     });
 };
 

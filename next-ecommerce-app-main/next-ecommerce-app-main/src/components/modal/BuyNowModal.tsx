@@ -12,11 +12,13 @@ import { Product } from "@/types/product/product";
 import BuyNowCard from "../card/BuyNowCard";
 import { useRouter } from "next/navigation";
 import { calculateTotalPrice } from "@/utils/productPricing";
+import { calculateEuclideanDistance } from "@/utils/distance";
 import { useTranslations } from "next-intl";
 import ModalBox from "./ModalBox";
+import CheckoutConfirmModal from "./CheckoutConfirmModal";
 import { useStoreSettings } from "@/satelite/services/storeSettingsService";
 import { DeliveryData } from "../ui/layout/OrderTypeSelector";
-import { useUser } from "@/satelite/services/userService";
+import { useUserAddresses } from "@/satelite/services/userAddressService";
 
 interface BuyNowModalProps {
     userId: string;
@@ -37,6 +39,7 @@ export default function BuyNowModal({
     const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(PaymentMethod.QRIS);
     const [note, setNote] = useState<string>("");
     const [orderType, setOrderType] = useState<OrderType>(OrderType.PICKUP);
+    const [pointsToRedeem, setPointsToRedeem] = useState<number>(0);
     const [deliveryData, setDeliveryData] = useState<DeliveryData>({
         address: "",
         phone: "",
@@ -47,14 +50,16 @@ export default function BuyNowModal({
 
     const { mutate: createOrder, isPending } = useAddOrder();
     const { data: storeSettingsData } = useStoreSettings();
-    const { data: userData } = useUser();
+    const { data: addressesData, isPending: isLoadingAddresses } = useUserAddresses();
     const queryClient = useQueryClient();
     const router = useRouter();
 
     const [mounted, setMounted] = useState(false);
+    const [showConfirmCheckout, setShowConfirmCheckout] = useState(false);
     const t = useTranslations("buyNow");
 
     const storeSettings = storeSettingsData?.data ?? null;
+    const savedAddresses = addressesData?.data ?? [];
 
     useEffect(() => {
         setMounted(true);
@@ -71,17 +76,32 @@ export default function BuyNowModal({
         },
     ]);
 
+    // Only addresses within the store's delivery range are selectable.
+    const isAddressWithinRadius = (lat: number, lng: number) => {
+        if (!storeSettings) return true;
+        const d = calculateEuclideanDistance(
+            storeSettings.storeLatitude,
+            storeSettings.storeLongitude,
+            lat,
+            lng
+        );
+        return d <= storeSettings.maxDeliveryRadius;
+    };
+
     const handleOrderTypeChange = (type: OrderType) => {
         setOrderType(type);
-        if (type === OrderType.DELIVERY && userData?.data) {
-            const user = userData.data;
-            setDeliveryData((prev) => ({
-                ...prev,
-                phone: prev.phone || user.phone || "",
-                address: prev.address || user.address || "",
-                latitude: prev.latitude ?? user.latitude ?? null,
-                longitude: prev.longitude ?? user.longitude ?? null,
-            }));
+        if (type === OrderType.DELIVERY) {
+            const inRange = savedAddresses.filter((a) => isAddressWithinRadius(a.latitude, a.longitude));
+            const chosen = inRange.find((a) => a.isDefault) ?? inRange[0];
+            if (chosen) {
+                setDeliveryData((prev) => ({
+                    ...prev,
+                    phone: prev.phone || chosen.phone || "",
+                    address: prev.address || chosen.address || "",
+                    latitude: prev.latitude ?? chosen.latitude ?? null,
+                    longitude: prev.longitude ?? chosen.longitude ?? null,
+                }));
+            }
         }
     };
 
@@ -93,6 +113,7 @@ export default function BuyNowModal({
             paymentMethod: paymentMethod,
             note: note,
             orderType: orderType,
+            pointsToRedeem: pointsToRedeem,
             items: [
                 {
                     productId: product.id,
@@ -113,6 +134,9 @@ export default function BuyNowModal({
             onSuccess: (data) => {
                 toast.success(t("success"));
                 queryClient.invalidateQueries({ queryKey: ["orders", userId] });
+                queryClient.invalidateQueries({ queryKey: ["point-balance"] });
+                queryClient.invalidateQueries({ queryKey: ["point-history"] });
+                setPointsToRedeem(0);
                 onClose?.();
                 router.push(`/orders/${data.id}`);
             },
@@ -139,7 +163,21 @@ export default function BuyNowModal({
         setQuantity((prev) => prev - 1);
     };
 
-    return createPortal(
+    const onQuantityChange = (_id: string, newQuantity: number) => {
+        const stock = product.stock ?? 0;
+        if (newQuantity < 1) {
+            toast.error(t("minQuantity"));
+            return;
+        }
+        if (newQuantity > stock) {
+            toast.error(t("exceedStock"));
+            setQuantity(stock);
+            return;
+        }
+        setQuantity(newQuantity);
+    };
+
+    const portal = createPortal(
         <ModalBox
             isOpen={isCartOpen}
             onClose={onClose}
@@ -158,6 +196,7 @@ export default function BuyNowModal({
                             <BuyNowCard
                                 onIncrease={onIncrease}
                                 onDecrease={onDecrease}
+                                onQuantityChange={onQuantityChange}
                                 isPending={isPending}
                                 productData={product}
                                 quantity={quantity}
@@ -169,7 +208,7 @@ export default function BuyNowModal({
                         <CartPaymentInfo
                             initialTotalPrice={initialTotalPrice}
                             actualTotalPrice={actualTotalPrice}
-                            onCheckout={handleCheckout}
+                            onCheckout={() => setShowConfirmCheckout(true)}
                             isPending={isPending}
                             paymentMethod={paymentMethod}
                             setPaymentMethod={setPaymentMethod}
@@ -181,11 +220,33 @@ export default function BuyNowModal({
                             deliveryData={deliveryData}
                             onDeliveryDataChange={setDeliveryData}
                             storeSettings={storeSettings}
+                            savedAddresses={savedAddresses}
+                            isLoadingAddresses={isLoadingAddresses}
+                            pointsToRedeem={pointsToRedeem}
+                            onPointsRedeemChange={setPointsToRedeem}
                         />
                     </div>
                 </div>
             </ModalBox.Body>
         </ModalBox>,
         document.body
+    );
+
+    return (
+        <>
+            {portal}
+            <CheckoutConfirmModal
+                open={showConfirmCheckout}
+                loading={isPending}
+                itemCount={1}
+                productName={product?.name}
+                finalTotal={Math.max(0, Number(actualTotalPrice) - pointsToRedeem)}
+                paymentMethod={paymentMethod}
+                orderType={orderType}
+                deliveryAddress={orderType === "DELIVERY" ? deliveryData.address : undefined}
+                onConfirm={handleCheckout}
+                onCancel={() => !isPending && setShowConfirmCheckout(false)}
+            />
+        </>
     );
 }

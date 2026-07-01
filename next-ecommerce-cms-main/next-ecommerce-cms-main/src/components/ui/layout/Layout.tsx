@@ -11,7 +11,15 @@ type LayoutProps = {
   children: React.ReactNode;
 };
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60 * 1000,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+    },
+  },
+});
 
 export default function Layout({ children }: LayoutProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,12 +33,7 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="relative h-screen w-screen">
-        <div className="fixed inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[url('/images/patterns/flower.webp')] bg-cover bg-no-repeat opacity-90" />
-          <div className="absolute inset-0 bg-white opacity-80" />
-        </div>
-        
+      <div className="relative h-screen w-screen bg-gray-50">
         <div className="flex h-full w-full relative z-10">
           {!isLoginOrRegisterPage && <Sidebar setIsOpen={setIsOpen} />}
 
@@ -47,7 +50,18 @@ export default function Layout({ children }: LayoutProps) {
         </div>
       </div>
 
-      <ToastContainer className="z-50" />
+      <ToastContainer
+        position="top-right"
+        autoClose={3500}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        className="!z-[9999]"
+      />
     </QueryClientProvider>
   );
 }

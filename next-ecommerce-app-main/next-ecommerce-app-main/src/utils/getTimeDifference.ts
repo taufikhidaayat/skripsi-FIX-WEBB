@@ -11,11 +11,11 @@ export function getTimeDifference(inputDate: string | Date): string {
     const months = Math.floor(days / 30); // approx
     const years = Math.floor(days / 365); // approx
 
-    if (seconds < 60) return `${seconds} seconds ago`;
-    if (minutes < 60) return `${minutes} minutes ago`;
-    if (hours < 24) return `${hours} hours ago`;
-    if (days < 7) return `${days} days ago`;
-    if (weeks < 4) return `${weeks} weeks ago`;
-    if (months < 12) return `${months} months ago`;
-    return `${years} years ago`;
+    if (seconds < 60) return "baru saja";
+    if (minutes < 60) return `${minutes} menit lalu`;
+    if (hours < 24) return `${hours} jam lalu`;
+    if (days < 7) return `${days} hari lalu`;
+    if (weeks < 4) return `${weeks} minggu lalu`;
+    if (months < 12) return `${months} bulan lalu`;
+    return `${years} tahun lalu`;
 }

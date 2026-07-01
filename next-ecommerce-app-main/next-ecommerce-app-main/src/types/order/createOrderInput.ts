@@ -10,4 +10,5 @@ export type CreateOrderInput = {
     deliveryNotes?: string;
     deliveryLatitude?: number;
     deliveryLongitude?: number;
+    pointsToRedeem?: number;
 };

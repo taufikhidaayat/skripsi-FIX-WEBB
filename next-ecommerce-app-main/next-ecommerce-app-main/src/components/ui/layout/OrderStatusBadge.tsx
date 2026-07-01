@@ -65,13 +65,6 @@ export default function OrderStatusBadge({ status, payementStatus }: OrderStatus
             border: "border-emerald-300",
             dot: "bg-emerald-500",
         },
-        DELIVERY_FAILED: {
-            label: t("deliveryFailed"),
-            bg: "bg-red-100",
-            text: "text-red-800",
-            border: "border-red-300",
-            dot: "bg-red-500",
-        },
         COMPLETED: {
             label: t("completed"),
             bg: "bg-green-100",

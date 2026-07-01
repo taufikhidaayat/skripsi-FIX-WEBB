@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Ulasan Produk (Detail Pesanan)</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Detail Pesanan — Komponen Ulasan Produk</span></div>
+
+<div class="screen">
+  <div style="padding:14px;max-width:520px">
+    <div class="info-card" style="margin-bottom:16px">
+      <div class="info-card-title">Ulasan Produk</div>
+      <div style="font-size:8px;color:#888;margin-bottom:10px;font-style:italic">Hanya tampil jika pesanan berstatus SELESAI</div>
+
+      <!-- Produk sudah diulas -->
+      <div style="border:1px solid #ddd;padding:8px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start">
+        <div class="img-ph" style="width:36px;height:36px;flex-shrink:0"><span>Produk</span></div>
+        <div style="flex:1">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:2px">Nama Produk A</div>
+          <div style="font-size:8px;border-bottom:1px solid #000;padding-bottom:1px;display:inline-block;margin-bottom:4px">Lihat Semua Ulasan</div>
+          <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px">
+            <div style="font-size:9px">[&#9733;&#9733;&#9733;&#9733;&#9734;]</div>
+            <div style="font-size:9px;font-weight:bold">4.0</div>
+            <div class="badge-solid" style="font-size:7px">Publik</div>
+          </div>
+          <div style="font-size:8px;color:#444;font-style:italic">"Produk sesuai deskripsi, kualitas bagus dan pengiriman cepat."</div>
+        </div>
+      </div>
+
+      <!-- Produk belum diulas -->
+      <div style="border:1px solid #ddd;padding:8px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start">
+        <div class="img-ph" style="width:36px;height:36px;flex-shrink:0"><span>Produk</span></div>
+        <div style="flex:1">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:4px">Nama Produk B</div>
+          <div style="font-size:8px;color:#888;margin-bottom:5px;font-style:italic">Belum memberikan ulasan</div>
+          <div class="btn btn-sm" style="display:inline-block">Beri Ulasan</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Modal Formulir Ulasan (kondisional) -->
+    <div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Modal Formulir Ulasan (tampil saat klik "Beri Ulasan")</div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-title">Beri Ulasan Produk</div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div class="modal-body">
+
+        <!-- Info Produk -->
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #ddd">
+          <div class="img-ph" style="width:36px;height:36px;flex-shrink:0"><span>Produk</span></div>
+          <div style="font-size:9px;font-weight:bold">Nama Produk B</div>
+        </div>
+
+        <!-- Pilih Bintang -->
+        <div style="margin-bottom:10px">
+          <div style="font-size:9px;margin-bottom:5px">Rating</div>
+          <div style="display:flex;gap:6px">
+            <div style="width:22px;height:22px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;background:#000;color:#fff">&#9733;</div>
+            <div style="width:22px;height:22px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;background:#000;color:#fff">&#9733;</div>
+            <div style="width:22px;height:22px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;background:#000;color:#fff">&#9733;</div>
+            <div style="width:22px;height:22px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;background:#000;color:#fff">&#9733;</div>
+            <div style="width:22px;height:22px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px">&#9734;</div>
+          </div>
+          <div style="font-size:8px;color:#555;margin-top:3px">Pilih 1–5 bintang</div>
+        </div>
+
+        <!-- Teks Ulasan -->
+        <div class="form-group">
+          <div class="form-label">Ulasan</div>
+          <div class="form-textarea" style="min-height:60px">Tulis ulasan Anda tentang produk ini...</div>
+        </div>
+
+        <!-- Upload Foto -->
+        <div class="form-group">
+          <div class="form-label">Foto Ulasan (Opsional)</div>
+          <div class="upload-area">
+            <div>Klik untuk mengunggah foto</div>
+            <div style="font-size:8px;color:#999">JPG, PNG (Maks. 5 MB)</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <div class="btn btn-sm">Batal</div>
+        <div class="btn-primary btn-sm">Kirim Ulasan</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div></body>
+</html>

@@ -9,11 +9,15 @@ type Props = {
     onIncrease?: (id: string) => void;
     onDecrease?: (id: string) => void;
     onDelete?: (id: string) => void;
+    onQuantityChange?: (id: string, qty: number) => void;
+    onNavigate?: () => void;
     isBuyNow?: boolean;
     showLess?: boolean;
+    isSelectMode?: boolean;
+    isSelected?: boolean;
 };
 
-export default function CartItemView({ cartItems, onIncrease, onDecrease, onDelete, showLess = false, isBuyNow = false }: Props) {
+export default function CartItemView({ cartItems, onIncrease, onDecrease, onDelete, onQuantityChange, onNavigate, showLess = false, isBuyNow = false, isSelectMode = false, isSelected = false }: Props) {
     const [showAll, setShowAll] = useState(false);
     const t = useTranslations("cartItem");
 
@@ -28,7 +32,11 @@ export default function CartItemView({ cartItems, onIncrease, onDecrease, onDele
                     onIncrease={onIncrease}
                     onDecrease={onDecrease}
                     onDelete={onDelete}
+                    onQuantityChange={onQuantityChange}
+                    onNavigate={onNavigate}
                     isBuyNow={isBuyNow}
+                    isSelectMode={isSelectMode}
+                    isSelected={isSelected}
                 />
             ))}
 

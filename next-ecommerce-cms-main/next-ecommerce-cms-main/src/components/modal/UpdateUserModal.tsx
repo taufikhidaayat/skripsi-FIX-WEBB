@@ -3,12 +3,15 @@
 import ErrorComponent from "@/components/ui/feedback/Error";
 import { useUpdateThisUser, useUser } from "@/satelite/services/userService";
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
+import { FaTimes } from "react-icons/fa";
+import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { Gender } from "@/enum/gender";
 import { Language } from "@/enum/language";
 import PersonalSection from "../dashboard/PersonalSection";
 import StateIndicator from "../ui/feedback/StateIndicator";
-import ModalBox from "../ui/modal/ModalBox";
 
 type UpdateUserModalProps = {
     isOpen: boolean;
@@ -19,6 +22,8 @@ export default function UpdateUserModal({
     isOpen,
     onClose,
 }: UpdateUserModalProps) {
+    const router = useRouter();
+    const [mounted, setMounted] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -30,6 +35,11 @@ export default function UpdateUserModal({
 
     const { data: user, isPending, isError, refetch } = useUser();
     const { mutate: updateUser, isPending: isPendingUpdateUser } = useUpdateThisUser();
+
+    useEffect(() => {
+        setMounted(true);
+        return () => setMounted(false);
+    }, []);
 
     const handleClose = () => {
         onClose(false);
@@ -94,7 +104,14 @@ export default function UpdateUserModal({
         updateUser(formData, {
             onSuccess: () => {
                 toast.success("User profile updated successfully.");
+                // Terapkan preferensi bahasa ke UI CMS: locale dibaca dari cookie
+                // "language", lalu refresh agar next-intl me-render ulang.
+                Cookies.set("language", formData.languagePreference, {
+                    path: "/",
+                    expires: 365,
+                });
                 refetch();
+                router.refresh();
             },
             onError: () => {
                 toast.error("Failed to update user profile.");
@@ -102,39 +119,49 @@ export default function UpdateUserModal({
         });
     };
 
-    if (!isOpen) return null;
+    if (!isOpen || !mounted) return null;
 
-    if (isError) return <ErrorComponent />;
+    return createPortal(
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4">
+            <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-gray-50 shadow-2xl sm:rounded-3xl">
+                {/* Header */}
+                <div className="relative flex shrink-0 items-center justify-center border-b border-gray-100 bg-white px-5 pb-5 pt-6">
+                    <h3 className="text-center text-xl font-bold text-blue-600">Update User</h3>
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+                        aria-label="Close"
+                    >
+                        <FaTimes size={20} />
+                    </button>
+                </div>
 
-    return (
-        <ModalBox isOpen={isOpen} onClose={handleClose}>
-            <ModalBox.Header>
-                <h2>Update User</h2>
-            </ModalBox.Header>
-
-            <ModalBox.Body>
-                {isPending ? (
-                    <StateIndicator
-                        isLoading={isPending}
-                        isError={isError}
-                        className="my-12"
-                    />
-                ) : user ? (
-                    <div>
-                        {/* Form */}
-                        <PersonalSection
-                            userEmail={user.data.email || ""}
-                            formData={formData}
-                            handleChange={handleChange}
-                            handleSubmit={handleSubmit}
-                            isPendingUpdateUser={isPendingUpdateUser}
-                            isFormChanged={isFormChanged}
-                        />
+                {/* Content */}
+                {isError ? (
+                    <div className="p-6">
+                        <ErrorComponent />
                     </div>
+                ) : isPending ? (
+                    <div className="p-6">
+                        <StateIndicator isLoading={true} isError={false} className="my-12" />
+                    </div>
+                ) : user ? (
+                    <PersonalSection
+                        userEmail={user.data.email || ""}
+                        formData={formData}
+                        handleChange={handleChange}
+                        handleSubmit={handleSubmit}
+                        isPendingUpdateUser={isPendingUpdateUser}
+                        isFormChanged={isFormChanged}
+                    />
                 ) : (
-                    <ErrorComponent />
+                    <div className="p-6">
+                        <ErrorComponent />
+                    </div>
                 )}
-            </ModalBox.Body>
-        </ModalBox>
+            </div>
+        </div>,
+        document.body
     );
 }

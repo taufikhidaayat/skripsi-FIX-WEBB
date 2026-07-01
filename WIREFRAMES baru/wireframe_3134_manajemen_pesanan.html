@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Manajemen Pesanan CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.tr-unread{background:#f0f0f0;border-left:3px solid #000}
+.tr-verify{background:#fafafa;border-left:3px solid #555}
+.blink-dot{width:7px;height:7px;border-radius:50%;background:#000;display:inline-block;margin-right:3px;animation:bk 1s infinite}
+.tipe-badge{display:inline-block;border:1px solid #aaa;border-radius:8px;padding:1px 6px;font-size:7px;margin-top:2px}
+@keyframes bk{50%{opacity:.4}}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Manajemen Pesanan — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai ui/layout/Sidebar.tsx — 7 grup) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">Panel Admin</div>
+      <div class="sidebar-menu">
+        <div class="sidebar-group-title">Menu Utama</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Pembayaran</div>
+        <div class="sidebar-group-title">Konten</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-item">Pengumuman</div>
+        <div class="sidebar-group-title">Manajemen Produk</div>
+        <div class="sidebar-item">Merek</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-group-title">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Biaya Lain-Lain</div>
+        <div class="sidebar-group-title">Pesanan</div>
+        <div class="sidebar-item active">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-group-title">Manajemen Pengguna</div>
+        <div class="sidebar-item">Pengguna</div>
+        <div class="sidebar-group-title">Pengaturan</div>
+        <div class="sidebar-item">Pengaturan Toko</div>
+      </div>
+      <div style="margin-top:auto;padding:8px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888;margin-top:1px">Admin</div>
+        </div>
+        <div style="border:1px solid #000;width:20px;height:20px;display:flex;align-items:center;justify-content:center">x</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-content">
+
+        <!-- Page header -->
+        <div style="margin-bottom:10px">
+          <div style="font-size:13px;font-weight:bold">Kelola Pesanan</div>
+          <div style="font-size:9px;color:#666;margin-top:1px">Lacak, perbarui, dan kelola pesanan pelanggan secara efisien.</div>
+        </div>
+
+        <!-- Search + Sort + Filter Bar -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:10px">
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+            <div class="sf-input" style="flex:1">Cari...</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:8px">
+            <span style="color:#666;font-weight:bold">Urutkan:</span>
+            <div class="btn btn-sm" style="background:#000;color:#fff">Terbaru ↑↓</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Filter:</span>
+            <div class="sf-select" style="min-width:75px">Status Pesanan</div>
+            <div class="sf-select" style="min-width:90px">Status Pembayaran</div>
+            <div class="sf-select" style="min-width:80px">Metode Bayar</div>
+            <div class="sf-select" style="min-width:75px">Sumber</div>
+            <div class="sf-select" style="min-width:75px">Tipe</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Ukuran Halaman:</span>
+            <div class="sf-select" style="min-width:55px">5 item</div>
+          </div>
+        </div>
+
+        <!-- Tabel Pesanan -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ID Pesanan<br/><span style="font-size:7px;color:#888;text-transform:none">Identifikasi unik</span></th>
+                <th>Pelanggan<br/><span style="font-size:7px;color:#888;text-transform:none">Nama pelanggan</span></th>
+                <th>Status Pesanan<br/><span style="font-size:7px;color:#888;text-transform:none">Status saat ini</span></th>
+                <th style="text-align:right">Total Harga<br/><span style="font-size:7px;color:#888;text-transform:none">Total biaya</span></th>
+                <th>Update Terakhir<br/><span style="font-size:7px;color:#888;text-transform:none">Tanggal pembaruan</span></th>
+                <th>Detail<br/><span style="font-size:7px;color:#888;text-transform:none">Info lanjut</span></th>
+                <th style="text-align:right">Aksi<br/><span style="font-size:7px;color:#888;text-transform:none">Kelola pesanan</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Baris BARU (unread) -->
+              <tr class="tr-unread">
+                <td><span class="blink-dot"></span>1</td>
+                <td>ORD-2024-001 <span class="badge-solid" style="font-size:6px">BARU</span></td>
+                <td>Budi Santoso</td>
+                <td>
+                  <div style="font-weight:bold">Menunggu</div>
+                  <div style="font-size:7px;color:#666">(Belum Bayar)</div>
+                  <div class="tipe-badge">Delivery</div>
+                </td>
+                <td style="text-align:right">176.500</td>
+                <td>27 Apr 2026<br/><span style="font-size:7px;color:#888">14:35</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn" style="background:#000;color:#fff;animation:bk 1s infinite;width:32px">edit</div></td>
+              </tr>
+              <!-- Baris menunggu verifikasi -->
+              <tr class="tr-verify">
+                <td>2</td>
+                <td>ORD-2024-002</td>
+                <td>Siti Rahayu</td>
+                <td>
+                  <div style="font-weight:bold">Diproses</div>
+                  <div style="font-size:7px;color:#666">(Menunggu Verifikasi)</div>
+                  <div class="tipe-badge">Pickup</div>
+                </td>
+                <td style="text-align:right">45.000</td>
+                <td>27 Apr 2026<br/><span style="font-size:7px;color:#888">13:10</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn" style="background:#555;color:#fff;width:32px">edit</div></td>
+              </tr>
+              <!-- Baris normal selesai -->
+              <tr>
+                <td>3</td>
+                <td>ORD-2024-003</td>
+                <td>Ahmad Kurnia</td>
+                <td>
+                  <div style="font-weight:bold">Selesai</div>
+                  <div style="font-size:7px;color:#666">(Terkonfirmasi)</div>
+                  <div class="tipe-badge">Delivery</div>
+                </td>
+                <td style="text-align:right">210.000</td>
+                <td>26 Apr 2026<br/><span style="font-size:7px;color:#888">11:00</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn" style="background:#eee;color:#aaa;border-color:#ccc;width:32px">edit</div></td>
+              </tr>
+              <!-- Baris dibatalkan -->
+              <tr>
+                <td>4</td>
+                <td>ORD-2024-004</td>
+                <td>Dewi Lestari</td>
+                <td>
+                  <div style="font-weight:bold;text-decoration:line-through">Dibatalkan</div>
+                  <div style="font-size:7px;color:#666;text-decoration:line-through">(Ditolak)</div>
+                  <div class="tipe-badge">Delivery</div>
+                </td>
+                <td style="text-align:right">88.000</td>
+                <td>25 Apr 2026<br/><span style="font-size:7px;color:#888">09:30</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn" style="background:#eee;color:#aaa;border-color:#ccc;width:32px">edit</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">3</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

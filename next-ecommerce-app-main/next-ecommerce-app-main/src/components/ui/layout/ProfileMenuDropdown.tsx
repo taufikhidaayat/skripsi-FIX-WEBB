@@ -1,36 +1,15 @@
 import Link from "next/link";
 import { HiUser, HiClipboardList } from "react-icons/hi";
-import { useRouter } from "next/navigation";
-import { apiClient } from "@/lib/client/axios-client";
 import { IoLogOut } from "react-icons/io5";
-import { toast } from "react-toastify";
-import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
 type ProfileMenuDropdownProps = {
     onCloseMenu?: () => void;
+    onRequestLogout?: () => void;
 };
 
-export default function ProfileMenuDropdown({ onCloseMenu }: ProfileMenuDropdownProps) {
-    const router = useRouter();
-    const queryClient = useQueryClient();
+export default function ProfileMenuDropdown({ onCloseMenu, onRequestLogout }: ProfileMenuDropdownProps) {
     const t = useTranslations("profileMenu");
-
-    const handleLogout = async () => {
-        try {
-            await apiClient.post("/user/logout", {}, {
-                withCredentials: true,
-            });
-
-            queryClient.removeQueries({ queryKey: ["profile"] });
-            toast.success(t("logoutSuccess"));
-
-            if (onCloseMenu) onCloseMenu();
-            router.push("/login");
-        } catch (err) {
-            console.error("Logout failed", err);
-        }
-    };
 
     return (
         <div
@@ -66,7 +45,7 @@ export default function ProfileMenuDropdown({ onCloseMenu }: ProfileMenuDropdown
                         </Link>
                     </li>
                     <button
-                        onClick={handleLogout}
+                        onClick={onRequestLogout}
                         className="w-full text-left flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition-colors duration-200"
                         aria-label={t("logout")}
                     >

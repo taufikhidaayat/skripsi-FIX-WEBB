@@ -68,7 +68,7 @@ export default function PaymentPage() {
         label: t("paymentType"),
         value: filterPaymentType,
         options: Object.values(PaymentMethod)
-            .filter(type => type !== PaymentMethod.COD)
+            .filter(type => type !== PaymentMethod.POS)
             .map(type => ({
                 key: type,
                 label: type === PaymentMethod.BANK_TRANSFER ? t("bankTransfer") : t("qris"),
@@ -82,6 +82,7 @@ export default function PaymentPage() {
         <>
             <div className="p-8 min-h-screen space-y-8">
                 <PageHeader
+                    variant="full"
                     title={t("title")}
                     subtitle={t("subtitle")}
                     actionLabel={t("addPayment")}
@@ -117,13 +118,15 @@ export default function PaymentPage() {
                     currentPage={currentPage}
                     pageSize={pageSize}
                     refetch={refetch}
-                />
-
-                <Pagination
-                    currentPage={currentPage}
-                    setCurrentPage={setCurrentPage}
-                    totalItems={totalItems}
-                    pageSize={pageSize}
+                    footer={
+                        <Pagination
+                            variant="split"
+                            currentPage={currentPage}
+                            setCurrentPage={setCurrentPage}
+                            totalItems={totalItems}
+                            pageSize={pageSize}
+                        />
+                    }
                 />
             </div>
 

@@ -24,6 +24,11 @@ import { RegisterUserDto } from '../common/dto/register-user.dto';
 import { Role } from '@prisma/client';
 import { RoleUser } from '../common/enum/role-user.enum';
 import { EmailService } from '../common/email/email.service';
+import { formatRemainingTime } from '../common/utils/format-remaining-time.util';
+import {
+  PASSWORD_CHANGE_MAX,
+  getPasswordChangeWaitSeconds,
+} from '../common/utils/password-change-cooldown';
 
 @Injectable()
 export class UserService {
@@ -81,7 +86,7 @@ export class UserService {
           profileImageUrl: '/images/default-profile.png',
           languagePreference: languagePreference || 'en',
           lastLoginAt: new Date(),
-          isVerified: true,
+          isVerified: false,
           verificationToken,
           verificationExpiresAt: expiresAt,
         },
@@ -291,6 +296,17 @@ export class UserService {
       );
     }
 
+    if (!user.isVerified) {
+      throw new HttpException(
+        {
+          status: STATUS_FAILURE,
+          message:
+            'Akun Anda belum diverifikasi. Silakan cek email Anda dan klik tautan verifikasi untuk mengaktifkan akun.',
+        },
+        HttpStatus.FORBIDDEN,
+      );
+    }
+
     const token = this.authService.generateToken(user);
 
     return new BaseResponse({
@@ -398,6 +414,7 @@ export class UserService {
         updatedAt: true,
         isActive: true,
         languagePreference: true,
+        points: true,
       },
     });
 
@@ -425,6 +442,8 @@ export class UserService {
         languagePreference: true,
         latitude: true,
         longitude: true,
+        passwordChangeCount: true,
+        passwordChangeWindowStart: true,
       },
     });
 
@@ -442,9 +461,17 @@ export class UserService {
       ? user.phone.slice(3)
       : user.phone;
 
+    const { passwordChangeWindowStart, ...userFields } = user;
+
+    const passwordChangeWaitSeconds = getPasswordChangeWaitSeconds(
+      passwordChangeWindowStart,
+      user.passwordChangeCount,
+    );
+
     const userDtoPayload = {
-      ...user,
+      ...userFields,
       phone: formattedPhone,
+      passwordChangeWaitSeconds,
     };
 
     return new UserDto(userDtoPayload);
@@ -537,6 +564,94 @@ export class UserService {
     });
 
     return updatedUser;
+  }
+
+  @HandleErrors(
+    USER_MESSAGE.SUCCESS.CHANGE_PASSWORD,
+    USER_MESSAGE.FAILURE.CHANGE_PASSWORD,
+  )
+  async changePassword(
+    userId: string,
+    currentPassword: string,
+    newPassword: string,
+  ) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new HttpException(
+        { status: STATUS_FAILURE, message: ERROR_CODE_DATA_NOT_FOUND },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+
+    const now = new Date();
+    const changeCount = user.passwordChangeCount;
+
+    // Lifetime limit: a user may only ever change their password 3 times.
+    if (changeCount >= PASSWORD_CHANGE_MAX) {
+      throw new HttpException(
+        {
+          status: STATUS_FAILURE,
+          message: 'You can only change your password 3 times per account.',
+        },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+
+    // 30-minute cooldown between two consecutive changes.
+    const waitSeconds = getPasswordChangeWaitSeconds(
+      user.passwordChangeWindowStart,
+      changeCount,
+    );
+    if (waitSeconds > 0) {
+      throw new HttpException(
+        {
+          status: STATUS_FAILURE,
+          message: `You can change your password again in ${formatRemainingTime(
+            waitSeconds * 1000,
+          )}.`,
+        },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+
+    const isCurrentPasswordValid = await bcrypt.compare(
+      currentPassword,
+      user.password,
+    );
+
+    if (!isCurrentPasswordValid) {
+      throw new HttpException(
+        { status: STATUS_FAILURE, message: 'Current password is incorrect' },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
+    const isSamePassword = await bcrypt.compare(newPassword, user.password);
+    if (isSamePassword) {
+      throw new HttpException(
+        {
+          status: STATUS_FAILURE,
+          message: 'New password cannot be the same as the old password',
+        },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        password: hashedPassword,
+        passwordChangeCount: changeCount + 1,
+        passwordChangeWindowStart: now,
+      },
+    });
+
+    return null;
   }
 
   @HandleErrors(USER_MESSAGE.SUCCESS.UPDATE, USER_MESSAGE.FAILURE.UPDATE)

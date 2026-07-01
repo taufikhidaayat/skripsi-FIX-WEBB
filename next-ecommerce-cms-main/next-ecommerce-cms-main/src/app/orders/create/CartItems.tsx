@@ -11,10 +11,11 @@ type Props = {
     setCartItems: (items: CartItem[]) => void;
     onDecrease: (id: string) => void;
     onIncrease: (id: string) => void;
+    onQuantityChange: (id: string, quantity: number) => void;
     onDelete: (id: string) => void;
 };
 
-export default function CartItems({ cartItems, setCartItems, onDecrease, onIncrease, onDelete }: Props) {
+export default function CartItems({ cartItems, setCartItems, onDecrease, onIncrease, onQuantityChange, onDelete }: Props) {
     const t = useTranslations("pages.orders");
 
     return (
@@ -70,6 +71,7 @@ export default function CartItems({ cartItems, setCartItems, onDecrease, onIncre
                             item={item}
                             onDecrease={onDecrease}
                             onIncrease={onIncrease}
+                            onQuantityChange={onQuantityChange}
                             onDelete={onDelete}
                         />
                     ))

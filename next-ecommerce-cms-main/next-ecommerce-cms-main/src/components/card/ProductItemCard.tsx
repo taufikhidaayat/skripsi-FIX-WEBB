@@ -15,7 +15,7 @@ export default function ProductItemCard({ item }: ProductItemCardProps) {
     return (
         <div className="flex items-center justify-between bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-all p-4 w-full">
             {/* Kiri: Gambar + Nama + Kode */}
-            <div className="flex items-center gap-4 min-w-[220px]">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-14 h-14 rounded-lg overflow-hidden border bg-gray-50 flex items-center justify-center flex-shrink-0">
                     <Image
                         src={item.imageUrl || DEFAULT_PRODUCT_URL}
@@ -25,17 +25,17 @@ export default function ProductItemCard({ item }: ProductItemCardProps) {
                         className="object-cover w-full h-full"
                     />
                 </div>
-                <div className="flex flex-col">
+                <div className="flex flex-col min-w-0">
                     <span className="font-semibold text-gray-900 text-base truncate">{item.name}</span>
-                    <span className="text-xs text-gray-400 mt-[2px] italic">
+                    <span className="text-xs text-gray-400 mt-[2px] italic truncate">
                         {item.code}
                     </span>
                 </div>
             </div>
 
             {/* Tengah: Harga-harga */}
-            <div className="flex flex-col flex-1 items-center">
-                <div className="flex gap-8">
+            <div className="flex items-center shrink-0">
+                <div className="flex gap-6">
                     <div className="flex flex-col items-start">
                         <span className="text-xs text-gray-400">Normal Price</span>
                         <span className="text-sm font-semibold text-gray-800">
@@ -58,7 +58,7 @@ export default function ProductItemCard({ item }: ProductItemCardProps) {
             </div>
 
             {/* Kanan: Stock */}
-            <div className="flex items-center">
+            <div className="flex items-center shrink-0 ml-2">
                 <span
                     className={`text-xs px-3 py-1 rounded-full font-semibold shadow-sm
                         ${item.stock > 0 ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-500"}`}

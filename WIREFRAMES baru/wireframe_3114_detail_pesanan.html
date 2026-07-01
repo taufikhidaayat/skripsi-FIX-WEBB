@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Detail Pesanan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Detail Pesanan</span></div>
+<div class="screen">
+
+  <!-- Header Stub -->
+  <div class="header-stub">
+    <div class="h-main">
+      <div class="h-logo">Logo Toko</div>
+      <div class="h-search">Cari produk...</div>
+      <div class="h-nav">
+        <span>ID/EN</span>
+        <span class="cart">[K]<span class="cart-dot"></span></span>
+        <span>[P]</span>
+        <span>[Profil]</span>
+      </div>
+    </div>
+    <div class="h-ann">Teks Pengumuman Aktif Toko <span class="h-ann-x">&times;</span></div>
+    <div class="h-sub">
+      <div class="h-sub-links">
+        <span class="h-sub-link">Produk</span>
+        <span class="h-sub-link">Kategori</span>
+        <span class="h-sub-link">Brand</span>
+      </div>
+      <div class="h-sub-right">
+        <span class="h-sub-link">FAQ</span>
+        <span class="h-sub-btn">Email Dukungan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten -->
+  <div style="padding:10px 14px">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">Beranda <span>&rsaquo;</span> Daftar Pesanan <span>&rsaquo;</span> ORD-2024-001</div>
+
+    <!-- Judul + Banner Dibatalkan (kondisional) -->
+    <div style="margin:8px 0 10px">
+      <div style="font-size:14px;font-weight:bold;margin-bottom:4px">Detail Pesanan</div>
+      <div style="font-size:9px;color:#666">ORD-2024-001 &bull; 20 April 2024, 14:35</div>
+    </div>
+
+    <!-- Banner Dibatalkan (kondisional) -->
+    <div style="border:1px solid #000;background:#f5f5f5;padding:8px 12px;display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <div style="font-size:14px;flex-shrink:0">[X]</div>
+      <div>
+        <div style="font-size:9px;font-weight:bold">Pesanan Dibatalkan</div>
+        <div style="font-size:8px;color:#555">Pesanan ini telah dibatalkan. Silakan buat pesanan baru jika masih diperlukan.</div>
+      </div>
+      <div style="font-size:8px;font-style:italic;color:#888;margin-left:auto">[Hanya tampil jika status = DIBATALKAN]</div>
+    </div>
+
+    <!-- Order Flow -->
+    <div class="order-flow">
+      <div class="of-step">
+        <div class="of-icon done">1</div>
+        <div class="of-label">Menunggu Pembayaran</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon done">2</div>
+        <div class="of-label">Verifikasi Pembayaran</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon active">3</div>
+        <div class="of-label">Mempersiapkan Pesanan</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon">4</div>
+        <div class="of-label">Dalam Pengiriman</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon">5</div>
+        <div class="of-label">Terkirim</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon">6</div>
+        <div class="of-label">Selesai</div>
+      </div>
+    </div>
+
+    <!-- 2 Kolom Konten -->
+    <div class="two-col" style="margin-top:10px">
+
+      <!-- Kolom Kiri -->
+      <div style="display:flex;flex-direction:column;gap:8px">
+
+        <!-- Informasi Pesanan (ringkas) -->
+        <div class="info-card">
+          <div class="info-card-title">Informasi Pesanan</div>
+          <div class="info-row"><span class="info-key">ID Pesanan</span><span class="info-val">ORD-2024-001</span></div>
+          <div class="info-row"><span class="info-key">Tanggal</span><span class="info-val">20 Apr 2024, 14:35</span></div>
+          <div class="info-row"><span class="info-key">Nama Pelanggan</span><span class="info-val">Budi Santoso</span></div>
+          <div class="info-row"><span class="info-key">Tipe Pesanan</span><span class="info-val">Pengiriman</span></div>
+          <div class="info-row"><span class="info-key">Nama Penerima</span><span class="info-val">Budi Santoso</span></div>
+          <div class="info-row"><span class="info-key">No. Telepon</span><span class="info-val">0812-xxxx-xxxx</span></div>
+          <div class="info-row"><span class="info-key">Alamat Kirim</span><span class="info-val">Jl. Contoh No. 12, Yogyakarta</span></div>
+        </div>
+
+        <!-- Informasi Pembayaran (ringkas) -->
+        <div class="info-card">
+          <div class="info-card-title">Informasi Pembayaran</div>
+          <div class="info-row"><span class="info-key">Metode</span><span class="info-val">Transfer Bank</span></div>
+          <div class="info-row"><span class="info-key">Status</span><span class="info-val"><span class="badge-solid">Lunas</span></span></div>
+          <div style="font-size:8px;color:#888;font-style:italic;margin-top:4px">[Tampilan berubah sesuai status pembayaran — lihat Gambar 3.117]</div>
+        </div>
+
+        <!-- Riwayat Status (ringkas) -->
+        <div class="info-card">
+          <div class="info-card-title">Riwayat Status Pesanan</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-line"></div>
+              <div>
+                <div class="tl-desc">Pesanan sedang dipersiapkan</div>
+                <div class="tl-time">20 Apr 2024, 15:00</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-line"></div>
+              <div>
+                <div class="tl-desc">Pembayaran dikonfirmasi</div>
+                <div class="tl-time">20 Apr 2024, 14:50</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                <div class="tl-desc">Pesanan dibuat</div>
+                <div class="tl-time">20 Apr 2024, 14:35</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Kolom Kanan -->
+      <div style="display:flex;flex-direction:column;gap:8px">
+
+        <!-- Ringkasan Pesanan (ringkas) -->
+        <div class="info-card">
+          <div class="info-card-title">Ringkasan Pesanan</div>
+          <!-- Item -->
+          <div style="display:flex;gap:7px;padding:5px 0;border-bottom:1px solid #eee;align-items:center">
+            <div class="img-ph" style="width:34px;height:34px;flex-shrink:0"><span>Produk</span></div>
+            <div style="flex:1;font-size:9px">
+              <div style="font-weight:bold">Nama Produk A</div>
+              <div style="color:#666">x2 &bull; Rp 25.000/pcs</div>
+            </div>
+            <div style="font-size:9px;font-weight:bold">Rp 50.000</div>
+          </div>
+          <div style="display:flex;gap:7px;padding:5px 0;border-bottom:1px solid #eee;align-items:center">
+            <div class="img-ph" style="width:34px;height:34px;flex-shrink:0"><span>Produk</span></div>
+            <div style="flex:1;font-size:9px">
+              <div style="font-weight:bold">Nama Produk B</div>
+              <div style="color:#666">x1 &bull; Rp 135.000/pcs</div>
+            </div>
+            <div style="font-size:9px;font-weight:bold">Rp 135.000</div>
+          </div>
+          <!-- Rincian harga -->
+          <div style="margin-top:8px">
+            <div class="price-row"><span>Subtotal</span><span>Rp 185.000</span></div>
+            <div class="price-row"><span>Biaya Pengiriman</span><span>Rp 10.000</span></div>
+            <div class="price-row"><span>Diskon Pembelian Pertama</span><span>- Rp 18.500</span></div>
+            <div class="price-row"><span>Pajak</span><span>Rp 0</span></div>
+            <div class="price-row total"><span>Total</span><span>Rp 176.500</span></div>
+          </div>
+          <!-- Tombol aksi kondisional -->
+          <div style="margin-top:10px;border-top:1px dashed #ccc;padding-top:8px">
+            <div style="font-size:8px;color:#888;margin-bottom:5px;font-style:italic">[Tombol berubah sesuai status — lihat Gambar 3.118]</div>
+            <div style="display:flex;gap:5px">
+              <div class="btn-primary btn-sm" style="flex:1;text-align:center">Beri Ulasan</div>
+              <div class="btn btn-sm" style="flex:1;text-align:center">Pesan Lagi</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ulasan Produk (kondisional) -->
+        <div class="info-card">
+          <div class="info-card-title">Ulasan Produk</div>
+          <div style="font-size:8px;color:#888;font-style:italic">[Hanya tampil jika status pesanan = SELESAI — lihat Gambar 3.121]</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

@@ -5,12 +5,11 @@ import { useCategoryById, useUpdateCategory } from "@/satelite/services/category
 import { Category } from "@/types/category/category";
 import { AxiosError } from "axios";
 import React, { useState, useEffect } from "react";
-import { FaSpinner } from "react-icons/fa";
+import { createPortal } from "react-dom";
+import { FaSpinner, FaTimes } from "react-icons/fa";
 import { toast } from "react-toastify";
 import FormField from "@/components/ui/forms/FormField";
-import Button from "@/components/ui/button/Button";
 import FormCategorySkeleton from "@/components/skeletons/inputForm/formCategorySkeleton";
-import ModalBox from "@/components/ui/modal/ModalBox";
 import { useTranslations } from "next-intl";
 
 type UpdateCategoryModalProps = {
@@ -28,6 +27,13 @@ export default function UpdateCategoryModal({
 }: UpdateCategoryModalProps) {
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
+    const [initialized, setInitialized] = useState(false);
+
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        setMounted(true);
+        return () => setMounted(false);
+    }, []);
 
     const t = useTranslations("pages.categories");
     const tc = useTranslations("common");
@@ -39,12 +45,14 @@ export default function UpdateCategoryModal({
         if (isOpen && category) {
             setName(category.data.name || "");
             setDescription(category.data.description || "");
+            setInitialized(true);
         }
     }, [isOpen, category]);
 
     const resetValue = () => {
         setName("");
         setDescription("");
+        setInitialized(false);
     };
 
     const handleClose = () => {
@@ -85,64 +93,89 @@ export default function UpdateCategoryModal({
         });
     };
 
-    if (!isOpen) return null;
+    if (!isOpen || !mounted) return null;
 
     if (isError) return <ErrorComponent />;
 
-    return (
-        <ModalBox isOpen={isOpen} onClose={handleClose}>
-            <ModalBox.Header>
-                <h2>{t("editTitle")}</h2>
-            </ModalBox.Header>
+    const disabled = isPendingUpdate || isPending;
 
-            <ModalBox.Body>
-                {isPending ? (
-                    <FormCategorySkeleton />
+    return createPortal(
+        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+            <div className="flex w-full max-w-[40rem] flex-col rounded-t-3xl sm:rounded-3xl bg-gray-50 shadow-2xl max-h-[94vh] sm:min-h-[440px] overflow-hidden">
+                {/* Header */}
+                <div className="relative flex items-center justify-center bg-white px-5 pt-6 pb-5 border-b border-gray-100">
+                    <h3 className="text-xl font-bold text-blue-600 text-center">{t("editTitle")}</h3>
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full text-gray-400 hover:bg-red-50 hover:text-red-600 transition"
+                        aria-label="Close"
+                    >
+                        <FaTimes size={20} />
+                    </button>
+                </div>
+
+                {isPending || !initialized ? (
+                    <div className="flex-1 overflow-y-auto p-4">
+                        <FormCategorySkeleton />
+                    </div>
                 ) : (
-                    <>
-                        <FormField
-                            label={t("nameLabel")}
-                            id="name"
-                            type="text"
-                            value={name}
-                            onChange={e => setName(e.target.value)}
-                            placeholder={t("namePlaceholder")}
-                            disabled={isPending || isPendingUpdate}
-                            required
-                        />
+                    <form onSubmit={handleSave} className="flex flex-1 flex-col overflow-hidden">
+                        <div className="flex-1 space-y-3 overflow-y-auto p-4">
+                            <section className="space-y-3 rounded-2xl bg-white p-4 shadow-sm">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                                    {t("detailSection")}
+                                </p>
+                                <FormField
+                                    label={t("nameLabel")}
+                                    id="name"
+                                    type="text"
+                                    value={name}
+                                    onChange={e => setName(e.target.value)}
+                                    placeholder={t("namePlaceholder")}
+                                    disabled={disabled}
+                                    required
+                                />
+                                <FormField
+                                    label={t("descriptionLabel")}
+                                    id="description"
+                                    value={description}
+                                    onChange={e => setDescription(e.target.value)}
+                                    placeholder={t("descriptionPlaceholder")}
+                                    rows={4}
+                                    type="textarea"
+                                    disabled={disabled}
+                                />
+                            </section>
+                        </div>
 
-                        <FormField
-                            label={t("descriptionLabel")}
-                            id="description"
-                            value={description}
-                            onChange={e => setDescription(e.target.value)}
-                            placeholder={t("descriptionPlaceholder")}
-                            rows={4}
-                            type="textarea"
-                            disabled={isPending || isPendingUpdate}
-                        />
-                    </>
+                        {/* Footer */}
+                        <div className="flex gap-3 border-t border-gray-100 bg-white px-4 py-3">
+                            <button
+                                type="button"
+                                onClick={handleClose}
+                                className="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                            >
+                                {tc("cancel")}
+                            </button>
+                            <button
+                                type="submit"
+                                disabled={disabled}
+                                className="flex flex-[2] items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                            >
+                                {isPendingUpdate ? (
+                                    <>
+                                        <FaSpinner className="animate-spin" /> {tc("updating")}
+                                    </>
+                                ) : (
+                                    tc("update")
+                                )}
+                            </button>
+                        </div>
+                    </form>
                 )}
-            </ModalBox.Body>
-
-            <ModalBox.Footer>
-                <Button
-                    onClick={handleSave}
-                    loading={isPendingUpdate}
-                    disabled={isPendingUpdate || isPending}
-                    variant="primary"
-                    icon={isPendingUpdate ? <FaSpinner className="animate-spin" /> : undefined}
-                >
-                    {isPendingUpdate ? tc("updating") : tc("update")}
-                </Button>
-
-                <Button
-                    onClick={handleClose}
-                    variant="secondary"
-                >
-                    {tc("cancel")}
-                </Button>
-            </ModalBox.Footer>
-        </ModalBox>
+            </div>
+        </div>,
+        document.body
     );
 }

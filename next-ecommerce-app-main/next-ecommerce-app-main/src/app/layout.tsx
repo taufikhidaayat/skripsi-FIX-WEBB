@@ -12,6 +12,11 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: WEB_APP_NAME,
   description: WEB_APP_NAME_DESCRIPTION,
+  icons: {
+    icon: "/images/logotoko.png",
+    shortcut: "/images/logotoko.png",
+    apple: "/images/logotoko.png",
+  },
 };
 
 export default function RootLayout({

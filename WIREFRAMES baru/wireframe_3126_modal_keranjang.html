@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Modal Keranjang Belanja</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.cart-modal-layout{display:flex;border:2px solid #000;min-height:420px}
+.cart-modal-header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:2px solid #000;background:#f5f5f5}
+.cart-modal-title{font-size:12px;font-weight:bold}
+.cart-left-col{flex:1.4;border-right:1px solid #000;display:flex;flex-direction:column}
+.cart-right-col{flex:1;display:flex;flex-direction:column}
+.cart-section-title{font-size:9px;font-weight:bold;text-transform:uppercase;padding:6px 10px;background:#f9f9f9;border-bottom:1px solid #eee}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Modal Keranjang Belanja — Tampilan Keseluruhan</span></div>
+
+<div class="screen">
+  <div style="padding:14px">
+
+    <!-- Header Modal -->
+    <div class="cart-modal-header" style="border:2px solid #000;border-bottom:none">
+      <div class="cart-modal-title">Keranjang Saya</div>
+      <div class="modal-close">&times;</div>
+    </div>
+
+    <!-- Body Modal -->
+    <div class="cart-modal-layout">
+
+      <!-- Kolom Kiri: Daftar Item + Tipe Pesanan -->
+      <div class="cart-left-col">
+
+        <!-- Banner Diskon Pertama (kondisional) -->
+        <div style="background:#000;color:#fff;padding:5px 10px;font-size:8px;text-align:center">
+          Selamat! Anda mendapatkan diskon pembelian pertama 10%
+        </div>
+
+        <!-- Daftar Item (scroll area) -->
+        <div class="cart-section-title">Item Keranjang</div>
+        <div style="padding:8px 10px;flex:1">
+
+          <!-- Item 1 -->
+          <div class="cart-item">
+            <div class="img-ph" style="width:40px;height:40px;flex-shrink:0"><span>Produk</span></div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">Nama Produk A</div>
+              <div style="font-size:8px;color:#666">Rp 25.000 / pcs</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <div class="qty-control">
+                <div class="qty-btn">-</div>
+                <div class="qty-val">2</div>
+                <div class="qty-btn">+</div>
+              </div>
+              <div style="font-size:9px;font-weight:bold;min-width:55px;text-align:right">Rp 50.000</div>
+              <div style="font-size:10px;border:1px solid #aaa;width:16px;height:16px;display:flex;align-items:center;justify-content:center;cursor:pointer">x</div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="cart-item">
+            <div class="img-ph" style="width:40px;height:40px;flex-shrink:0"><span>Produk</span></div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">Nama Produk B (Harga Grosir)</div>
+              <div style="font-size:8px;color:#666">Rp 120.000 / pcs (grosir)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <div class="qty-control">
+                <div class="qty-btn">-</div>
+                <div class="qty-val">1</div>
+                <div class="qty-btn">+</div>
+              </div>
+              <div style="font-size:9px;font-weight:bold;min-width:55px;text-align:right">Rp 120.000</div>
+              <div style="font-size:10px;border:1px solid #aaa;width:16px;height:16px;display:flex;align-items:center;justify-content:center;cursor:pointer">x</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tipe Pesanan -->
+        <div class="cart-section-title">Tipe Pesanan &amp; Pengiriman</div>
+        <div style="padding:8px 10px;font-size:8px;color:#888;font-style:italic">[Detail — lihat Gambar 3.128]</div>
+        <div style="padding:0 10px 8px">
+          <div style="display:flex;gap:6px;margin-bottom:6px">
+            <div class="btn-primary btn-sm" style="flex:1;text-align:center">Ambil di Toko</div>
+            <div class="btn btn-sm" style="flex:1;text-align:center">Pengiriman</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Kolom Kanan: Ringkasan Pembayaran -->
+      <div class="cart-right-col">
+        <div class="cart-section-title">Ringkasan Pembayaran</div>
+        <div style="padding:8px 10px;font-size:8px;color:#888;font-style:italic">[Detail — lihat Gambar 3.129]</div>
+
+        <!-- Metode Pembayaran -->
+        <div style="padding:0 10px">
+          <div style="font-size:9px;margin-bottom:4px">Metode Pembayaran</div>
+          <div class="pay-row">
+            <div class="pay-btn selected">Transfer Bank</div>
+            <div class="pay-btn">QRIS</div>
+          </div>
+        </div>
+
+        <!-- Rincian Harga -->
+        <div style="padding:0 10px;flex:1">
+          <div class="price-row"><span>Subtotal</span><span>Rp 170.000</span></div>
+          <div class="price-row"><span>Diskon Produk</span><span>- Rp 0</span></div>
+          <div class="price-row"><span>Diskon Pembelian Pertama</span><span>- Rp 17.000</span></div>
+          <div class="price-row"><span>Biaya Pengiriman</span><span>Rp 0</span></div>
+          <div class="price-row total"><span>Total</span><span>Rp 153.000</span></div>
+        </div>
+
+        <!-- Catatan Pesanan -->
+        <div style="padding:8px 10px">
+          <div class="form-group" style="margin-bottom:8px">
+            <div class="form-label">Catatan Pesanan (opsional)</div>
+            <div class="form-textarea" style="min-height:36px">Tulis catatan...</div>
+          </div>
+          <!-- Tombol Checkout -->
+          <div class="btn-primary btn-full" style="text-align:center">Checkout</div>
+          <div style="font-size:7px;color:#888;text-align:center;margin-top:4px;font-style:italic">Tombol nonaktif jika syarat belum terpenuhi</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

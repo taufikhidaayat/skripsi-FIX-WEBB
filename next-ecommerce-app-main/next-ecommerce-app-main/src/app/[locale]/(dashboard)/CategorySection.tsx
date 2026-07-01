@@ -7,15 +7,16 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from "next-intl";
 
-const categories = [
-    { key: "galeriMaduku", icon: '/images/categories/galeri-maduku.svg', bgColor: 'bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]', accent: 'border border-yellow-400/30' },
-    { key: "bread", icon: '/images/categories/bread.png', bgColor: 'bg-gradient-to-br from-[#0a5b54] to-[#05433E]' },
-    { key: "beverages", icon: '/images/categories/beverages.png', bgColor: 'bg-gradient-to-br from-[#166088] to-[#0D4A6B]' },
-    { key: "instantFood", icon: '/images/categories/instant-food.png', bgColor: 'bg-gradient-to-br from-[#A04D1A] to-[#833A0E]' },
-    { key: "snacks", icon: '/images/categories/snacks.png', bgColor: 'bg-gradient-to-br from-[#943838] to-[#742A2A]' },
-    { key: "homeEssentials", icon: '/images/categories/household.png', bgColor: 'bg-gradient-to-br from-[#0B663B] to-[#064D2B]' },
-    { key: "personalCare", icon: '/images/categories/personal-care.png', bgColor: 'bg-gradient-to-br from-[#5B3875] to-[#452A59]' },
-    { key: "dairyProducts", icon: '/images/categories/milk.png', bgColor: 'bg-gradient-to-br from-[#8C4C2B] to-[#6E371C]' },
+// Explicit mapping: visual card → DB category name (lowercase, must match DB)
+const categoryVisuals = [
+    { key: "galeriMaduku", dbCategory: "galeri maduku", icon: '/images/categories/madukucardcategories.png', bgColor: 'bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]', accent: 'border border-yellow-400/30' },
+    { key: "bread", dbCategory: "roti & selai", icon: '/images/categories/bread.png', bgColor: 'bg-gradient-to-br from-[#0a5b54] to-[#05433E]' },
+    { key: "beverages", dbCategory: "minuman ringan & isotonik", icon: '/images/categories/beverages.png', bgColor: 'bg-gradient-to-br from-[#166088] to-[#0D4A6B]' },
+    { key: "instantFood", dbCategory: "mie instan", icon: '/images/categories/instant-food.png', bgColor: 'bg-gradient-to-br from-[#A04D1A] to-[#833A0E]' },
+    { key: "snacks", dbCategory: "snack & cemilan", icon: '/images/categories/snacks.png', bgColor: 'bg-gradient-to-br from-[#943838] to-[#742A2A]' },
+    { key: "homeEssentials", dbCategory: "peralatan & rumah tangga", icon: '/images/categories/household.png', bgColor: 'bg-gradient-to-br from-[#0B663B] to-[#064D2B]' },
+    { key: "personalCare", dbCategory: "skincare & kosmetik", icon: '/images/categories/personal-care.png', bgColor: 'bg-gradient-to-br from-[#5B3875] to-[#452A59]' },
+    { key: "dairyProducts", dbCategory: "susu cair & bubuk", icon: '/images/categories/milk.png', bgColor: 'bg-gradient-to-br from-[#8C4C2B] to-[#6E371C]' },
 ];
 
 export default function CategorySection() {
@@ -77,7 +78,7 @@ export default function CategorySection() {
                     {canScrollLeft && (
                         <button
                             aria-label={t("scrollLeft")}
-                            className="absolute -left-2 sm:-left-4 top-1/2 -translate-y-1/2 bg-white p-2 sm:p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 z-10 border border-gray-200 opacity-0 group-hover/carousel:opacity-100 hover:scale-110"
+                            className="absolute -left-2 sm:-left-4 top-1/2 -translate-y-1/2 bg-white p-2 sm:p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 z-10 border border-gray-200 hidden sm:block sm:opacity-0 sm:group-hover/carousel:opacity-100 hover:scale-110"
                             onClick={() => scroll('left')}
                         >
                             <FiChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-700" />
@@ -86,7 +87,7 @@ export default function CategorySection() {
                     {canScrollRight && (
                         <button
                             aria-label={t("scrollRight")}
-                            className="absolute -right-2 sm:-right-4 top-1/2 -translate-y-1/2 bg-white p-2 sm:p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 z-10 border border-gray-200 opacity-0 group-hover/carousel:opacity-100 hover:scale-110"
+                            className="absolute -right-2 sm:-right-4 top-1/2 -translate-y-1/2 bg-white p-2 sm:p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 z-10 border border-gray-200 hidden sm:block sm:opacity-0 sm:group-hover/carousel:opacity-100 hover:scale-110"
                             onClick={() => scroll('right')}
                         >
                             <FiChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-700" />
@@ -102,20 +103,31 @@ export default function CategorySection() {
                             scrollbarWidth: 'none',
                         }}
                     >
-                        {categories.map((category, index) => {
+                        {categoryVisuals.map((category, index) => {
                             const isGaleriMaduku = category.key === 'galeriMaduku';
                             return (
                                 <div
                                     key={index}
-                                    className={`relative min-w-[120px] sm:min-w-[165px] md:min-w-[192px] h-40 sm:h-52 md:h-64 flex-shrink-0 rounded-2xl ${category.bgColor} ${'accent' in category && category.accent ? category.accent : ''} overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:shadow-xl cursor-pointer`}
-                                    onClick={() => router.push(`/products?category=${encodeURIComponent(category.key)}`)}
+                                    className={`group relative min-w-[120px] sm:min-w-[165px] md:min-w-[192px] h-40 sm:h-52 md:h-64 flex-shrink-0 rounded-2xl ${category.bgColor} ${'accent' in category && category.accent ? category.accent : ''} overflow-hidden transform transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer`}
+                                    onClick={() => router.push(`/products?category=${encodeURIComponent(category.dbCategory)}`)}
                                 >
                                     {isGaleriMaduku ? (
-                                        <div className="absolute inset-0 opacity-[0.06]"
-                                            style={{
-                                                backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fbbf24' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-                                            }}
-                                        />
+                                        <>
+                                            {/* Gold bubble polkadot pattern (matches neighbour cards) */}
+                                            <div className="absolute inset-0 opacity-25 bg-cover bg-center"
+                                                style={{
+                                                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fbbf24'%3E%3Ccircle cx='30' cy='30' r='5' fill-opacity='0.4'/%3E%3Ccircle cx='120' cy='50' r='8' fill-opacity='0.3'/%3E%3Ccircle cx='70' cy='100' r='6' fill-opacity='0.38'/%3E%3Ccircle cx='150' cy='120' r='5' fill-opacity='0.28'/%3E%3Ccircle cx='40' cy='160' r='9' fill-opacity='0.45'/%3E%3Ccircle cx='110' cy='180' r='6' fill-opacity='0.3'/%3E%3Ccircle cx='180' cy='70' r='8' fill-opacity='0.4'/%3E%3Ccircle cx='90' cy='30' r='6' fill-opacity='0.38'/%3E%3Ccircle cx='25' cy='140' r='10' fill-opacity='0.28'/%3E%3Ccircle cx='160' cy='30' r='6' fill-opacity='0.32'/%3E%3Ccircle cx='50' cy='50' r='8' fill-opacity='0.4'/%3E%3Ccircle cx='140' cy='80' r='9' fill-opacity='0.3'/%3E%3Ccircle cx='90' cy='160' r='6' fill-opacity='0.38'/%3E%3Ccircle cx='70' cy='55' r='8' fill-opacity='0.28'/%3E%3Ccircle cx='130' cy='170' r='6' fill-opacity='0.32'/%3E%3Ccircle cx='20' cy='50' r='5' fill-opacity='0.38'/%3E%3Ccircle cx='160' cy='150' r='8' fill-opacity='0.45'/%3E%3Ccircle cx='110' cy='70' r='9' fill-opacity='0.38'/%3E%3Ccircle cx='180' cy='140' r='6' fill-opacity='0.32'/%3E%3Ccircle cx='50' cy='130' r='9' fill-opacity='0.38'/%3E%3Ccircle cx='135' cy='90' r='6' fill-opacity='0.3'/%3E%3Ccircle cx='75' cy='160' r='8' fill-opacity='0.3'/%3E%3Ccircle cx='155' cy='80' r='9' fill-opacity='0.28'/%3E%3Ccircle cx='120' cy='130' r='8' fill-opacity='0.38'/%3E%3Ccircle cx='60' cy='40' r='5' fill-opacity='0.3'/%3E%3Ccircle cx='100' cy='50' r='6' fill-opacity='0.32'/%3E%3Ccircle cx='140' cy='110' r='9' fill-opacity='0.28'/%3E%3Ccircle cx='30' cy='80' r='8' fill-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E")`,
+                                                }}
+                                            />
+                                            {/* Gold accent lines top & bottom */}
+                                            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent" />
+                                            <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent" />
+                                            {/* Soft gold glow blobs */}
+                                            <div className="absolute -top-8 -right-8 w-28 h-28 bg-yellow-400/10 rounded-full blur-2xl" />
+                                            <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-yellow-500/10 rounded-full blur-2xl" />
+                                            {/* Inner frame */}
+                                            <div className="absolute inset-2 sm:inset-3 border border-yellow-400/15 rounded-xl pointer-events-none" />
+                                        </>
                                     ) : (
                                         <div className='absolute inset-0 bg-[url("/images/patterns/contour.svg")] bg-cover z-0 opacity-30'></div>
                                     )}
@@ -130,7 +142,7 @@ export default function CategorySection() {
                                                 alt={t(`${category.key}.title`)}
                                                 width={70}
                                                 height={70}
-                                                className={`object-contain mb-[-7px] sm:mb-[-12px] md:mb-[-15px] sm:w-[130px] md:w-[170px] ${isGaleriMaduku ? 'drop-shadow-[0_0_15px_rgba(251,191,36,0.2)]' : 'drop-shadow-lg'}`}
+                                                className={`object-contain mb-[-7px] sm:mb-[-12px] md:mb-[-15px] w-[70px] sm:w-[130px] md:w-[170px] transition-transform duration-500 group-hover:scale-110 ${isGaleriMaduku ? '-translate-x-[6%] drop-shadow-[0_0_15px_rgba(251,191,36,0.3)]' : 'drop-shadow-lg'}`}
                                             />
                                         </div>
                                     </div>

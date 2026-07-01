@@ -2,17 +2,16 @@
 
 import ProductCard from "@/components/card/ProductCard";
 import { ProductListSkeleton } from "@/components/skeletons/product/ProductListSkeleton";
-import { useProducts } from "@/satelite/services/productService";
+import { useRecommendedProducts } from "@/satelite/services/productService";
 import Link from "next/link";
 import React from "react";
 import { useTranslations } from "next-intl";
 
 export default function ProductSection() {
     const t = useTranslations("home.products");
-    const { data: products, isPending } = useProducts({
-        page: 1,
-        limit: 10,
-    });
+    // Rekomendasi content-based: personal (berdasarkan produk yang dibuka) bila login,
+    // produk populer bila tamu/belum ada riwayat.
+    const { data: recommendations, isPending } = useRecommendedProducts(10);
 
     return (
         <section className="w-full px-2 sm:px-4">
@@ -36,7 +35,7 @@ export default function ProductSection() {
                     <ProductListSkeleton />
                 ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-6">
-                        {products?.data.data.map((product, idx) => (
+                        {recommendations?.data.map((product, idx) => (
                             <ProductCard key={idx} product={product} />
                         ))}
                     </div>

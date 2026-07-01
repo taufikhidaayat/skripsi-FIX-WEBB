@@ -19,6 +19,7 @@ export interface Product {
     discountPercentage: number;
     minQuantityForDiscount: number;
     bulkDiscountPrice: number;
+    bulkDiscountEnabled: boolean;
     code: string;
     weight?: number;
     weightUnit?: string;

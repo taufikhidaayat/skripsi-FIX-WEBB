@@ -17,7 +17,6 @@ import {
   SUCCESS_MESSAGE_OPERATION_SUCCESSFUL,
 } from '../constants/status.constant';
 import { BaseResponse } from '../dto/base-response.dto';
-import { ZodError } from 'zod';
 import { HttpException, HttpStatus, NotFoundException } from '@nestjs/common';
 
 export function HandleErrors<T>(
@@ -62,9 +61,16 @@ export function HandleErrors<T>(
           );
         }
 
-        if (error instanceof ZodError) {
-          const errorMessages = error.errors.map(
-            (err) => `${err.path.join('.')} is ${err.message}`,
+        // Lewatkan HttpException kustom (mis. 409 Conflict) apa adanya — supaya
+        // pesan & status code-nya tidak tertelan menjadi 500 generik di bawah.
+        if (error instanceof HttpException) {
+          throw error;
+        }
+
+        if (error?.name === 'ZodError' && Array.isArray(error.issues)) {
+          const errorMessages = error.issues.map(
+            (err: { path: (string | number)[]; message: string }) =>
+              `${err.path.join('.')} is ${err.message}`,
           );
           throw new HttpException(
             {

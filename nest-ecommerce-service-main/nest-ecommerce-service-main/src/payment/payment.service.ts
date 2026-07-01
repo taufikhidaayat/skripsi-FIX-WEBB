@@ -1,4 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import {
+  HttpException,
+  HttpStatus,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../common/prisma/prisma.service';
 import {
   createPaymentSchema,
@@ -8,6 +13,7 @@ import { HandleErrors } from '../common/decorators/handle-errors.decorator';
 import { PAYMENT_MESSAGE } from '../common/constants/payment.constant';
 import { PaymentStatus } from '../common/enum/payment-status.enum';
 import { OrderStatus } from '../common/enum/order-status.enum';
+import { STATUS_FAILURE } from '../common/constants/status.constant';
 import { generateId } from '../common/utils/generateId.util';
 import { CloudinaryService } from '../common/cloudinary/cloudinary.service';
 
@@ -25,6 +31,31 @@ export class PaymentService {
     file: Express.Multer.File,
   ) {
     createPaymentSchema.parse(data);
+
+    // Tolak pengiriman bukti ganda untuk order yang sama. Cek per-order (orderId)
+    // berdasarkan paymentStatus — order lain yang masih UNPAID tetap bisa membayar.
+    const existingPayment = await this.prisma.payment.findUnique({
+      where: { orderId: data.orderId },
+      select: { paymentStatus: true },
+    });
+
+    if (!existingPayment) {
+      throw new NotFoundException(PAYMENT_MESSAGE.FAILURE.NOT_FOUND);
+    }
+
+    if (existingPayment.paymentStatus === PaymentStatus.PENDING) {
+      throw new HttpException(
+        { status: STATUS_FAILURE, message: PAYMENT_MESSAGE.FAILURE.ALREADY_SUBMITTED },
+        HttpStatus.CONFLICT,
+      );
+    }
+
+    if (existingPayment.paymentStatus === PaymentStatus.CONFIRMED) {
+      throw new HttpException(
+        { status: STATUS_FAILURE, message: PAYMENT_MESSAGE.FAILURE.ALREADY_PAID },
+        HttpStatus.CONFLICT,
+      );
+    }
 
     const transactionId = generateId('TRX');
 
@@ -121,7 +152,19 @@ export class PaymentService {
         data: {
           paymentStatus: PaymentStatus.REJECTED,
         },
+        include: {
+          order: {
+            include: { items: true },
+          },
+        },
       });
+
+      for (const item of paymentUpdate.order.items) {
+        await prisma.product.update({
+          where: { id: item.productId },
+          data: { stock: { increment: item.quantity } },
+        });
+      }
 
       const orderUpdate = await prisma.order.update({
         where: { id: paymentUpdate.orderId },

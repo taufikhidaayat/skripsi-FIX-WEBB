@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Seksi Kategori &amp; Produk pada Halaman Beranda</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.section-block{padding:14px 16px;border-bottom:1px solid #eee}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
+.section-h{font-size:13px;font-weight:bold}
+.section-sub{font-size:8px;color:#666;margin-top:2px}
+.view-all{font-size:9px;border:1px solid #000;padding:3px 10px;background:#fff;white-space:nowrap}
+
+.cat-scroll-wrap{display:flex;align-items:center;gap:6px}
+.cat-arrow{border:1px solid #000;background:#fff;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.cat-row{display:flex;gap:8px;flex:1;overflow:hidden}
+.cat-card-h{flex:0 0 calc((100% - 24px)/4);border:1px solid #000;background:#f5f5f5;padding:7px;display:flex;flex-direction:column;gap:5px;min-height:80px}
+.cat-card-text{font-size:9px;font-weight:bold}
+.cat-card-sub{font-size:7px;color:#666}
+.cat-card-img{flex:1;background:#ddd;border:1px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:7px;color:#666;min-height:40px;position:relative;overflow:hidden}
+.cat-card-img::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom right,transparent calc(50% - 0.5px),#bbb calc(50% - 0.5px),#bbb calc(50% + 0.5px),transparent calc(50% + 0.5px)),linear-gradient(to top right,transparent calc(50% - 0.5px),#bbb calc(50% - 0.5px),#bbb calc(50% + 0.5px),transparent calc(50% + 0.5px))}
+.cat-card-img span{position:relative;z-index:1;background:rgba(255,255,255,0.7);padding:0 3px}
+
+.prod-grid-h{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.prod-card-h{border:1px solid #000;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.prod-img-h{height:70px;background:#ddd;position:relative;border-bottom:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:7px;color:#666;overflow:hidden}
+.prod-img-h::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom right,transparent calc(50% - 0.5px),#bbb calc(50% - 0.5px),#bbb calc(50% + 0.5px),transparent calc(50% + 0.5px)),linear-gradient(to top right,transparent calc(50% - 0.5px),#bbb calc(50% - 0.5px),#bbb calc(50% + 0.5px),transparent calc(50% + 0.5px))}
+.prod-img-h span{position:relative;z-index:1;background:rgba(255,255,255,0.7);padding:1px 3px}
+.disc-b-h{position:absolute;top:3px;left:3px;background:#000;color:#fff;font-size:7px;padding:1px 4px;z-index:2}
+.cat-b-h{position:absolute;top:3px;right:3px;background:#888;color:#fff;font-size:7px;padding:1px 4px;z-index:2}
+.prod-body-h{padding:5px 6px;display:flex;flex-direction:column;gap:1px}
+.prod-brand-h{font-size:7px;color:#888;text-transform:uppercase}
+.prod-name-h{font-size:9px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-stars-h{font-size:7px;color:#000}
+.prod-old-h{font-size:7px;text-decoration:line-through;color:#888}
+.prod-new-h{font-size:9px;font-weight:bold}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Beranda — Seksi Kategori &amp; Produk</span></div>
+<div class="screen">
+
+  <!-- Header Stub (ringkas, untuk konteks halaman beranda) -->
+  <div class="header-stub">
+    <div class="h-ann">Teks Pengumuman Aktif Toko <span class="h-ann-x">&times;</span></div>
+    <div class="h-main">
+      <div class="h-logo">Logo Toko</div>
+      <div class="h-search">Cari produk...</div>
+      <div class="h-nav">
+        <span>ID / EN</span>
+        <span class="cart">[K]<span class="cart-dot"></span></span>
+        <span>[P]</span><span>[U]</span>
+      </div>
+    </div>
+    <div class="h-sub">
+      <div class="h-sub-links">
+        <span class="h-sub-link">Produk</span>
+        <span class="h-sub-link">Kategori</span>
+        <span class="h-sub-link">Brand</span>
+      </div>
+      <div class="h-sub-right">
+        <span class="h-sub-link">FAQ</span>
+        <span class="h-sub-btn">Email Dukungan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SEKSI KATEGORI
+       Carousel horizontal dengan tombol panah
+  ═══════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-head">
+      <div>
+        <div class="section-h">Belanja Berdasarkan Kategori</div>
+        <div class="section-sub">Jelajahi koleksi produk berkualitas yang dikurasi sesuai kebutuhan Anda.</div>
+      </div>
+      <div class="view-all">Lihat Semua Kategori</div>
+    </div>
+    <div class="cat-scroll-wrap">
+      <div class="cat-arrow">&lsaquo;</div>
+      <div class="cat-row">
+        <div class="cat-card-h">
+          <div>
+            <div class="cat-card-text">Galeri Maduku</div>
+            <div class="cat-card-sub">Menjaga kesehatan</div>
+          </div>
+          <div class="cat-card-img"><span>Ikon</span></div>
+        </div>
+        <div class="cat-card-h">
+          <div>
+            <div class="cat-card-text">Roti &amp; Kue</div>
+            <div class="cat-card-sub">Lezat &amp; bergizi</div>
+          </div>
+          <div class="cat-card-img"><span>Ikon</span></div>
+        </div>
+        <div class="cat-card-h">
+          <div>
+            <div class="cat-card-text">Minuman</div>
+            <div class="cat-card-sub">Minuman menyegarkan</div>
+          </div>
+          <div class="cat-card-img"><span>Ikon</span></div>
+        </div>
+        <div class="cat-card-h">
+          <div>
+            <div class="cat-card-text">Camilan</div>
+            <div class="cat-card-sub">Manjakan diri Anda</div>
+          </div>
+          <div class="cat-card-img"><span>Ikon</span></div>
+        </div>
+      </div>
+      <div class="cat-arrow">&rsaquo;</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SEKSI PRODUK REKOMENDASI
+       Grid kartu produk dengan badge diskon, nama, brand, rating, harga
+  ═══════════════════════════════════════ -->
+  <div class="section-block" style="border-bottom:none">
+    <div class="section-head">
+      <div>
+        <div class="section-h">Produk Rekomendasi</div>
+        <div class="section-sub">Jelajahi pilihan produk berkualitas terbaik khusus untuk Anda.</div>
+      </div>
+      <div class="view-all">Lihat Semua Produk</div>
+    </div>
+
+    <div class="prod-grid-h">
+
+      <div class="prod-card-h">
+        <div class="prod-img-h">
+          <div class="disc-b-h">-15%</div>
+          <div class="cat-b-h">Minuman</div>
+          <span>Gambar</span>
+        </div>
+        <div class="prod-body-h">
+          <div class="prod-brand-h">Brand A</div>
+          <div class="prod-name-h">Nama Produk 1</div>
+          <div class="prod-stars-h">&#9733;&#9733;&#9733;&#9733;&#9734; (4.2)</div>
+          <div class="prod-old-h">Rp 20.000</div>
+          <div class="prod-new-h">Rp 17.000</div>
+        </div>
+      </div>
+
+      <div class="prod-card-h">
+        <div class="prod-img-h">
+          <div class="cat-b-h">Camilan</div>
+          <span>Gambar</span>
+        </div>
+        <div class="prod-body-h">
+          <div class="prod-brand-h">Brand B</div>
+          <div class="prod-name-h">Nama Produk 2</div>
+          <div class="prod-stars-h">&#9733;&#9733;&#9733;&#9733;&#9733; (5.0)</div>
+          <div class="prod-new-h">Rp 12.000</div>
+        </div>
+      </div>
+
+      <div class="prod-card-h">
+        <div class="prod-img-h">
+          <div class="disc-b-h">-10%</div>
+          <div class="cat-b-h">Susu</div>
+          <span>Gambar</span>
+        </div>
+        <div class="prod-body-h">
+          <div class="prod-brand-h">Brand C</div>
+          <div class="prod-name-h">Nama Produk 3</div>
+          <div class="prod-stars-h">&#9733;&#9733;&#9733;&#9734;&#9734; (3.5)</div>
+          <div class="prod-old-h">Rp 35.000</div>
+          <div class="prod-new-h">Rp 31.500</div>
+        </div>
+      </div>
+
+      <div class="prod-card-h">
+        <div class="prod-img-h">
+          <div class="cat-b-h">Roti</div>
+          <span>Gambar</span>
+        </div>
+        <div class="prod-body-h">
+          <div class="prod-brand-h">Brand D</div>
+          <div class="prod-name-h">Nama Produk 4</div>
+          <div class="prod-stars-h">&#9733;&#9733;&#9733;&#9733;&#9734; (4.0)</div>
+          <div class="prod-new-h">Rp 18.000</div>
+        </div>
+      </div>
+
+      <div class="prod-card-h">
+        <div class="prod-img-h">
+          <div class="disc-b-h">-20%</div>
+          <div class="cat-b-h">Instan</div>
+          <span>Gambar</span>
+        </div>
+        <div class="prod-body-h">
+          <div class="prod-brand-h">Brand E</div>
+          <div class="prod-name-h">Nama Produk 5</div>
+          <div class="prod-stars-h">&#9733;&#9733;&#9733;&#9733;&#9733; (4.8)</div>
+          <div class="prod-old-h">Rp 5.000</div>
+          <div class="prod-new-h">Rp 4.000</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tombol Lihat Semua Produk -->
+    <div style="text-align:center;margin-top:12px">
+      <div style="display:inline-block;border:1px solid #000;background:#fff;padding:6px 22px;font-size:10px">Lihat Semua Produk</div>
+    </div>
+  </div>
+
+</div>
+</div></body>
+</html>

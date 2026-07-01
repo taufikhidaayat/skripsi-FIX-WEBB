@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
     Chart,
     LineController,
@@ -24,24 +24,49 @@ import {
     useMonthlyDistributorPayments,
     useTopDeliveryOptions,
     useAvailableYears,
+    useRevenueReport,
+    useDistributorPaymentsSummary,
 } from "@/satelite/services/statisticService";
 import ErrorComponent from "@/components/ui/feedback/Error";
 import SalesChartSkeleton from "@/components/skeletons/dashboard/SalesChartSkeleton";
 import PageHeader from "@/components/ui/layout/PageHeader";
+import InlineSelect from "@/components/ui/forms/InlineSelect";
+import { FaSyncAlt, FaFileExcel } from "react-icons/fa";
+import { GiProfit } from "react-icons/gi";
 import { useTranslations } from "next-intl";
+import ExportPreviewModal from "@/components/export/ExportPreviewModal";
+import { ExcelColumn, fetchAllPaginated } from "@/utils/excel/exportExcel";
+import { fetchDistributors } from "@/satelite/hook/distributor/useDistributors";
+import { fetchRevenueReport } from "@/satelite/hook/statistics/useRevenueReport";
+import { fetchDistributorPaymentsSummary } from "@/satelite/hook/statistics/useDistributorPaymentsSummary";
+import { fetchReturnSummary } from "@/satelite/hook/return/useReturnSummary";
+import { Distributor } from "@/types/distributor/distributor";
 
 Chart.register(
     LineController, BarController, LineElement, BarElement,
     CategoryScale, LinearScale, PointElement, Title, Tooltip, Legend
 );
 
-const ORDER_TYPE_LABELS: Record<string, string> = {
-    PICKUP: "Ambil di Tempat",
-    DELIVERY: "Pengantaran",
-};
+// Kolom export distributor — disamakan dengan halaman Distributors agar formatnya konsisten.
+const DISTRIBUTOR_EXPORT_COLUMNS: ExcelColumn<Distributor>[] = [
+    { header: "Nama Distributor", type: "text", width: 28, value: (d) => d.name },
+    { header: "Tanggal Transaksi", type: "date", width: 16, value: (d) => d.transactionDate },
+    { header: "Jumlah (Rp)", type: "number", width: 16, value: (d) => d.amount },
+    { header: "Catatan", type: "text", width: 40, value: (d) => d.note },
+];
 
-const SELECT_CLASS = "bg-white border border-orange-200 text-orange-800 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-orange-300 cursor-pointer";
-const SELECT_DISABLED_CLASS = "bg-gray-100 border border-gray-200 text-gray-400 text-sm rounded-lg px-3 py-1.5 cursor-not-allowed";
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+// Laporan keuntungan bersih: gabungan penjualan, pembayaran distributor, retur,
+// dan keuntungan bersih untuk periode terpilih. Headers di-ID agar konsisten
+// dengan modul export lain (produk/distributor/retur) yang juga hardcode ID.
+type ProfitRow = { component: string; amount: number; note: string };
+
+const PROFIT_REPORT_COLUMNS: ExcelColumn<ProfitRow>[] = [
+    { header: "Komponen", type: "text", width: 34, value: (r) => r.component },
+    { header: "Nilai (Rp)", type: "number", width: 20, value: (r) => r.amount },
+    { header: "Keterangan", type: "text", width: 48, value: (r) => r.note },
+];
 
 function createChart(
     instances: Record<string, Chart | null>,
@@ -71,6 +96,13 @@ function createChart(
                     },
                 },
             },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    // Hindari tick pecahan (0.5, 1.5, ...) untuk data berupa hitungan/jumlah
+                    ticks: { precision: 0 },
+                },
+            },
         },
     });
 }
@@ -96,18 +128,34 @@ export default function SalesChart() {
     const [ready, setReady] = useState(false);
 
     const [currentYear, setCurrentYear] = useState(0);
+    const [currentMonth, setCurrentMonth] = useState(0);
     const [distributorYear, setDistributorYear] = useState("");
     const [detailYear, setDetailYear] = useState("");
     const [detailMonth, setDetailMonth] = useState(0);
+    const [detailDate, setDetailDate] = useState("");
+
+    // ── Filter kartu ringkasan (Penjualan/Distributor/Selisih): Tahun + Bulan + Tanggal ──
+    // summaryMonth = 0 berarti "Semua Bulan"; summaryDate "" berarti tidak memilih hari spesifik
+    const [summaryYear, setSummaryYear] = useState("");
+    const [summaryMonth, setSummaryMonth] = useState(0);
+    const [summaryDate, setSummaryDate] = useState("");
+
+    // Export distributor (mengikuti periode kartu ringkasan: Tahun/Bulan/Tanggal)
+    const [isExportOpen, setIsExportOpen] = useState(false);
+    // Export laporan keuntungan bersih (penjualan − distributor − retur)
+    const [isProfitExportOpen, setIsProfitExportOpen] = useState(false);
 
     useEffect(() => {
         const now = new Date();
         const y = now.getFullYear();
         const m = now.getMonth() + 1;
         setCurrentYear(y);
+        setCurrentMonth(m);
         setDistributorYear(y.toString());
         setDetailYear(y.toString());
         setDetailMonth(m);
+        setSummaryYear(y.toString());
+        setSummaryMonth(m);
         setReady(true);
     }, []);
 
@@ -136,6 +184,7 @@ export default function SalesChart() {
 
     const handleDetailYearChange = (val: string) => {
         setDetailYear(val);
+        setDetailDate("");
         if (val === "all") setDetailMonth(0);
     };
 
@@ -152,7 +201,98 @@ export default function SalesChart() {
         isError: isErrorDP,
     } = useMonthlyDistributorPayments({ year: distributorYear }, ready);
 
-    const detailFilter = { year: detailYear, topCount: 5, month: detailMonth };
+    // ── Params periode untuk kartu ringkasan ──
+    const summaryParams = useMemo(() => {
+        if (summaryDate) return { date: summaryDate };
+        if (summaryMonth > 0) return { month: summaryMonth, year: summaryYear };
+        return { year: summaryYear };
+    }, [summaryYear, summaryMonth, summaryDate]);
+
+    // Ambil semua transaksi distributor lalu saring sesuai periode aktif (hari / bulan+tahun / tahun).
+    // Endpoint distributor belum mendukung filter tanggal, jadi penyaringan dilakukan di sisi klien —
+    // memakai komponen tanggal lokal agar sejalan dengan batas periode kartu ringkasan.
+    const fetchDistributorsForExport = useCallback(async (): Promise<Distributor[]> => {
+        const all = await fetchAllPaginated<Distributor>(fetchDistributors, {
+            sortField: "transactionDate",
+            sortOrder: "desc",
+        });
+
+        const inPeriod = all.filter((d) => {
+            if (!d.transactionDate) return false;
+            const dt = new Date(d.transactionDate);
+            if (Number.isNaN(dt.getTime())) return false;
+            if (summaryDate) {
+                const iso = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+                return iso === summaryDate;
+            }
+            if (summaryMonth > 0) {
+                return dt.getFullYear() === Number(summaryYear) && dt.getMonth() + 1 === summaryMonth;
+            }
+            return dt.getFullYear() === Number(summaryYear);
+        });
+
+        if (inPeriod.length === 0) return inPeriod;
+
+        // Baris TOTAL di akhir. Number() wajib: field uang datang sebagai string dari API.
+        const totalAmount = inPeriod.reduce((sum, d) => sum + Number(d.amount || 0), 0);
+        return [
+            ...inPeriod,
+            { id: "__total__", name: "TOTAL", transactionDate: "", amount: totalAmount, note: "" },
+        ];
+    }, [summaryDate, summaryMonth, summaryYear]);
+
+    // Laporan keuntungan bersih: ambil penjualan, pembayaran distributor, dan retur
+    // untuk periode yang sama, lalu hitung selisih & keuntungan bersih.
+    const fetchProfitReportForExport = useCallback(async (): Promise<ProfitRow[]> => {
+        // Endpoint retur memakai argumen (year, month, date) terpisah — petakan dari periode.
+        const returnArgs: [string, string | undefined, string | undefined] = summaryDate
+            ? ["", undefined, summaryDate]
+            : summaryMonth > 0
+                ? [summaryYear, String(summaryMonth), undefined]
+                : [summaryYear, undefined, undefined];
+
+        const [rev, dist, ret] = await Promise.all([
+            fetchRevenueReport(summaryParams),
+            fetchDistributorPaymentsSummary(summaryParams),
+            fetchReturnSummary(...returnArgs),
+        ]);
+
+        // Number() wajib: nilai uang dari API bisa datang sebagai string.
+        const sales = Number(rev.data.revenue.totalRevenue || 0);
+        const orders = Number(rev.data.revenue.totalOrders || 0);
+        const distAmount = Number(dist.data.distributorSummary.totalAmount || 0);
+        const distTx = Number(dist.data.distributorSummary.totalTransactions || 0);
+        const netLoss = Number(ret.data.netLoss || 0);
+        const totalReturns = Number(ret.data.totalReturns || 0);
+        const returnQty = Number(ret.data.totalQuantity || 0);
+
+        const margin = sales - distAmount;
+        const netProfit = margin - netLoss;
+
+        return [
+            { component: "Penjualan (Pesanan Selesai)", amount: sales, note: `${orders} pesanan selesai` },
+            { component: "Pembayaran Distributor", amount: distAmount, note: `${distTx} transaksi pembayaran` },
+            { component: "Selisih (Penjualan − Distributor)", amount: margin, note: "Margin kotor sebelum retur" },
+            { component: "Kerugian Retur (Bersih)", amount: netLoss, note: `${totalReturns} retur, ${returnQty} item (sudah dikurangi penggantian distributor)` },
+            { component: "KEUNTUNGAN BERSIH", amount: netProfit, note: "Penjualan − Pembayaran Distributor − Kerugian Retur" },
+        ];
+    }, [summaryParams, summaryDate, summaryMonth, summaryYear]);
+
+    const {
+        data: salesSummary,
+        isPending: isPendingSS,
+        isError: isErrorSS,
+    } = useRevenueReport(summaryParams, ready);
+
+    const {
+        data: distributorSummary,
+        isPending: isPendingDS,
+        isError: isErrorDS,
+    } = useDistributorPaymentsSummary(summaryParams, ready);
+
+    const detailFilter = detailDate
+        ? { date: detailDate, topCount: 5 }
+        : { year: detailYear, topCount: 5, month: detailMonth };
 
     const {
         data: topSellingProducts,
@@ -188,8 +328,8 @@ export default function SalesChart() {
         createChart(c, "monthly", monthlySalesRef, "line", toMonthLabels(ms, MONTH_NAMES), {
             label: t("salesIdr"),
             data: ms.map((i) => i.totalRevenue),
-            backgroundColor: "rgba(249, 115, 22, 0.2)",
-            borderColor: "rgba(249, 115, 22, 1)",
+            backgroundColor: "rgba(16, 185, 129, 0.2)",
+            borderColor: "rgba(16, 185, 129, 1)",
             tension: 0.4,
         }, t("monthlySalesChart", { label }),
             (ctx) => `${t("salesLabel")}: Rp ${ctx.raw.toLocaleString("id-ID")}`);
@@ -199,8 +339,8 @@ export default function SalesChart() {
             createChart(c, "distributor", distributorRef, "bar", toMonthLabels(dp, MONTH_NAMES), {
                 label: t("distributorIdr"),
                 data: dp.map((i) => i.totalAmount),
-                backgroundColor: "rgba(249, 115, 22, 0.6)",
-                borderColor: "rgba(249, 115, 22, 1)",
+                backgroundColor: "rgba(245, 158, 11, 0.6)",
+                borderColor: "rgba(245, 158, 11, 1)",
             }, t("monthlyDistributorChart", { label }),
                 (ctx) => {
                     const d = dp[ctx.dataIndex];
@@ -221,7 +361,7 @@ export default function SalesChart() {
         const periodLabel = isAllYearsDetail
             ? t("allYears")
             : detailMonth === 0
-                ? `${t("yearLabel").replace(":", "")} ${detailYear}`
+                ? `${detailYear}`
                 : `${MONTH_NAMES[detailMonth - 1]} ${detailYear}`;
 
         const products = topSellingProducts.data.topSellingProducts;
@@ -229,7 +369,7 @@ export default function SalesChart() {
             createChart(c, "topProducts", topProductsRef, "bar",
                 products.map((p) => p.name), {
                 label: t("salesLabel"), data: products.map((p) => p.totalSales),
-                backgroundColor: "rgba(249, 115, 22, 0.6)", borderColor: "rgba(249, 115, 22, 1)",
+                backgroundColor: "rgba(139, 92, 246, 0.6)", borderColor: "rgba(139, 92, 246, 1)",
             }, t("bestSellingChart", { label: periodLabel }),
                 (ctx) => {
                     const p = products[ctx.dataIndex];
@@ -242,7 +382,7 @@ export default function SalesChart() {
             createChart(c, "topCategories", topCategoriesRef, "bar",
                 categories.map((cat) => cat.category), {
                 label: t("salesLabel"), data: categories.map((cat) => cat.totalSales),
-                backgroundColor: "rgba(234, 88, 12, 0.6)", borderColor: "rgba(234, 88, 12, 1)",
+                backgroundColor: "rgba(6, 182, 212, 0.6)", borderColor: "rgba(6, 182, 212, 1)",
             }, t("bestCategoryChart", { label: periodLabel }),
                 (ctx) => `Revenue: Rp ${categories[ctx.dataIndex].totalRevenue.toLocaleString("id-ID")}`);
         } else if (c.topCategories) { c.topCategories.destroy(); c.topCategories = null; }
@@ -250,9 +390,9 @@ export default function SalesChart() {
         const payments = topPaymentMethods.data.topPaymentMethods;
         if (payments.length > 0) {
             createChart(c, "topPayments", topPaymentsRef, "bar",
-                payments.map((p) => p.paymentMethod), {
+                payments.map((p) => p.paymentMethod === "BANK_TRANSFER" ? t("bankTransfer") : p.paymentMethod), {
                 label: t("transactions"), data: payments.map((p) => p.totalTransactions),
-                backgroundColor: "rgba(251, 146, 60, 0.6)", borderColor: "rgba(251, 146, 60, 1)",
+                backgroundColor: "rgba(244, 63, 94, 0.6)", borderColor: "rgba(244, 63, 94, 1)",
             }, t("paymentMethodChart", { label: periodLabel }),
                 (ctx) => `Revenue: Rp ${payments[ctx.dataIndex].totalRevenue.toLocaleString("id-ID")}`);
         } else if (c.topPayments) { c.topPayments.destroy(); c.topPayments = null; }
@@ -260,10 +400,10 @@ export default function SalesChart() {
         const delivery = topDeliveryOptions.data.topDeliveryOptions;
         if (delivery.length > 0) {
             createChart(c, "topDelivery", topDeliveryRef, "bar",
-                delivery.map((d) => ORDER_TYPE_LABELS[d.orderType] || d.orderType), {
+                delivery.map((d) => d.orderType === "PICKUP" ? t("pickup") : d.orderType === "DELIVERY" ? t("delivery") : d.orderType), {
                 label: t("transactions"), data: delivery.map((d) => d.totalTransactions),
-                backgroundColor: ["rgba(249, 115, 22, 0.6)", "rgba(234, 88, 12, 0.6)"],
-                borderColor: ["rgba(249, 115, 22, 1)", "rgba(234, 88, 12, 1)"],
+                backgroundColor: "rgba(59, 130, 246, 0.6)",
+                borderColor: "rgba(59, 130, 246, 1)",
             }, t("deliveryChart", { label: periodLabel }),
                 (ctx) => `Revenue: Rp ${delivery[ctx.dataIndex].totalRevenue.toLocaleString("id-ID")}`);
         } else if (c.topDelivery) { c.topDelivery.destroy(); c.topDelivery = null; }
@@ -278,21 +418,33 @@ export default function SalesChart() {
     // ── Render ──
     if (!ready) return <SalesChartSkeleton />;
 
-    const isDistributorLoading = isPendingMS || isPendingDP;
-    const isDistributorError = isErrorMS || isErrorDP;
+    // Kartu ringkasan → mengikuti mode periode
+    const isSummaryLoading = isPendingSS || isPendingDS;
+    const isSummaryError = isErrorSS || isErrorDS;
+    // Grafik → mengikuti selector tahun grafik sendiri
+    const isChartLoading = isPendingMS || isPendingDP;
+    const isChartError = isErrorMS || isErrorDP;
     const isDetailLoading = isPendingTSP || isPendingTC || isPendingTPM || isPendingTDO;
     const isDetailError = isErrorTSP || isErrorTC || isErrorTPM || isErrorTDO;
 
-    const totalSales = monthlySales?.data?.monthlySales?.reduce((s, i) => s + i.totalRevenue, 0) || 0;
-    const totalDistAmount = distributorPayments?.data?.monthlyDistributorPayments?.reduce((s, i) => s + i.totalAmount, 0) || 0;
-    const totalDistTx = distributorPayments?.data?.monthlyDistributorPayments?.reduce((s, i) => s + i.totalTransactions, 0) || 0;
+    const totalSales = salesSummary?.data?.revenue?.totalRevenue || 0;
+    const totalDistAmount = distributorSummary?.data?.distributorSummary?.totalAmount || 0;
+    const totalDistTx = distributorSummary?.data?.distributorSummary?.totalTransactions || 0;
 
-    const distYearLabel = distributorYear === "all" ? t("allYears") : `${t("yearLabel").replace(":", "")} ${distributorYear}`;
-    const detailPeriodLabel = isAllYearsDetail
-        ? t("allYears")
-        : detailMonth === 0
-            ? `${t("allMonths")} ${detailYear}`
-            : `${MONTH_NAMES[detailMonth - 1]} ${detailYear}`;
+    const summaryPeriodLabel = summaryDate
+        ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${summaryDate}T00:00:00`))
+        : summaryMonth > 0
+            ? `${MONTH_NAMES[summaryMonth - 1]} ${summaryYear}`
+            : `${summaryYear}`;
+
+    const distYearLabel = distributorYear === "all" ? t("allYears") : `${distributorYear}`;
+    const detailPeriodLabel = detailDate
+        ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${detailDate}T00:00:00`))
+        : isAllYearsDetail
+            ? t("allYears")
+            : detailMonth === 0
+                ? `${t("allMonths")} ${detailYear}`
+                : `${MONTH_NAMES[detailMonth - 1]} ${detailYear}`;
 
     const hasProducts = (topSellingProducts?.data?.topSellingProducts?.length || 0) > 0;
     const hasCategories = (topCategories?.data?.topCategories?.length || 0) > 0;
@@ -307,6 +459,26 @@ export default function SalesChart() {
                     title={t("salesSummary")}
                     subtitle={t("salesSummarySubtitle")}
                     className="mb-0 mx-2"
+                    actionElement={
+                        <div className="flex items-center gap-3 flex-wrap">
+                            <button
+                                type="button"
+                                onClick={() => setIsProfitExportOpen(true)}
+                                className="group inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-base font-medium text-white shadow-sm transition-all duration-200 hover:bg-emerald-700"
+                            >
+                                <GiProfit className="text-lg text-white/90 transition-colors group-hover:text-white" />
+                                <span>{t("exportProfit")}</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setIsExportOpen(true)}
+                                className="group inline-flex items-center gap-2 rounded-lg border border-emerald-300 bg-white px-5 py-3 text-base font-medium text-emerald-700 transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-50"
+                            >
+                                <FaFileExcel className="text-emerald-500 transition-colors group-hover:text-emerald-600" />
+                                <span>{t("exportDistributor")}</span>
+                            </button>
+                        </div>
+                    }
                 />
 
                 {/* ═══════════════════════════════════════════ */}
@@ -314,50 +486,123 @@ export default function SalesChart() {
                 {/* ═══════════════════════════════════════════ */}
                 <div className="flex items-center justify-between mx-2 flex-wrap gap-3">
                     <h2 className="text-lg font-bold text-gray-800">{t("salesAndDistributor")}</h2>
-                    <div className="flex items-center gap-2">
-                        <label className="text-sm text-orange-600 font-medium">{t("yearLabel")}</label>
-                        <select value={distributorYear} onChange={(e) => setDistributorYear(e.target.value)} className={SELECT_CLASS}>
-                            <option value="all">{t("allYears")}</option>
-                            {yearOptions.map((y) => <option key={y} value={String(y)}>{y}</option>)}
-                        </select>
+                    <div className="flex items-center gap-3 flex-wrap">
+                        <div className="flex items-center gap-2">
+                            <label className="text-sm text-orange-600 font-medium">{t("yearLabel")}</label>
+                            <InlineSelect
+                                value={summaryYear}
+                                onChange={(v) => { setSummaryYear(v); setSummaryDate(""); }}
+                                accent="orange"
+                                allValue={currentYear ? String(currentYear) : undefined}
+                                options={yearOptions.map((y) => ({ value: String(y), label: String(y) }))}
+                            />
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <label className="text-sm text-orange-600 font-medium">{t("monthLabel")}</label>
+                            <InlineSelect
+                                value={summaryMonth}
+                                onChange={(v) => { setSummaryMonth(Number(v)); setSummaryDate(""); }}
+                                accent="orange"
+                                allValue={currentMonth ? String(currentMonth) : undefined}
+                                options={[
+                                    { value: 0, label: t("allMonths") },
+                                    ...MONTH_NAMES.map((name, i) => ({ value: i + 1, label: name })),
+                                ]}
+                            />
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <label className="text-sm text-orange-600 font-medium">{t("dayLabel")}</label>
+                            <input
+                                type="date"
+                                value={summaryDate}
+                                onChange={(e) => {
+                                    const v = e.target.value;
+                                    setSummaryDate(v);
+                                    // Saat pakai date picker, kembalikan Tahun & Bulan ke default (netral)
+                                    if (v) {
+                                        setSummaryYear(String(currentYear));
+                                        setSummaryMonth(currentMonth);
+                                    }
+                                }}
+                                className={`px-3 py-2 border rounded-lg text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400 ${summaryDate ? "border-orange-400 bg-orange-50 text-orange-700" : "border-gray-300 bg-white"}`}
+                            />
+                        </div>
+                        {(!!summaryDate || String(summaryYear) !== String(currentYear) || summaryMonth !== currentMonth) && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setSummaryDate("");
+                                    setSummaryYear(String(currentYear));
+                                    setSummaryMonth(currentMonth);
+                                }}
+                                title={t("resetDate")}
+                                aria-label={t("resetDate")}
+                                className="flex items-center justify-center w-8 h-8 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 hover:text-emerald-700 transition"
+                            >
+                                <FaSyncAlt size={13} />
+                            </button>
+                        )}
                     </div>
                 </div>
 
-                {isDistributorError ? (
+                {/* Kartu ringkasan → mengikuti mode periode */}
+                {isSummaryError ? (
                     <ErrorComponent />
-                ) : isDistributorLoading ? (
+                ) : isSummaryLoading ? (
                     <LoadingSpinner />
                 ) : (
-                    <>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mx-2">
-                            <div className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-xl p-5">
-                                <p className="text-xs text-orange-600 uppercase tracking-wide font-semibold">{t("salesLabel")} {distYearLabel}</p>
-                                <p className="text-2xl font-bold text-orange-800 mt-1">Rp {totalSales.toLocaleString("id-ID")}</p>
-                                <p className="text-xs text-orange-500 mt-1">{t("fromCompletedOrders")}</p>
-                            </div>
-                            <div className="bg-gradient-to-br from-orange-50 to-amber-100 border border-amber-200 rounded-xl p-5">
-                                <p className="text-xs text-amber-600 uppercase tracking-wide font-semibold">{t("distributorPayments")} {distYearLabel}</p>
-                                <p className="text-2xl font-bold text-amber-800 mt-1">Rp {totalDistAmount.toLocaleString("id-ID")}</p>
-                                <p className="text-xs text-amber-500 mt-1">{totalDistTx} {t("transactions")}</p>
-                            </div>
-                            <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 rounded-xl p-5">
-                                <p className="text-xs text-emerald-600 uppercase tracking-wide font-semibold">{t("difference")} ({t("differenceDesc")})</p>
-                                <p className="text-2xl font-bold text-emerald-800 mt-1">Rp {(totalSales - totalDistAmount).toLocaleString("id-ID")}</p>
-                                <p className="text-xs text-emerald-500 mt-1">{t("estimatedMargin")}</p>
-                            </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mx-2">
+                        <div className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-xl p-5">
+                            <p className="text-xs text-orange-600 uppercase tracking-wide font-semibold">{t("salesLabel")} {summaryPeriodLabel}</p>
+                            <p className="text-2xl font-bold text-orange-800 mt-1">Rp {totalSales.toLocaleString("id-ID")}</p>
+                            <p className="text-xs text-orange-500 mt-1">{t("fromCompletedOrders")}</p>
                         </div>
+                        <div className="bg-gradient-to-br from-orange-50 to-amber-100 border border-amber-200 rounded-xl p-5">
+                            <p className="text-xs text-amber-600 uppercase tracking-wide font-semibold">{t("distributorPayments")} {summaryPeriodLabel}</p>
+                            <p className="text-2xl font-bold text-amber-800 mt-1">Rp {totalDistAmount.toLocaleString("id-ID")}</p>
+                            <p className="text-xs text-amber-500 mt-1">{totalDistTx} {t("transactions")}</p>
+                        </div>
+                        <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 rounded-xl p-5">
+                            <p className="text-xs text-emerald-600 uppercase tracking-wide font-semibold">{t("difference")} ({t("differenceDesc")})</p>
+                            <p className="text-2xl font-bold text-emerald-800 mt-1">Rp {(totalSales - totalDistAmount).toLocaleString("id-ID")}</p>
+                            <p className="text-xs text-emerald-500 mt-1">{t("estimatedMargin")}</p>
+                        </div>
+                    </div>
+                )}
 
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-                                <h2 className="text-base font-semibold text-gray-800 mb-3">{t("monthlySalesChart", { label: distYearLabel })}</h2>
-                                <div className="w-full h-[400px]"><canvas ref={monthlySalesRef} /></div>
-                            </div>
-                            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-                                <h2 className="text-base font-semibold text-gray-800 mb-3">{t("monthlyDistributorChart", { label: distYearLabel })}</h2>
-                                <div className="w-full h-[400px]"><canvas ref={distributorRef} /></div>
-                            </div>
+                {/* Grafik bulanan → selector tahun sendiri */}
+                <div className="flex items-center justify-between mx-2 flex-wrap gap-3">
+                    <h3 className="text-base font-semibold text-gray-700">{t("monthlySales")} &amp; {t("monthlyDistributorPayments")}</h3>
+                    <div className="flex items-center gap-2">
+                        <label className="text-sm text-orange-600 font-medium">{t("chartYearLabel")}</label>
+                        <InlineSelect
+                            value={distributorYear}
+                            onChange={setDistributorYear}
+                            accent="orange"
+                            allValue={currentYear ? String(currentYear) : undefined}
+                            options={[
+                                { value: "all", label: t("allYears") },
+                                ...yearOptions.map((y) => ({ value: String(y), label: String(y) })),
+                            ]}
+                        />
+                    </div>
+                </div>
+
+                {isChartError ? (
+                    <ErrorComponent />
+                ) : isChartLoading ? (
+                    <LoadingSpinner />
+                ) : (
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                            <h2 className="text-base font-semibold text-gray-800 mb-3">{t("monthlySalesChart", { label: distYearLabel })}</h2>
+                            <div className="w-full h-[400px]"><canvas ref={monthlySalesRef} /></div>
                         </div>
-                    </>
+                        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                            <h2 className="text-base font-semibold text-gray-800 mb-3">{t("monthlyDistributorChart", { label: distYearLabel })}</h2>
+                            <div className="w-full h-[400px]"><canvas ref={distributorRef} /></div>
+                        </div>
+                    </div>
                 )}
 
                 {/* ═══════════════════════════════════════════ */}
@@ -366,27 +611,67 @@ export default function SalesChart() {
                 <div className="border-t border-gray-200 pt-6 mt-2" />
 
                 <div className="flex items-center justify-between mx-2 flex-wrap gap-3">
-                    <h2 className="text-lg font-bold text-gray-800">{t("detailedStatistics")} — {detailPeriodLabel}</h2>
+                    <h2 className="text-lg font-bold text-gray-800">{t("detailedStatistics")} ({detailPeriodLabel})</h2>
                     <div className="flex items-center gap-3 flex-wrap">
                         <div className="flex items-center gap-2">
                             <label className="text-sm text-orange-600 font-medium">{t("yearLabel")}</label>
-                            <select value={detailYear} onChange={(e) => handleDetailYearChange(e.target.value)} className={SELECT_CLASS}>
-                                <option value="all">{t("allYears")}</option>
-                                {yearOptions.map((y) => <option key={y} value={String(y)}>{y}</option>)}
-                            </select>
+                            <InlineSelect
+                                value={detailYear}
+                                onChange={handleDetailYearChange}
+                                accent="orange"
+                                allValue={currentYear ? String(currentYear) : undefined}
+                                options={[
+                                    { value: "all", label: t("allYears") },
+                                    ...yearOptions.map((y) => ({ value: String(y), label: String(y) })),
+                                ]}
+                            />
                         </div>
                         <div className="flex items-center gap-2">
                             <label className={`text-sm font-medium ${isAllYearsDetail ? "text-gray-400" : "text-orange-600"}`}>{t("monthLabel")}</label>
-                            <select
+                            <InlineSelect
                                 value={detailMonth}
-                                onChange={(e) => setDetailMonth(Number(e.target.value))}
+                                onChange={(v) => { setDetailMonth(Number(v)); setDetailDate(""); }}
+                                accent="orange"
                                 disabled={isAllYearsDetail}
-                                className={isAllYearsDetail ? SELECT_DISABLED_CLASS : SELECT_CLASS}
-                            >
-                                <option value={0}>{t("allMonths")}</option>
-                                {MONTH_NAMES.map((name, i) => <option key={i} value={i + 1}>{name}</option>)}
-                            </select>
+                                allValue={String(new Date().getMonth() + 1)}
+                                options={[
+                                    { value: 0, label: t("allMonths") },
+                                    ...MONTH_NAMES.map((name, i) => ({ value: i + 1, label: name })),
+                                ]}
+                            />
                         </div>
+                        <div className="flex items-center gap-2">
+                            <label className="text-sm text-orange-600 font-medium">{t("dayLabel")}</label>
+                            <input
+                                type="date"
+                                value={detailDate}
+                                onChange={(e) => {
+                                    const v = e.target.value;
+                                    setDetailDate(v);
+                                    // Saat pakai date picker, kembalikan Tahun & Bulan ke default (netral)
+                                    if (v) {
+                                        setDetailYear(String(currentYear));
+                                        setDetailMonth(currentMonth);
+                                    }
+                                }}
+                                className={`px-3 py-2 border rounded-lg text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400 ${detailDate ? "border-orange-400 bg-orange-50 text-orange-700" : "border-gray-300 bg-white"}`}
+                            />
+                        </div>
+                        {(!!detailDate || detailYear !== String(currentYear) || detailMonth !== currentMonth) && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setDetailDate("");
+                                    setDetailYear(String(currentYear));
+                                    setDetailMonth(currentMonth);
+                                }}
+                                title={t("resetDate")}
+                                aria-label={t("resetDate")}
+                                className="flex items-center justify-center w-8 h-8 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 hover:text-emerald-700 transition"
+                            >
+                                <FaSyncAlt size={13} />
+                            </button>
+                        )}
                     </div>
                 </div>
 
@@ -441,6 +726,28 @@ export default function SalesChart() {
                     </>
                 )}
             </div>
+
+            <ExportPreviewModal<Distributor>
+                isOpen={isExportOpen}
+                onClose={() => setIsExportOpen(false)}
+                entity={t("distributorEntity")}
+                columns={DISTRIBUTOR_EXPORT_COLUMNS}
+                fetchAll={fetchDistributorsForExport}
+                fileNamePrefix="distributor"
+                sheetName="Distributor"
+                searchTerm={summaryPeriodLabel}
+            />
+
+            <ExportPreviewModal<ProfitRow>
+                isOpen={isProfitExportOpen}
+                onClose={() => setIsProfitExportOpen(false)}
+                entity={t("profitEntity")}
+                columns={PROFIT_REPORT_COLUMNS}
+                fetchAll={fetchProfitReportForExport}
+                fileNamePrefix="laporan-keuntungan"
+                sheetName="Keuntungan"
+                searchTerm={summaryPeriodLabel}
+            />
         </div>
     );
 }

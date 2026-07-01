@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Pengaturan Toko CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Pengaturan Toko — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai komponen Sidebar.tsx — 5 grup menu, halaman ini diakses via URL /store-settings, tidak ada di sidebar) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">E-Commerce</div>
+      <div class="sidebar-menu">
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Main Menu</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Product Management</div>
+        <div class="sidebar-item">Brand</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Orders</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Pengeluaran</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">User Management</div>
+        <div class="sidebar-item">Pengguna</div>
+      </div>
+      <div style="padding:7px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888">Admin</div>
+        </div>
+        <div style="border:1px solid #aaa;padding:3px 5px;font-size:8px">⎋</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Pengaturan Toko</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <div class="cms-ph">
+          <div>
+            <div class="cms-page-title">Pengaturan Toko</div>
+            <div style="font-size:8px;color:#666;margin-top:2px">Konfigurasi informasi toko dan pengaturan pengiriman.</div>
+          </div>
+        </div>
+
+        <!-- Layout 2 kolom: Form + Ringkasan -->
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:12px">
+
+          <!-- KIRI: FORM PENGATURAN -->
+          <div style="display:flex;flex-direction:column;gap:10px">
+
+            <!-- Section: Informasi Toko -->
+            <div style="border:1.5px solid #000;background:#fff;padding:10px">
+              <div style="font-size:10px;font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:8px">Informasi Toko</div>
+              <div class="form-group">
+                <div class="form-label">Nama Toko <span style="color:#888">*</span></div>
+                <div class="form-input">Masukkan nama toko</div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Alamat Toko</div>
+                <div class="form-textarea" style="min-height:50px">Masukkan alamat toko</div>
+              </div>
+            </div>
+
+            <!-- Section: Lokasi Toko -->
+            <div style="border:1.5px solid #000;background:#fff;padding:10px">
+              <div style="font-size:10px;font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:8px">Lokasi Toko</div>
+              <!-- Map Placeholder -->
+              <div class="img-ph" style="width:100%;height:140px;margin-bottom:8px">
+                <span>Peta Google Maps (Map Picker)</span>
+              </div>
+              <div style="font-size:7px;color:#666;margin-bottom:6px">Klik pada peta untuk menentukan lokasi toko Anda.</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="form-group">
+                  <div class="form-label">Latitude</div>
+                  <div class="form-input" style="background:#f5f5f5;color:#666">Otomatis terisi dari Google Maps</div>
+                </div>
+                <div class="form-group">
+                  <div class="form-label">Longitude</div>
+                  <div class="form-input" style="background:#f5f5f5;color:#666">Otomatis terisi dari Google Maps</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section: Pengaturan Pengiriman -->
+            <div style="border:1.5px solid #000;background:#fff;padding:10px">
+              <div style="font-size:10px;font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:8px">Pengaturan Pengiriman</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="form-group">
+                  <div class="form-label">Radius Pengiriman Maks (km)</div>
+                  <div class="form-input">5</div>
+                  <div style="font-size:7px;color:#888;margin-top:2px">Jarak Euclidean maks dari toko untuk pengiriman</div>
+                </div>
+                <div class="form-group">
+                  <div class="form-label">Min Pembelian (Rp)</div>
+                  <div class="form-input">500000</div>
+                  <div style="font-size:7px;color:#888;margin-top:2px">Saat ini: Rp 500.000</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section: Diskon Pembelian Pertama -->
+            <div style="border:1.5px solid #000;background:#fff;padding:10px">
+              <div style="font-size:10px;font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:8px">Diskon Pembelian Pertama</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+                <div>
+                  <div style="font-size:8px;font-weight:bold">Aktifkan Diskon Pembelian Pertama</div>
+                  <div style="font-size:7px;color:#888;margin-top:2px">Berikan diskon kepada pelanggan pada pesanan pertama mereka</div>
+                </div>
+                <div style="width:24px;height:12px;background:#000;border-radius:6px;position:relative;flex-shrink:0">
+                  <div style="position:absolute;right:1px;top:1px;width:10px;height:10px;background:#fff;border-radius:50%"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Persentase Diskon</div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <div class="form-input" style="width:60px">5</div>
+                  <span style="font-size:9px;font-weight:bold">%</span>
+                </div>
+                <div style="font-size:7px;color:#888;margin-top:2px">Rekomendasi: 5-10% untuk pelanggan baru</div>
+              </div>
+            </div>
+
+            <!-- Tombol Simpan -->
+            <div style="display:flex;justify-content:flex-end">
+              <div class="btn-primary btn-sm">Simpan Pengaturan</div>
+            </div>
+
+          </div>
+
+          <!-- KANAN: RINGKASAN PENGATURAN SAAT INI -->
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="border:1.5px solid #000;background:#fff;overflow:hidden">
+              <div style="background:#000;color:#fff;padding:6px 10px;font-size:9px;font-weight:bold">PENGATURAN SAAT INI</div>
+              <div style="padding:10px;display:flex;flex-direction:column;gap:8px">
+                <div>
+                  <div style="font-size:7px;color:#888;font-weight:bold">NAMA TOKO</div>
+                  <div style="font-size:9px;font-weight:bold;margin-top:2px">Toko Sembako Berkah</div>
+                </div>
+                <div>
+                  <div style="font-size:7px;color:#888;font-weight:bold">ALAMAT</div>
+                  <div style="font-size:8px;margin-top:2px">Jl. Kaliurang KM 5, Yogyakarta</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                  <div>
+                    <div style="font-size:7px;color:#888;font-weight:bold">LATITUDE</div>
+                    <div style="font-size:8px;font-family:monospace">-7.7689</div>
+                  </div>
+                  <div>
+                    <div style="font-size:7px;color:#888;font-weight:bold">LONGITUDE</div>
+                    <div style="font-size:8px;font-family:monospace">110.3784</div>
+                  </div>
+                </div>
+                <div style="border-top:1px solid #ccc;padding-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                  <div>
+                    <div style="font-size:7px;color:#888;font-weight:bold">RADIUS</div>
+                    <div style="font-size:9px;font-weight:bold;margin-top:2px">5 km</div>
+                  </div>
+                  <div>
+                    <div style="font-size:7px;color:#888;font-weight:bold">MIN. PESANAN</div>
+                    <div style="font-size:9px;font-weight:bold;margin-top:2px">Rp 500.000</div>
+                  </div>
+                </div>
+                <div style="border-top:1px solid #ccc;padding-top:6px">
+                  <div style="font-size:7px;color:#888;font-weight:bold">DISKON PEMBELIAN PERTAMA</div>
+                  <div style="font-size:9px;font-weight:bold;margin-top:2px">5%</div>
+                </div>
+                <div style="border-top:1px solid #ccc;padding-top:6px">
+                  <div style="font-size:7px;color:#888;font-weight:bold;margin-bottom:4px">PRATINJAU LOKASI</div>
+                  <div class="img-ph" style="width:100%;height:90px"><span>Mini Map Preview</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifikasi Setelah Disimpan -->
+            <div style="border:1.5px solid #000;background:#fff;overflow:hidden">
+              <div style="background:#000;color:#fff;padding:6px 10px;font-size:9px;font-weight:bold">PENGATURAN BERHASIL DISIMPAN</div>
+              <div style="padding:10px;display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;justify-content:space-between;font-size:8px">
+                  <span style="color:#888">Store Name</span>
+                  <span style="font-weight:bold">Toko Sembako Berkah</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:8px">
+                  <span style="color:#888">Store Address</span>
+                  <span style="font-weight:bold">Jl. Kaliurang KM 5</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:8px">
+                  <span style="color:#888">Max Delivery Radius</span>
+                  <span style="font-weight:bold">5 km</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:8px">
+                  <span style="color:#888">Min Purchase Delivery</span>
+                  <span style="font-weight:bold">Rp 500.000</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:8px">
+                  <span style="color:#888">First Purchase Discount</span>
+                  <span style="font-weight:bold">5%</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

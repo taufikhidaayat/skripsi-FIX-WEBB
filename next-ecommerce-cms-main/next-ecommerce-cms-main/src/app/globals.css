@@ -7,13 +7,6 @@
   --foreground: #171717;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   color: var(--foreground);
   background: var(--background);
@@ -53,4 +46,259 @@ body {
 /* Scrollbar Animations */
 *::-webkit-scrollbar-thumb {
   transition: background-color 0.3s ease, width 0.3s ease; /* Smooth animation */
+}
+
+/* ===== Modern Toast — Card + thick bottom progress bar ===== */
+.Toastify__toast-container {
+  --toastify-toast-width: 380px !important;
+  padding: 16px !important;
+  width: auto !important;
+}
+
+.Toastify__toast {
+  width: 380px !important;
+  border-radius: 14px !important;
+  padding: 14px 16px 18px 16px !important;
+  margin-bottom: 14px !important;
+  min-height: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #f1f5f9 !important;
+  box-shadow:
+    0 8px 24px -8px rgba(15, 23, 42, 0.12),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06) !important;
+  font-family: inherit !important;
+  overflow: hidden !important;
+  align-items: center !important;
+  gap: 12px !important;
+  position: relative !important;
+  padding-right: 58px !important;
+}
+
+.Toastify__toast-body {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.01em !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.Toastify__toast-body > .Toastify__toast-icon {
+  flex: 0 0 36px !important;
+}
+
+.Toastify__toast-body,
+.Toastify__toast-body * {
+  white-space: nowrap !important;
+}
+
+.Toastify__toast-body > div:not(.Toastify__toast-icon) {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Icon — outer light pastel rounded square */
+.Toastify__toast-icon {
+  width: 36px !important;
+  height: 36px !important;
+  margin-right: 14px !important;
+  margin-inline-end: 14px !important;
+  margin-left: 2px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+}
+
+.Toastify__toast-icon svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
+
+/* Success — CMS green */
+.Toastify__toast--success .Toastify__toast-icon {
+  background: rgba(7, 188, 12, 0.15) !important;
+}
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #07bc0c !important;
+}
+.Toastify__progress-bar--success {
+  background: #07bc0c !important;
+}
+
+/* Error */
+.Toastify__toast--error .Toastify__toast-icon {
+  background: rgba(239, 68, 68, 0.15) !important;
+}
+.Toastify__toast--error .Toastify__toast-icon svg {
+  fill: #dc2626 !important;
+}
+.Toastify__progress-bar--error {
+  background: #ef4444 !important;
+}
+
+/* Warning */
+.Toastify__toast--warning .Toastify__toast-icon {
+  background: rgba(245, 158, 11, 0.18) !important;
+}
+.Toastify__toast--warning .Toastify__toast-icon svg {
+  fill: #d97706 !important;
+}
+.Toastify__progress-bar--warning {
+  background: #f59e0b !important;
+}
+
+/* Info */
+.Toastify__toast--info .Toastify__toast-icon {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+.Toastify__toast--info .Toastify__toast-icon svg {
+  fill: #2563eb !important;
+}
+.Toastify__progress-bar--info {
+  background: #3b82f6 !important;
+}
+
+/* Thick bottom progress bar */
+.Toastify__progress-bar {
+  height: 5px !important;
+  opacity: 1 !important;
+  border-radius: 0 0 14px 14px !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+}
+
+/* Close button — modern, vertically centered */
+.Toastify__close-button,
+.Toastify__close-button--light,
+.Toastify__close-button--colored {
+  position: absolute !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  margin: 0 !important;
+  align-self: auto !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: none !important;
+}
+.Toastify__close-button:hover {
+  color: #dc2626 !important;
+  background: #fef2f2 !important;
+  transform: translateY(-50%) scale(1.08) !important;
+}
+.Toastify__close-button:active {
+  transform: translateY(-50%) scale(0.94) !important;
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+.Toastify__close-button > svg {
+  width: 16px !important;
+  height: 16px !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.Toastify__close-button:hover > svg {
+  transform: rotate(90deg) !important;
+}
+
+/* Vertical separator line before close button */
+.Toastify__toast::after {
+  content: '' !important;
+  position: absolute !important;
+  right: 46px !important;
+  top: 12px !important;
+  bottom: 14px !important;
+  width: 1px !important;
+  background: #e5e7eb !important;
+  pointer-events: none !important;
+}
+
+/* Smooth animation */
+.Toastify__bounce-enter--top-right,
+.Toastify__bounce-enter--bottom-right,
+.Toastify__bounce-enter--top-center {
+  animation-duration: 0.4s !important;
+  animation-timing-function: cubic-bezier(0.21, 1.02, 0.73, 1) !important;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .Toastify__toast-container {
+    padding: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .Toastify__toast {
+    width: 100% !important;
+    border-radius: 12px !important;
+    padding: 12px 14px 16px 14px !important;
+    padding-right: 58px !important;
+  }
+  .Toastify__progress-bar {
+    border-radius: 0 0 12px 12px !important;
+  }
+  .Toastify__toast-body {
+    font-size: 13.5px !important;
+  }
+}
+
+/* ===== Login analytics widget — smooth motion ===== */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-floatY {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+@keyframes barWave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.5); }
+}
+.animate-barwave {
+  transform-origin: bottom;
+  animation: barWave 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floatY,
+  .animate-barwave {
+    animation: none;
+  }
+}
+
+/* ===== CMS auth inputs — keep emerald text even on browser autofill ===== */
+.cms-auth-input:-webkit-autofill,
+.cms-auth-input:-webkit-autofill:hover,
+.cms-auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #047857; /* emerald-700 */
+  caret-color: #047857;
+  transition: background-color 9999s ease-in-out 0s; /* mask the blue autofill bg */
 }

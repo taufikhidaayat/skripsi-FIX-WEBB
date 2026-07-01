@@ -36,16 +36,8 @@ export default function Summary({
                         </div>
                     </div>
                     <div className="flex justify-between">
-                        <span className="font-medium">{t("deliveryFee")}</span>
-                        <span>{formatCurrency(0)}</span>
-                    </div>
-                    <div className="flex justify-between">
                         <span className="font-medium">{t("discountLabel")}</span>
                         <span className={initialTotal && initialTotal > actualTotal && initialTotal != 0 ? "text-red-500" : ""}>{initialTotal && initialTotal > actualTotal && initialTotal != 0 ? `- ${formatCurrency(initialTotal - actualTotal)}` : formatCurrency(0)}</span>
-                    </div>
-                    <div className="flex justify-between">
-                        <span className="font-medium">{t("taxLabel")}</span>
-                        <span>{formatCurrency(0)}</span>
                     </div>
                 </div>
 

@@ -1,7 +1,10 @@
+import React from "react";
 import { Gender } from "@/enum/gender";
 import { Language } from "@/enum/language";
 import { SectionDivider } from "../ui/layout/SectionDivider";
 import Button from "../ui/button/Button";
+import FormField from "../ui/forms/FormField";
+import FormSelect from "../ui/forms/FormSelect";
 
 type PersonalSectionProps = {
     userEmail?: string;
@@ -27,125 +30,121 @@ export default function PersonalSection({
     isPendingUpdateUser = false,
     isFormChanged = false,
 }: PersonalSectionProps) {
+    // FormField mengirim event tanpa "name"; bungkus agar handleChange (yang
+    // membaca e.target.name) tetap bekerja.
+    const setField =
+        (name: string) =>
+        (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+            handleChange({
+                target: { name, value: e.target.value },
+            } as React.ChangeEvent<HTMLInputElement>);
+
     return (
-        <form
-            onSubmit={handleSubmit}
-            className="w-full space-y-8"
-        >
-            <div className="overflow-y-auto max-h-[calc(100vh-400px)]">
-
-                <div className="px-4">
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+            <div className="flex-1 space-y-6 overflow-y-auto px-4 py-6 sm:px-6">
+                <div>
                     <SectionDivider label="General Settings" />
-
-                    <div className="space-y-2 my-6">
-                        <label className="block text-sm font-bold text-blue-700">Language Preference</label>
-                        <select
-                            name="languagePreference"
+                    <div className="mt-6">
+                        <FormSelect
+                            label="Language Preference"
+                            id="languagePreference"
                             value={formData.languagePreference}
                             onChange={handleChange}
-                            className="w-full h-[44px] rounded-lg border border-blue-200 px-4 text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                        >
-                            <option value={Language.ID}>Bahasa Indonesia</option>
-                            <option value={Language.EN}>English</option>
-                            <option value={Language.JP}>日本語</option>
-                            <option value={Language.AR}>العربية</option>
-                        </select>
+                            options={[
+                                { value: Language.ID, label: "Bahasa Indonesia" },
+                                { value: Language.EN, label: "English" },
+                                { value: Language.JV, label: "Basa Jawa" },
+                            ]}
+                        />
                     </div>
+                </div>
 
+                <div>
                     <SectionDivider label="Personal Details" />
+                    <div className="mt-6 space-y-5">
+                        <FormField
+                            label="Full Name"
+                            id="name"
+                            value={formData.name}
+                            onChange={setField("name")}
+                            placeholder="Enter your name"
+                        />
 
-                    <div className="space-y-6 mt-6">
-                        {/* Full Name */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-blue-700">Full Name</label>
-                            <input
-                                type="text"
-                                name="name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                placeholder="Enter your name"
-                                className="w-full rounded-lg border border-blue-200 px-4 py-2 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                            />
-                        </div>
+                        <FormField
+                            label="Email"
+                            id="email"
+                            value={userEmail || ""}
+                            onChange={() => {}}
+                            disabled
+                        />
 
-                        {/* Email */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-blue-700">Email</label>
-                            <input
-                                type="text"
-                                name="email"
-                                value={userEmail || ""}
-                                onChange={handleChange}
-                                disabled
-                                className="w-full rounded-lg border border-gray-300 bg-gray-100 px-4 py-2 text-gray-500 placeholder:text-gray-400 cursor-not-allowed"
-                            />
-                        </div>
+                        <FormField
+                            label="Phone Number"
+                            id="phone"
+                            value={formData.phone}
+                            onChange={(e) =>
+                                handleChange({
+                                    target: {
+                                        name: "phone",
+                                        value: e.target.value.replace(/\D/g, ""),
+                                    },
+                                } as React.ChangeEvent<HTMLInputElement>)
+                            }
+                            placeholder="6281234567890"
+                        />
 
-                        {/* Phone */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-blue-700">Phone Number</label>
-                            <input
-                                type="text"
-                                name="phone"
-                                value={formData.phone}
-                                onChange={handleChange}
-                                placeholder="+62..."
-                                className="w-full rounded-lg border border-blue-200 px-4 py-2 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                            />
-                        </div>
+                        <FormField
+                            label="Address"
+                            id="address"
+                            value={formData.address}
+                            onChange={setField("address")}
+                            placeholder="Enter your address"
+                        />
 
-                        {/* Address */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-blue-700">Address</label>
-                            <input
-                                type="text"
-                                name="address"
-                                value={formData.address}
-                                onChange={handleChange}
-                                placeholder="Enter your address"
-                                className="w-full rounded-lg border border-blue-200 px-4 py-2 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                            />
-                        </div>
-
-                        {/* Birth Date */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-blue-700">Birth Date</label>
+                        {/* Birth Date — input native date, distyle agar serasi */}
+                        <div>
+                            <label
+                                htmlFor="birthDate"
+                                className="mb-1 block text-sm font-medium text-gray-700"
+                            >
+                                Birth Date
+                            </label>
                             <input
                                 type="date"
+                                id="birthDate"
                                 name="birthDate"
                                 value={formData.birthDate}
                                 onChange={handleChange}
-                                className="w-full rounded-lg border border-blue-200 px-4 py-2 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-900 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/15"
                             />
                         </div>
 
-                        {/* Gender */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-blue-700">Gender</label>
-                            <select
-                                name="gender"
-                                value={formData.gender}
-                                onChange={handleChange}
-                                className="w-full h-[44px] rounded-lg border border-blue-200 px-4 text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                            >
-                                <option value={Gender.MALE}>Male</option>
-                                <option value={Gender.FEMALE}>Female</option>
-                                <option value={Gender.OTHER}>Other</option>
-                            </select>
-                        </div>
+                        <FormSelect
+                            label="Gender"
+                            id="gender"
+                            value={formData.gender}
+                            onChange={handleChange}
+                            options={[
+                                { value: Gender.MALE, label: "Male" },
+                                { value: Gender.FEMALE, label: "Female" },
+                                { value: Gender.OTHER, label: "Other" },
+                            ]}
+                        />
                     </div>
                 </div>
             </div>
 
-            <Button
-                onClick={handleSubmit}
-                loading={isPendingUpdateUser}
-                disabled={!isFormChanged || isPendingUpdateUser}
-                variant="primary"
-                className="w-full my-4"
-            >
-                {isPendingUpdateUser ? "Saving..." : "Save Changes"}
-            </Button>
+            <div className="shrink-0 border-t border-gray-100 bg-white px-4 py-4">
+                <Button
+                    onClick={handleSubmit}
+                    loading={isPendingUpdateUser}
+                    disabled={!isFormChanged || isPendingUpdateUser}
+                    variant="primary"
+                    className="w-full"
+                >
+                    {isPendingUpdateUser ? "Saving..." : "Save Changes"}
+                </Button>
+            </div>
         </form>
     );
 }

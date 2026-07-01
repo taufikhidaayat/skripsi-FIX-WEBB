@@ -9,6 +9,7 @@ import {
   UseInterceptors,
   UseGuards,
   Param,
+  BadRequestException,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -120,6 +121,19 @@ export class UserController {
   }
 
   @UseGuards(AuthGuard)
+  @Put('change-password')
+  async changePassword(
+    @CurrentUser() user: JwtPayload,
+    @Body() body: { currentPassword: string; newPassword: string },
+  ) {
+    return this.userService.changePassword(
+      user.sub,
+      body.currentPassword,
+      body.newPassword,
+    );
+  }
+
+  @UseGuards(AuthGuard)
   @Put('avatar')
   @UseInterceptors(FileInterceptor('file'))
   async updateAvatar(
@@ -133,6 +147,7 @@ export class UserController {
   @Roles(RoleUser.ADMIN)
   @Put(':id')
   async updateUser(
+    @CurrentUser() user: JwtPayload,
     @Param('id') id: string,
     @Body()
     body: {
@@ -140,6 +155,9 @@ export class UserController {
       isActive?: boolean;
     },
   ) {
+    if (user.sub === id && body.isActive === false) {
+      throw new BadRequestException('You cannot deactivate your own account');
+    }
     return this.userService.updateUser(id, body.role, body.isActive);
   }
 

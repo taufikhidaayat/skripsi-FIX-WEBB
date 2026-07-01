@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Banner CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Kelola Banner — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai komponen Sidebar.tsx — 5 grup menu) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">E-Commerce</div>
+      <div class="sidebar-menu">
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Main Menu</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item active">Banner</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Product Management</div>
+        <div class="sidebar-item">Brand</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Orders</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Pengeluaran</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">User Management</div>
+        <div class="sidebar-item">Pengguna</div>
+      </div>
+      <div style="padding:7px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888">Admin</div>
+        </div>
+        <div style="border:1px solid #aaa;padding:3px 5px;font-size:8px">⎋</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Kelola Banner</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <!-- Page Header -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:13px;font-weight:bold">Kelola Banner</div>
+            <div style="font-size:9px;color:#666;margin-top:1px">Buat dan perbarui banner promosi untuk meningkatkan visibilitas dan penjualan.</div>
+          </div>
+          <div class="btn-primary btn-sm">+ Tambah Banner</div>
+        </div>
+
+        <!-- Search + Sort Bar -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:10px">
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+            <div class="sf-input" style="flex:1">Cari nama banner atau tipe media...</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:8px">
+            <span style="color:#666;font-weight:bold">Urutkan:</span>
+            <div class="btn btn-sm" style="background:#000;color:#fff">Urutan ↑↓</div>
+            <div class="btn btn-sm">Nama</div>
+            <div class="btn btn-sm">Tanggal Dibuat</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Tampilkan:</span>
+            <div class="sf-select" style="min-width:55px">5 item</div>
+          </div>
+        </div>
+
+        <!-- Tabel Banner (8 kolom: #, Nama, Deskripsi, Urutan, Tipe Media, Tanggal Dibuat, Update Terakhir, Aksi) -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama Banner<br/><span style="font-size:7px;font-weight:normal;color:#888">Nama banner</span></th>
+                <th>Deskripsi<br/><span style="font-size:7px;font-weight:normal;color:#888">Deskripsi banner</span></th>
+                <th>Urutan<br/><span style="font-size:7px;font-weight:normal;color:#888">Urutan banner</span></th>
+                <th>Tipe Media<br/><span style="font-size:7px;font-weight:normal;color:#888">Tipe media banner</span></th>
+                <th>Tanggal Dibuat<br/><span style="font-size:7px;font-weight:normal;color:#888">Tanggal pembuatan</span></th>
+                <th>Pembaruan Terakhir<br/><span style="font-size:7px;font-weight:normal;color:#888">Tanggal modifikasi</span></th>
+                <th style="text-align:right">Aksi<br/><span style="font-size:7px;font-weight:normal;color:#888">Lihat & edit</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div style="font-weight:bold">Banner Promo Lebaran</div></td>
+                <td style="font-size:8px;color:#555;max-width:140px">Diskon besar-besaran untuk produk pilihan selama bulan Ramadan</td>
+                <td>1</td>
+                <td><span class="badge-outline" style="font-size:8px">Banner</span></td>
+                <td>15 Apr 2026<br/><span style="font-size:7px;color:#888">10:00</span></td>
+                <td>27 Apr 2026<br/><span style="font-size:7px;color:#888">14:30</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn" style="background:#fff">[L]</div><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div style="font-weight:bold">Banner Produk Baru</div></td>
+                <td style="font-size:8px;color:#555;max-width:140px">Temukan koleksi produk terbaru kami minggu ini</td>
+                <td>2</td>
+                <td><span class="badge-outline" style="font-size:8px">Banner</span></td>
+                <td>16 Apr 2026<br/><span style="font-size:7px;color:#888">11:00</span></td>
+                <td>26 Apr 2026<br/><span style="font-size:7px;color:#888">09:15</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn" style="background:#fff">[L]</div><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div style="font-weight:bold">Banner Akhir Tahun</div></td>
+                <td style="font-size:8px;color:#555;max-width:140px">Promo akhir tahun, semua produk diskon hingga 50%</td>
+                <td>3</td>
+                <td><span class="badge-outline" style="font-size:8px">Banner</span></td>
+                <td>20 Apr 2026<br/><span style="font-size:7px;color:#888">08:30</span></td>
+                <td>25 Apr 2026<br/><span style="font-size:7px;color:#888">16:00</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn" style="background:#fff">[L]</div><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:6px">
+          [L] tombol Lihat (oranye di sistem) → membuka modal preview gambar banner. [E] tombol Edit (biru di sistem) → membuka modal edit banner. Tombol "+ Tambah Banner" di header → membuka modal tambah banner.
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Modal Tambah/Edit Banner -->
+        <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Tambah / Edit Banner:</div>
+          <div class="modal-box" style="max-width:480px">
+            <div class="modal-header">
+              <div class="modal-header-title">Tambah Banner</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div class="form-group"><div class="form-label">Nama Banner <span style="color:#000">*</span></div><div class="form-input">Nama banner</div></div>
+              <div class="form-group"><div class="form-label">Deskripsi <span style="color:#000">*</span></div><div class="form-textarea" style="min-height:40px">Deskripsi singkat banner...</div></div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0"><div class="form-label">Urutan <span style="color:#000">*</span></div><div class="form-input">1</div></div>
+                <div class="form-group" style="margin-bottom:0"><div class="form-label">Tipe Tautan</div><div class="form-select">Produk</div></div>
+              </div>
+              <div class="form-group" style="margin-top:8px">
+                <div class="form-label">Tautan Banner</div>
+                <div class="form-select">Pilih produk / kategori / brand</div>
+                <div style="font-size:7px;color:#888;margin-top:2px">Berdasarkan Tipe Tautan: dropdown product, category, brand, atau text custom URL</div>
+              </div>
+              <div class="form-group" style="margin-top:8px">
+                <div class="form-label">Gambar Banner <span style="color:#000">*</span></div>
+                <div class="upload-area" style="padding:8px">[Upload] Klik atau seret gambar banner</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn btn-sm">Batal</div>
+              <div class="btn-primary btn-sm">Simpan</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

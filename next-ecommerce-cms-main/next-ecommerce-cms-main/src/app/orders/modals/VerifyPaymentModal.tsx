@@ -16,6 +16,8 @@ import PopupImage from "@/components/ui/modal/PopupImage";
 import Button from "@/components/ui/button/Button";
 import ModalBox from "@/components/ui/modal/ModalBox";
 import { FaSpinner } from "react-icons/fa";
+import { formatPaymentMethod } from "@/utils/formatPaymentMethod";
+import { formatPaymentStatus } from "@/utils/formatPaymentStatus";
 
 type VerifyPaymentModalProps = {
     paymentId: string | undefined;
@@ -140,19 +142,27 @@ export default function VerifyPaymentModal({
                                 <div className="grid gap-4 text-sm text-gray-600">
                                     <div className="flex justify-between">
                                         <span className="font-medium text-gray-800">Payment Method:</span>
-                                        <span>{order.data.order.paymentMethod || "Unknown"}</span>
+                                        <span>{formatPaymentMethod(order.data.order.paymentMethod)}</span>
                                     </div>
                                     <div className="flex justify-between">
                                         <span className="font-medium text-gray-800">Total Price:</span>
                                         <span>
                                             {order.data.order.totalPrice
-                                                ? parseInt(order.data.order.totalPrice).toLocaleString('id-ID')
+                                                ? "Rp " + parseInt(order.data.order.totalPrice).toLocaleString('id-ID')
                                                 : "N/A"}
                                         </span>
                                     </div>
+                                    {order.data.order.uniqueCode != null && order.data.order.uniqueCode > 0 && (
+                                        <div className="flex justify-between bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+                                            <span className="font-semibold text-green-800">Unique Code:</span>
+                                            <span className="font-semibold text-green-700">
+                                                +{order.data.order.uniqueCode}
+                                            </span>
+                                        </div>
+                                    )}
                                     <div className="flex justify-between">
                                         <span className="font-medium text-gray-800">Payment Status:</span>
-                                        <span>{order.data.payment.paymentStatus || "Unknown"}</span>
+                                        <span>{formatPaymentStatus(order.data.payment.paymentStatus)}</span>
                                     </div>
                                     <div className="flex justify-between">
                                         <div className="flex flex-col gap-2">

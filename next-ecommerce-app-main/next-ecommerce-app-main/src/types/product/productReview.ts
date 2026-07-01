@@ -1,4 +1,6 @@
 export interface ProductReview {
+    id: string;
+    userId: string;
     rating: number;
     review: string;
     user: {

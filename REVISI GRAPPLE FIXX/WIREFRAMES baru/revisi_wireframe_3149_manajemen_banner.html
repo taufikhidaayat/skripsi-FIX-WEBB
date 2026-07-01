@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Banner CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Kelola Banner — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai ui/layout/Sidebar.tsx - 7 grup) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">Logo Toko<br/><span style="font-size:7px;font-weight:normal;letter-spacing:1px">PANEL ADMIN</span></div>
+      <div class="sidebar-menu">
+        <div class="sidebar-group-title">Menu Utama</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Pembayaran</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Konten</div>
+        <div class="sidebar-item active">Banner</div>
+        <div class="sidebar-item">Pengumuman</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Produk</div>
+        <div class="sidebar-item">Brands</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-item">Restok</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Biaya Lain-Lain</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pesanan</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Pengguna</div>
+        <div class="sidebar-item">Pengguna</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pengaturan</div>
+        <div class="sidebar-item">Pengaturan Toko</div>
+      </div>
+      <div style="margin-top:auto;padding:8px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:bold">admin@email.com</div><div style="color:#888;margin-top:1px">Admin</div></div>
+        <div style="border:1px solid #000;width:20px;height:20px;display:flex;align-items:center;justify-content:center">x</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Kelola Banner</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <!-- Page Header -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:13px;font-weight:bold">Kelola Banner</div>
+            <div style="font-size:9px;color:#666;margin-top:1px">Buat dan perbarui banner promosi untuk meningkatkan visibilitas dan penjualan.</div>
+          </div>
+          <div class="btn-primary btn-sm">+ Tambah Banner</div>
+        </div>
+
+        <!-- Search + Sort Bar -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:10px">
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+            <div class="sf-input" style="flex:1">Cari nama banner...</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:8px">
+            <span style="color:#666;font-weight:bold">Urutkan:</span>
+            <div class="btn btn-sm" style="background:#000;color:#fff">Urutan ↑↓</div>
+            <div class="btn btn-sm">Nama</div>
+            <div class="btn btn-sm">Tanggal Dibuat</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Tampilkan:</span>
+            <div class="sf-select" style="min-width:55px">5 item</div>
+          </div>
+        </div>
+
+        <!-- Tabel Banner (8 kolom: #, Nama, Deskripsi, Tipe Media, Pixel/Ukuran, Tanggal Dibuat, Update Terakhir, Aksi) -->
+        <!-- Catatan: sistem hanya mendukung tipe media "Banner" (gambar); tidak ada tipe "Video". Urutan/sequence tidak tampil sebagai kolom tersendiri namun menentukan rekomendasi ukuran piksel. -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama Banner<br/><span style="font-size:7px;font-weight:normal;color:#888">Nama banner</span></th>
+                <th>Deskripsi<br/><span style="font-size:7px;font-weight:normal;color:#888">Deskripsi banner</span></th>
+                <th>Tipe Media<br/><span style="font-size:7px;font-weight:normal;color:#888">Selalu "Banner" (gambar)</span></th>
+                <th>Pixel / Ukuran<br/><span style="font-size:7px;font-weight:normal;color:#888">Rekomendasi ukuran</span></th>
+                <th>Tanggal Dibuat<br/><span style="font-size:7px;font-weight:normal;color:#888">Tanggal pembuatan</span></th>
+                <th>Pembaruan Terakhir<br/><span style="font-size:7px;font-weight:normal;color:#888">Tanggal modifikasi</span></th>
+                <th style="text-align:right">Aksi<br/><span style="font-size:7px;font-weight:normal;color:#888">Lihat & edit</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div style="font-weight:bold">Banner Promo Lebaran</div></td>
+                <td style="font-size:8px;color:#555;max-width:120px">Diskon besar-besaran untuk produk pilihan selama bulan Ramadan</td>
+                <td><span class="badge-outline" style="font-size:8px">Banner</span></td>
+                <td style="font-size:8px"><div style="font-weight:bold">1200 &times; 580 px</div><div style="color:#888">Landscape</div></td>
+                <td>15 Apr 2026<br/><span style="font-size:7px;color:#888">10:00</span></td>
+                <td>27 Apr 2026<br/><span style="font-size:7px;color:#888">14:30</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn" style="background:#fff">[L]</div><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div style="font-weight:bold">Banner Produk Baru</div></td>
+                <td style="font-size:8px;color:#555;max-width:120px">Temukan koleksi produk terbaru kami minggu ini</td>
+                <td><span class="badge-outline" style="font-size:8px">Banner</span></td>
+                <td style="font-size:8px"><div style="font-weight:bold">600 &times; 600 px</div><div style="color:#888">Persegi</div></td>
+                <td>16 Apr 2026<br/><span style="font-size:7px;color:#888">11:00</span></td>
+                <td>26 Apr 2026<br/><span style="font-size:7px;color:#888">09:15</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn" style="background:#fff">[L]</div><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div style="font-weight:bold">Banner Akhir Tahun</div></td>
+                <td style="font-size:8px;color:#555;max-width:120px">Promo akhir tahun, semua produk diskon hingga 50%</td>
+                <td><span class="badge-outline" style="font-size:8px">Banner</span></td>
+                <td style="font-size:8px"><div style="font-weight:bold">800 &times; 400 px</div><div style="color:#888">Landscape</div></td>
+                <td>20 Apr 2026<br/><span style="font-size:7px;color:#888">08:30</span></td>
+                <td>25 Apr 2026<br/><span style="font-size:7px;color:#888">16:00</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn" style="background:#fff">[L]</div><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:6px">
+          [L] tombol Lihat (oranye di sistem) → membuka modal preview gambar banner. [E] tombol Edit (biru di sistem) → membuka modal edit banner. Tombol "+ Tambah Banner" di header → membuka modal tambah banner. Sistem hanya mendukung upload <b>gambar</b> (tipe media = "Banner"); tidak ada opsi Video. Kolom Pixel menampilkan rekomendasi ukuran berdasarkan urutan/sequence slot banner di halaman pelanggan.
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Modal Tambah/Edit Banner -->
+        <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Tambah / Edit Banner:</div>
+          <div class="modal-box" style="max-width:480px">
+            <div class="modal-header">
+              <div class="modal-header-title">Tambah Banner</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div class="form-group"><div class="form-label">Nama Banner <span style="color:#000">*</span></div><div class="form-input">Nama banner</div></div>
+              <div class="form-group"><div class="form-label">Deskripsi <span style="color:#000">*</span></div><div class="form-textarea" style="min-height:40px">Deskripsi singkat banner...</div></div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0"><div class="form-label">Urutan <span style="color:#000">*</span></div><div class="form-input">1</div></div>
+                <div class="form-group" style="margin-bottom:0"><div class="form-label">Tipe Tautan</div><div class="form-select">Produk</div></div>
+              </div>
+              <div class="form-group" style="margin-top:8px">
+                <div class="form-label">Tautan Banner</div>
+                <div class="form-select">Pilih produk / kategori / brand</div>
+                <div style="font-size:7px;color:#888;margin-top:2px">Berdasarkan Tipe Tautan: dropdown product, category, brand, atau text custom URL</div>
+              </div>
+              <div class="form-group" style="margin-top:8px">
+                <div class="form-label">Gambar Banner <span style="color:#000">*</span></div>
+                <div class="upload-area" style="padding:8px">[Upload] Klik atau seret gambar banner</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn btn-sm">Batal</div>
+              <div class="btn-primary btn-sm">Simpan</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

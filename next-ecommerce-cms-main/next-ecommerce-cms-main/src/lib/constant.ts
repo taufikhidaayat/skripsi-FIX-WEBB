@@ -49,6 +49,10 @@ export const USER_SORT_FIELDS: (keyof User)[] = [
     "name", "email", "phone", "updatedAt"
 ];
 
+export const RETURN_SORT_FIELDS = [
+    "createdAt", "refundAmount", "quantity", "replacedAt"
+] as const;
+
 export const SORT_ORDER_ASC = 'asc';
 export const SORT_ORDER_DESC = 'desc';
 

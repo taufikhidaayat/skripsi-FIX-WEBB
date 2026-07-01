@@ -4,10 +4,9 @@ import ErrorComponent from "@/components/ui/feedback/Error";
 import { useBannerById, useUpdateBanner } from "@/satelite/services/bannerService";
 import { AxiosError } from "axios";
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "react-toastify";
-import { FaSpinner } from "react-icons/fa";
-import Button from "@/components/ui/button/Button";
-import ModalBox from "@/components/ui/modal/ModalBox";
+import { FaSpinner, FaTimes } from "react-icons/fa";
 import FormField from "@/components/ui/forms/FormField";
 import FormFileUpload from "@/components/ui/forms/FormFileUpload";
 import FormBannerSkeleton from "@/components/skeletons/inputForm/formBannerSkeleton";
@@ -16,6 +15,7 @@ import { useProducts } from "@/satelite/services/productService";
 import { useCategories } from "@/satelite/services/categoryService";
 import { useBrands } from "@/satelite/services/brandService";
 import FormSelect from "@/components/ui/forms/FormSelect";
+import FormSearchableSelect from "@/components/ui/forms/FormSearchableSelect";
 import { useTranslations } from "next-intl";
 
 type UpdateBannerModalProps = {
@@ -39,6 +39,12 @@ export default function UpdateBannerModal({
     const [linkType, setLinkType] = useState<LinkType>(LinkType.PRODUCT)
     const [linkValue, setLinkValue] = useState("");
 
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        setMounted(true);
+        return () => setMounted(false);
+    }, []);
+
     const filters = { limit: 10000 };
     const { mutate: updateBanner, isPending: isPendingUpdate } = useUpdateBanner(bannerIdToUpdate);
     const { data: banner, isPending, isError } = useBannerById(bannerIdToUpdate);
@@ -49,11 +55,6 @@ export default function UpdateBannerModal({
     const t = useTranslations("pages.banner");
     const tc = useTranslations("common");
 
-    const handleClose = () => {
-        resetValue();
-        onClose(false);
-    }
-
     const resetValue = () => {
         setName("");
         setLinkType(LinkType.PRODUCT);
@@ -61,6 +62,11 @@ export default function UpdateBannerModal({
         setImageFile(null);
         setDescription("");
         setSequence(0);
+    }
+
+    const handleClose = () => {
+        resetValue();
+        onClose(false);
     }
 
     useEffect(() => {
@@ -106,180 +112,205 @@ export default function UpdateBannerModal({
         })
     }
 
-    const handleRemoveImage = () => {
-        setImageFile(null);
-        setImageUrl(undefined);
-    };
-
-    if (!isOpen) return null;
+    if (!isOpen || !mounted) return null;
 
     if (isError || isErrorProduct || isErrorCategory || isErrorBrand) return <ErrorComponent />;
 
-    return (
-        <ModalBox isOpen={isOpen} onClose={handleClose}>
-            <ModalBox.Header>
-                <h2>{t("editTitle")}</h2>
-            </ModalBox.Header>
+    const disabled = isPendingUpdate || isPending;
 
-            <ModalBox.Body>
+    return createPortal(
+        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+            <div className="flex w-full max-w-[40rem] flex-col rounded-t-3xl sm:rounded-3xl bg-gray-50 shadow-2xl max-h-[94vh] sm:min-h-[740px] overflow-hidden">
+                {/* Header */}
+                <div className="relative flex items-center justify-center bg-white px-5 pt-6 pb-5 border-b border-gray-100">
+                    <h3 className="text-xl font-bold text-blue-600 text-center">{t("editTitle")}</h3>
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full text-gray-400 hover:bg-red-50 hover:text-red-600 transition"
+                        aria-label="Close"
+                    >
+                        <FaTimes size={20} />
+                    </button>
+                </div>
+
                 {isPending ? (
-                    <FormBannerSkeleton />
+                    <div className="flex-1 overflow-y-auto p-4">
+                        <FormBannerSkeleton />
+                    </div>
                 ) : (
-                    <>
-                        <FormField
-                            label={t("nameLabel")}
-                            id="name"
-                            value={name}
-                            onChange={e => setName(e.target.value)}
-                            placeholder={t("namePlaceholder")}
-                            required
-                            disabled={isPendingUpdate || isPending}
-                        />
+                    <form onSubmit={handleSave} className="flex flex-1 flex-col overflow-hidden">
+                        <div className="flex-1 space-y-3 overflow-y-auto p-4">
+                            {/* Card: Detail */}
+                            <section className="space-y-3 rounded-2xl bg-white p-4 shadow-sm">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                                    {t("detailSection")}
+                                </p>
+                                <FormField
+                                    label={t("nameLabel")}
+                                    id="name"
+                                    value={name}
+                                    onChange={e => setName(e.target.value)}
+                                    placeholder={t("namePlaceholder")}
+                                    required
+                                    disabled={disabled}
+                                />
+                                <FormField
+                                    label={t("descriptionLabel")}
+                                    id="description"
+                                    value={description}
+                                    onChange={e => setDescription(e.target.value)}
+                                    placeholder={t("descriptionPlaceholder")}
+                                    rows={4}
+                                    type="textarea"
+                                    disabled={disabled}
+                                />
+                            </section>
 
-                        <FormField
-                            label={t("descriptionLabel")}
-                            id="description"
-                            value={description}
-                            onChange={e => setDescription(e.target.value)}
-                            placeholder={t("descriptionPlaceholder")}
-                            rows={4}
-                            type="textarea"
-                            disabled={isPendingUpdate || isPending}
-                        />
+                            {/* Card: Link */}
+                            <section className="space-y-3 rounded-2xl bg-white p-4 shadow-sm">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                                    {t("linkSection")}
+                                </p>
+                                <FormSelect
+                                    label={t("linkTypeLabel")}
+                                    id="linkType"
+                                    value={linkType}
+                                    onChange={(e) => {
+                                        setLinkType(e.target.value as LinkType);
+                                        setLinkValue("");
+                                    }}
+                                    options={Object.values(LinkType).map((linkTypeOption) => ({
+                                        value: linkTypeOption,
+                                        label: linkTypeOption.charAt(0).toUpperCase() + linkTypeOption.slice(1),
+                                    }))}
+                                    required
+                                    disabled={disabled}
+                                    placeholder={t("selectLinkType")}
+                                />
 
-                        <FormField
-                            label={t("sequenceLabel")}
-                            id="sequence"
-                            type="number"
-                            value={sequence}
-                            onChange={(e) => setSequence(Number(e.target.value))}
-                            placeholder={t("sequencePlaceholder")}
-                            required
-                            min={0}
-                            disabled={isPendingUpdate || isPending}
-                        />
+                                {linkType === LinkType.PRODUCT && (
+                                    <FormSearchableSelect
+                                        label={t("selectProduct")}
+                                        id="linkValue"
+                                        value={linkValue}
+                                        onChange={(val) => setLinkValue(val)}
+                                        options={productData?.data?.data?.map((p) => ({
+                                            value: p.id,
+                                            label: p.name,
+                                        })) ?? []}
+                                        required
+                                        disabled={disabled}
+                                        isLoading={isPendingProduct}
+                                        searchPlaceholder={tc("searchPlaceholder")}
+                                        noResultsText={tc("noData")}
+                                    />
+                                )}
 
-                        <FormSelect
-                            label={t("linkTypeLabel")}
-                            id="linkType"
-                            value={linkType}
-                            onChange={(e) => {
-                                setLinkType(e.target.value as LinkType);
-                                setLinkValue("");
-                            }}
-                            options={Object.values(LinkType).map((linkTypeOption) => ({
-                                value: linkTypeOption,
-                                label: linkTypeOption.charAt(0).toUpperCase() + linkTypeOption.slice(1),
-                            }))}
-                            required
-                            disabled={isPendingUpdate || isPending}
-                            placeholder={t("selectLinkType")}
-                        />
+                                {linkType === LinkType.CATEGORY && (
+                                    <FormSearchableSelect
+                                        label={t("selectCategory")}
+                                        id="linkValue"
+                                        value={linkValue}
+                                        onChange={(val) => setLinkValue(val)}
+                                        options={categoryData?.data?.data?.map((p) => ({
+                                            value: p.name.toLowerCase(),
+                                            label: p.name,
+                                        })) ?? []}
+                                        required
+                                        disabled={disabled}
+                                        isLoading={isPendingCategory}
+                                        searchPlaceholder={tc("searchPlaceholder")}
+                                        noResultsText={tc("noData")}
+                                    />
+                                )}
 
-                        {linkType === LinkType.PRODUCT && (
-                            <FormSelect
-                                label={t("selectProduct")}
-                                id="linkValue"
-                                value={linkValue}
-                                onChange={(e) => setLinkValue(e.target.value)}
-                                options={productData?.data?.data?.map((p) => ({
-                                    value: p.id,
-                                    label: p.name,
-                                })) ?? []}
-                                required
-                                disabled={isPendingUpdate || isPending}
-                                isLoading={isPendingProduct}
-                            />
-                        )}
+                                {linkType === LinkType.BRAND && (
+                                    <FormSearchableSelect
+                                        label={t("selectBrand")}
+                                        id="linkValue"
+                                        value={linkValue}
+                                        onChange={(val) => setLinkValue(val)}
+                                        options={brandData?.data?.data?.map((p) => ({
+                                            value: p.name.toLowerCase(),
+                                            label: p.name,
+                                        })) ?? []}
+                                        required
+                                        disabled={disabled}
+                                        isLoading={isPendingBrand}
+                                        searchPlaceholder={tc("searchPlaceholder")}
+                                        noResultsText={tc("noData")}
+                                    />
+                                )}
 
-                        {linkType === LinkType.CATEGORY && (
-                            <FormSelect
-                                label={t("selectCategory")}
-                                id="linkValue"
-                                value={linkValue}
-                                onChange={(e) => setLinkValue(e.target.value)}
-                                options={categoryData?.data?.data?.map((p) => ({
-                                    value: p.name.toLowerCase(),
-                                    label: p.name,
-                                })) ?? []}
-                                required
-                                disabled={isPendingUpdate || isPending}
-                                isLoading={isPendingCategory}
-                            />
-                        )}
+                                {linkType === LinkType.SEARCH && (
+                                    <FormField
+                                        label={t("searchKeywordLabel")}
+                                        id="linkValue"
+                                        value={linkValue}
+                                        onChange={e => setLinkValue(e.target.value)}
+                                        placeholder={t("searchKeywordPlaceholder")}
+                                        disabled={disabled}
+                                        required
+                                    />
+                                )}
 
-                        {linkType === LinkType.BRAND && (
-                            <FormSelect
-                                label={t("selectBrand")}
-                                id="linkValue"
-                                value={linkValue}
-                                onChange={(e) => setLinkValue(e.target.value)}
-                                options={brandData?.data?.data?.map((p) => ({
-                                    value: p.name.toLowerCase(),
-                                    label: p.name,
-                                })) ?? []}
-                                required
-                                disabled={isPendingUpdate || isPending}
-                                isLoading={isPendingBrand}
-                            />
-                        )}
+                                {linkType === LinkType.CUSTOM && (
+                                    <FormField
+                                        label={t("customUrlLabel")}
+                                        id="linkValue"
+                                        value={linkValue}
+                                        onChange={e => setLinkValue(e.target.value)}
+                                        placeholder="https://example.com"
+                                        disabled={disabled}
+                                        required
+                                    />
+                                )}
+                            </section>
 
-                        {linkType === LinkType.SEARCH && (
-                            <FormField
-                                label={t("searchKeywordLabel")}
-                                id="linkValue"
-                                value={linkValue}
-                                onChange={e => setLinkValue(e.target.value)}
-                                placeholder={t("searchKeywordPlaceholder")}
-                                disabled={isPendingUpdate || isPending}
-                                required
-                            />
-                        )}
+                            {/* Card: Image */}
+                            <section className="space-y-3 rounded-2xl bg-white p-4 shadow-sm">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                                    {t("imageSection")}
+                                </p>
+                                <FormFileUpload
+                                    label={t("bannerImageLabel")}
+                                    file={imageFile}
+                                    setFile={setImageFile}
+                                    url={imageUrl}
+                                    maxSize={7_000_000}
+                                    disabled={disabled}
+                                />
+                            </section>
+                        </div>
 
-                        {linkType === LinkType.CUSTOM && (
-                            <FormField
-                                label={t("customUrlLabel")}
-                                id="linkValue"
-                                value={linkValue}
-                                onChange={e => setLinkValue(e.target.value)}
-                                placeholder="https://example.com"
-                                disabled={isPendingUpdate || isPending}
-                                required
-                            />
-                        )}
-
-                        <FormFileUpload
-                            label={t("bannerImageLabel")}
-                            file={imageFile}
-                            setFile={setImageFile}
-                            url={imageUrl}
-                            onRemoveUrl={handleRemoveImage}
-                            maxSize={2_000_000}
-                            disabled={isPendingUpdate || isPending}
-                            required
-                        />
-                    </>
+                        {/* Footer */}
+                        <div className="flex gap-3 border-t border-gray-100 bg-white px-4 py-3">
+                            <button
+                                type="button"
+                                onClick={handleClose}
+                                className="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                            >
+                                {tc("cancel")}
+                            </button>
+                            <button
+                                type="submit"
+                                disabled={disabled}
+                                className="flex flex-[2] items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                            >
+                                {isPendingUpdate ? (
+                                    <>
+                                        <FaSpinner className="animate-spin" /> {tc("updating")}
+                                    </>
+                                ) : (
+                                    tc("update")
+                                )}
+                            </button>
+                        </div>
+                    </form>
                 )}
-            </ModalBox.Body>
-
-            <ModalBox.Footer>
-                <Button
-                    onClick={handleSave}
-                    loading={isPendingUpdate}
-                    disabled={isPendingUpdate}
-                    variant="primary"
-                    icon={!isPendingUpdate ? undefined : <FaSpinner className="animate-spin" />}
-                >
-                    {isPendingUpdate ? tc("updating") : tc("update")}
-                </Button>
-
-                <Button
-                    onClick={handleClose}
-                    variant="secondary"
-                >
-                    {tc("cancel")}
-                </Button>
-            </ModalBox.Footer>
-        </ModalBox>
-    )
-} 
+            </div>
+        </div>,
+        document.body
+    );
+}

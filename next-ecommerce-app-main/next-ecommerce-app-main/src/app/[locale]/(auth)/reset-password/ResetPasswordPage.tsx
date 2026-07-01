@@ -86,12 +86,15 @@ export default function ResetPasswordPage() {
             <div className="bg-white rounded-2xl shadow-lg p-10 max-w-md w-full text-center">
                 {/* Loading State */}
                 {isVerifying && (
-                    <>
-                        <p className="text-gray-600 text-lg font-medium">
-                            {t("checkingLink")}
+                    <div className="flex flex-col items-center gap-3">
+                        <div className="w-16 h-16 rounded-full border-4 border-emerald-100 border-t-emerald-600 animate-spin" />
+                        <p className="text-xl font-bold text-gray-800">Mohon Tunggu, Memuat...</p>
+                        <p className="text-sm text-gray-500 leading-relaxed max-w-sm">
+                            Kami sedang menyiapkan konten terbaik untuk Anda.
+                            Proses ini mungkin membutuhkan beberapa detik.
+                            Terima kasih atas kesabaran Anda!
                         </p>
-                        <div className="mt-6 animate-spin rounded-full h-10 w-10 border-4 border-emerald-600 border-t-transparent mx-auto"></div>
-                    </>
+                    </div>
                 )}
 
                 {/* Token Invalid */}

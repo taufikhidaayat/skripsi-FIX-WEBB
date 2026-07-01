@@ -49,6 +49,15 @@ export class UserAddressService {
       recipientName: string;
       phone: string;
       address: string;
+      street?: string | null;
+      detail?: string | null;
+      regencyId?: string | null;
+      regencyName?: string | null;
+      districtId?: string | null;
+      districtName?: string | null;
+      villageId?: string | null;
+      villageName?: string | null;
+      postalCode?: string | null;
       latitude: number;
       longitude: number;
       isDefault?: boolean;
@@ -79,6 +88,15 @@ export class UserAddressService {
           recipientName: body.recipientName,
           phone: body.phone,
           address: body.address,
+          street: body.street ?? null,
+          detail: body.detail ?? null,
+          regencyId: body.regencyId ?? null,
+          regencyName: body.regencyName ?? null,
+          districtId: body.districtId ?? null,
+          districtName: body.districtName ?? null,
+          villageId: body.villageId ?? null,
+          villageName: body.villageName ?? null,
+          postalCode: body.postalCode ?? null,
           latitude: body.latitude,
           longitude: body.longitude,
           isDefault: shouldBeDefault,
@@ -99,6 +117,15 @@ export class UserAddressService {
       recipientName?: string;
       phone?: string;
       address?: string;
+      street?: string | null;
+      detail?: string | null;
+      regencyId?: string | null;
+      regencyName?: string | null;
+      districtId?: string | null;
+      districtName?: string | null;
+      villageId?: string | null;
+      villageName?: string | null;
+      postalCode?: string | null;
       latitude?: number;
       longitude?: number;
       isDefault?: boolean;
@@ -128,6 +155,15 @@ export class UserAddressService {
       if (body.recipientName !== undefined) updateData.recipientName = body.recipientName;
       if (body.phone !== undefined) updateData.phone = body.phone;
       if (body.address !== undefined) updateData.address = body.address;
+      if (body.street !== undefined) updateData.street = body.street;
+      if (body.detail !== undefined) updateData.detail = body.detail;
+      if (body.regencyId !== undefined) updateData.regencyId = body.regencyId;
+      if (body.regencyName !== undefined) updateData.regencyName = body.regencyName;
+      if (body.districtId !== undefined) updateData.districtId = body.districtId;
+      if (body.districtName !== undefined) updateData.districtName = body.districtName;
+      if (body.villageId !== undefined) updateData.villageId = body.villageId;
+      if (body.villageName !== undefined) updateData.villageName = body.villageName;
+      if (body.postalCode !== undefined) updateData.postalCode = body.postalCode;
       if (body.latitude !== undefined) updateData.latitude = body.latitude;
       if (body.longitude !== undefined) updateData.longitude = body.longitude;
       if (body.isDefault !== undefined) updateData.isDefault = body.isDefault;

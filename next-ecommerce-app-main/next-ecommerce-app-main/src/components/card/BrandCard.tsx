@@ -14,13 +14,13 @@ export default function BrandCard({ brand, isList = false }: BrandCardProps) {
     return (
         <Link href={`/products?brand=${encodeURIComponent(brand.name).toLowerCase()}`} className="no-underline">
             <div className="relative group flex flex-col items-center justify-center bg-green-50 border border-green-200 p-3 sm:p-5 rounded-xl cursor-pointer hover:shadow-md hover:border-green-400 hover:bg-green-100 transition-all duration-300 min-h-[160px] sm:min-h-[220px]">
-                <div className="w-16 h-16 sm:w-28 sm:h-28 flex items-center justify-center mb-3 sm:mb-4 bg-white rounded-full shadow-sm border border-green-100">
+                <div className="w-16 h-16 sm:w-28 sm:h-28 flex items-center justify-center mb-3 sm:mb-4 bg-white rounded-full shadow-sm border border-green-100 overflow-hidden">
                     <Image
                         src={brand.logoUrl || "/images/sample-brand.png"}
                         alt={brand.name}
-                        width={64}
-                        height={64}
-                        className="object-contain"
+                        width={112}
+                        height={112}
+                        className="h-10 w-10 sm:h-20 sm:w-20 object-contain"
                     />
                 </div>
                 <p className="text-base sm:text-lg font-semibold text-green-800 group-hover:text-green-900 text-center">

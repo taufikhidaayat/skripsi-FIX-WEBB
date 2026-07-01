@@ -4,10 +4,12 @@ import { OrderType } from "@/enum/orderType";
 import { StoreSettings } from "@/types/storeSettings";
 import { UserAddress } from "@/types/user/userAddress";
 import { FaStore, FaTruck } from "react-icons/fa";
-import { FiMapPin, FiAlertCircle } from "react-icons/fi";
-import LocationPicker from "../map/LocationPicker";
+import { FiMapPin, FiAlertCircle, FiCheckCircle, FiXCircle } from "react-icons/fi";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import Image from "next/image";
+import { calculateEuclideanDistance } from "@/utils/distance";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 export interface DeliveryData {
     address: string;
@@ -27,6 +29,7 @@ interface OrderTypeSelectorProps {
     isDisable?: boolean;
     savedAddresses?: UserAddress[];
     isLoadingAddresses?: boolean;
+    onNavigateAway?: () => void;
 }
 
 export default function OrderTypeSelector({
@@ -39,6 +42,7 @@ export default function OrderTypeSelector({
     isDisable,
     savedAddresses = [],
     isLoadingAddresses = false,
+    onNavigateAway,
 }: OrderTypeSelectorProps) {
     const t = useTranslations("delivery");
     const disableClass = "opacity-50 cursor-not-allowed pointer-events-none";
@@ -56,61 +60,112 @@ export default function OrderTypeSelector({
         }
     };
 
+    // Calculate distance for selected address
+    const distance =
+        deliveryData.latitude != null && deliveryData.longitude != null && storeSettings
+            ? calculateEuclideanDistance(
+                storeSettings.storeLatitude,
+                storeSettings.storeLongitude,
+                deliveryData.latitude,
+                deliveryData.longitude
+            )
+            : null;
+
+    const withinRadius = distance !== null && storeSettings ? distance <= storeSettings.maxDeliveryRadius : false;
+    const meetsMinPurchase = storeSettings ? totalPrice >= storeSettings.minPurchaseDelivery : true;
+
+    // Only offer saved addresses that fall within the store's delivery range.
+    // When store settings are unavailable we can't filter, so show them all.
+    const isAddressWithinRadius = (addr: UserAddress) => {
+        if (!storeSettings) return true;
+        const d = calculateEuclideanDistance(
+            storeSettings.storeLatitude,
+            storeSettings.storeLongitude,
+            addr.latitude,
+            addr.longitude
+        );
+        return d <= storeSettings.maxDeliveryRadius;
+    };
+    const eligibleAddresses = savedAddresses.filter(isAddressWithinRadius);
+
     return (
         <div className="space-y-3">
             <label className="font-semibold text-gray-700 block text-xs sm:text-sm">
                 {t("orderType")}
             </label>
 
-            {/* Toggle buttons */}
-            <div className="flex gap-2">
-                {/* Pickup */}
-                <button
-                    type="button"
-                    onClick={() => !isDisable && onOrderTypeChange(OrderType.PICKUP)}
-                    className={`flex items-center justify-center gap-2 flex-1 border px-3 py-2 rounded-xl font-medium transition shadow-sm text-xs sm:text-sm ${
-                        orderType === OrderType.PICKUP
-                            ? "bg-emerald-100 text-emerald-700 border-emerald-400"
-                            : "bg-white text-gray-700 hover:bg-gray-100 border-gray-300"
-                    } ${isDisable ? disableClass : ""}`}
+            {/* Toggle: the whole control is one switch — clicking anywhere flips it. */}
+            <button
+                type="button"
+                role="switch"
+                aria-checked={orderType === OrderType.DELIVERY}
+                onClick={() =>
+                    !isDisable &&
+                    onOrderTypeChange(
+                        orderType === OrderType.PICKUP ? OrderType.DELIVERY : OrderType.PICKUP
+                    )
+                }
+                className={`relative flex w-full rounded-xl border border-gray-200 bg-white p-1 ${isDisable ? disableClass : ""}`}
+            >
+                {/* Sliding pill — filled blue when active */}
+                <span
+                    className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-blue-600 shadow-sm transition-transform duration-300 ease-out ${
+                        orderType === OrderType.DELIVERY ? "translate-x-full" : "translate-x-0"
+                    }`}
+                />
+                <span
+                    className={`relative z-10 flex items-center justify-center gap-2 flex-1 px-3 py-2.5 rounded-lg font-medium transition-colors text-xs sm:text-sm ${
+                        orderType === OrderType.PICKUP ? "text-white" : "text-gray-400"
+                    }`}
                 >
                     <FaStore size={14} />
                     {t("pickup")}
-                </button>
+                </span>
 
-                {/* Delivery */}
-                <button
-                    type="button"
-                    onClick={() => !isDisable && onOrderTypeChange(OrderType.DELIVERY)}
-                    className={`flex items-center justify-center gap-2 flex-1 border px-3 py-2 rounded-xl font-medium transition shadow-sm text-xs sm:text-sm ${
-                        orderType === OrderType.DELIVERY
-                            ? "bg-emerald-100 text-emerald-700 border-emerald-400"
-                            : "bg-white text-gray-700 hover:bg-gray-100 border-gray-300"
-                    } ${isDisable ? disableClass : ""}`}
+                <span
+                    className={`relative z-10 flex items-center justify-center gap-2 flex-1 px-3 py-2.5 rounded-lg font-medium transition-colors text-xs sm:text-sm ${
+                        orderType === OrderType.DELIVERY ? "text-white" : "text-gray-400"
+                    }`}
                 >
                     <FaTruck size={14} />
                     {t("delivery")}
-                </button>
-            </div>
+                </span>
+            </button>
 
-            {/* Delivery form - only shown when DELIVERY is selected */}
+            {/* Delivery form */}
             {orderType === OrderType.DELIVERY && (
                 <div className="space-y-3 pt-2 border-t border-gray-100">
                     {/* Saved Address Selector */}
                     <div>
                         <label className="text-xs sm:text-sm font-medium text-gray-600 mb-1 block">
-                            {t("selectSavedAddress")}
+                            {t("selectEligibleAddress")}
                         </label>
 
                         {isLoadingAddresses ? (
-                            <div className="animate-pulse bg-gray-100 rounded-xl h-10" />
-                        ) : savedAddresses.length > 0 ? (
                             <div className="space-y-2">
-                                {savedAddresses.map((addr) => {
+                                <div className="animate-pulse bg-gray-100 rounded-xl h-16" />
+                                <div className="animate-pulse bg-gray-100 rounded-xl h-16" />
+                            </div>
+                        ) : eligibleAddresses.length > 0 ? (
+                            <div className="space-y-2">
+                                {eligibleAddresses.map((addr) => {
                                     const isSelected =
                                         deliveryData.latitude === addr.latitude &&
                                         deliveryData.longitude === addr.longitude &&
                                         deliveryData.address === addr.address;
+
+                                    // Calculate distance for each address
+                                    const addrDistance = storeSettings
+                                        ? calculateEuclideanDistance(
+                                            storeSettings.storeLatitude,
+                                            storeSettings.storeLongitude,
+                                            addr.latitude,
+                                            addr.longitude
+                                        )
+                                        : null;
+                                    const addrWithinRadius = addrDistance !== null && storeSettings
+                                        ? addrDistance <= storeSettings.maxDeliveryRadius
+                                        : true;
 
                                     return (
                                         <button
@@ -121,15 +176,27 @@ export default function OrderTypeSelector({
                                             className={`w-full text-left p-2.5 sm:p-3 border rounded-xl transition text-xs sm:text-sm ${
                                                 isSelected
                                                     ? "border-emerald-400 bg-emerald-50 ring-1 ring-emerald-400"
-                                                    : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                                                    : addrWithinRadius
+                                                        ? "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                                                        : "border-red-200 bg-red-50/50 hover:border-red-300"
                                             } ${isDisable ? disableClass : ""}`}
                                         >
                                             <div className="flex items-center gap-2 mb-0.5">
-                                                <FiMapPin size={13} className={isSelected ? "text-emerald-600" : "text-gray-400"} />
+                                                <FiMapPin size={13} className={isSelected ? "text-emerald-600" : addrWithinRadius ? "text-gray-400" : "text-red-400"} />
                                                 <span className="font-semibold text-gray-800">{addr.label}</span>
                                                 {addr.isDefault && (
                                                     <span className="text-[10px] px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full font-semibold">
                                                         Default
+                                                    </span>
+                                                )}
+                                                {/* Distance badge */}
+                                                {addrDistance !== null && (
+                                                    <span className={`ml-auto text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
+                                                        addrWithinRadius
+                                                            ? "bg-emerald-100 text-emerald-700"
+                                                            : "bg-red-100 text-red-600"
+                                                    }`}>
+                                                        {addrDistance} km
                                                     </span>
                                                 )}
                                             </div>
@@ -138,6 +205,23 @@ export default function OrderTypeSelector({
                                         </button>
                                     );
                                 })}
+                            </div>
+                        ) : savedAddresses.length > 0 ? (
+                            // Has saved addresses, but none are within delivery range.
+                            <div className="flex flex-col items-center gap-2 py-4 px-3 border border-dashed border-red-300 rounded-xl bg-red-50/50">
+                                <Image
+                                    src="/images/location_unavailable.png"
+                                    alt={t("noEligibleAddressTitle")}
+                                    width={64}
+                                    height={64}
+                                    className="object-contain"
+                                />
+                                <p className="text-xs sm:text-sm text-red-700 font-semibold text-center">
+                                    {t("noEligibleAddressTitle")}
+                                </p>
+                                <p className="text-[11px] sm:text-xs text-red-600 text-center">
+                                    {t("noEligibleAddressDesc", { radius: storeSettings?.maxDeliveryRadius ?? 0 })}
+                                </p>
                             </div>
                         ) : (
                             <div className="flex flex-col items-center gap-2 py-4 px-3 border border-dashed border-amber-300 rounded-xl bg-amber-50/50">
@@ -149,6 +233,7 @@ export default function OrderTypeSelector({
                                 </p>
                                 <Link
                                     href="/profile"
+                                    onClick={onNavigateAway}
                                     className="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-medium hover:bg-emerald-700 transition"
                                 >
                                     {t("goToProfile")}
@@ -157,90 +242,41 @@ export default function OrderTypeSelector({
                         )}
                     </div>
 
-                    {/* Phone */}
-                    <div>
-                        <label className="text-xs sm:text-sm font-medium text-gray-600 mb-1 block">
-                            {t("phone")}
-                        </label>
-                        <input
-                            type="tel"
-                            placeholder="08xxxxxxxxxx"
-                            value={deliveryData.phone}
-                            onChange={(e) =>
-                                !isDisable &&
-                                onDeliveryDataChange({ ...deliveryData, phone: e.target.value })
-                            }
-                            disabled={isDisable}
-                            className={`w-full p-2 sm:p-3 border rounded-xl text-xs sm:text-sm text-gray-700 placeholder-gray-400 shadow-sm transition ${
-                                isDisable
-                                    ? "bg-gray-100 opacity-50 cursor-not-allowed"
-                                    : "bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                            }`}
-                        />
-                    </div>
+                    {/* Delivery eligibility status */}
+                    {deliveryData.latitude != null && deliveryData.longitude != null && storeSettings && (
+                        <div className="space-y-1.5">
+                            {/* Distance indicator */}
+                            <div className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm ${
+                                withinRadius ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"
+                            }`}>
+                                <span className="flex items-center gap-1.5">
+                                    {withinRadius ? <FiCheckCircle size={14} /> : <FiXCircle size={14} />}
+                                    {t("distanceToStore")}
+                                </span>
+                                <span className="font-semibold">{distance} km</span>
+                            </div>
 
-                    {/* Address */}
-                    <div>
-                        <label className="text-xs sm:text-sm font-medium text-gray-600 mb-1 block">
-                            {t("address")}
-                        </label>
-                        <textarea
-                            placeholder={t("addressPlaceholder")}
-                            value={deliveryData.address}
-                            onChange={(e) =>
-                                !isDisable &&
-                                onDeliveryDataChange({ ...deliveryData, address: e.target.value })
-                            }
-                            disabled={isDisable}
-                            rows={2}
-                            className={`w-full p-2 sm:p-3 border rounded-xl text-xs sm:text-sm text-gray-700 placeholder-gray-400 shadow-sm resize-none transition ${
-                                isDisable
-                                    ? "bg-gray-100 opacity-50 cursor-not-allowed"
-                                    : "bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                            }`}
-                        />
-                    </div>
+                            {!withinRadius && (
+                                <p className="text-xs text-red-500 px-1">
+                                    {t("tooFar", { radius: storeSettings.maxDeliveryRadius })}
+                                </p>
+                            )}
 
-                    {/* Delivery notes */}
-                    <div>
-                        <label className="text-xs sm:text-sm font-medium text-gray-600 mb-1 block">
-                            {t("deliveryNotes")}
-                        </label>
-                        <textarea
-                            placeholder={t("deliveryNotesPlaceholder")}
-                            value={deliveryData.notes}
-                            onChange={(e) =>
-                                !isDisable &&
-                                onDeliveryDataChange({ ...deliveryData, notes: e.target.value })
-                            }
-                            disabled={isDisable}
-                            rows={2}
-                            className={`w-full p-2 sm:p-3 border rounded-xl text-xs sm:text-sm text-gray-700 placeholder-gray-400 shadow-sm resize-none transition ${
-                                isDisable
-                                    ? "bg-gray-100 opacity-50 cursor-not-allowed"
-                                    : "bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                            }`}
-                        />
-                    </div>
+                            {!meetsMinPurchase && (
+                                <div className="px-3 py-2 rounded-xl bg-amber-50 text-amber-700 text-xs sm:text-sm">
+                                    <p>{t("minPurchaseNotMet", { amount: formatCurrency(storeSettings.minPurchaseDelivery) })}</p>
+                                    <p className="font-semibold mt-0.5">
+                                        {t("remaining", { amount: formatCurrency(storeSettings.minPurchaseDelivery - totalPrice) })}
+                                    </p>
+                                </div>
+                            )}
 
-                    {/* Location Picker */}
-                    {storeSettings && (
-                        <div>
-                            <label className="text-xs sm:text-sm font-medium text-gray-600 mb-1 block">
-                                {t("selectLocation")}
-                            </label>
-                            <LocationPicker
-                                storeLatitude={storeSettings.storeLatitude}
-                                storeLongitude={storeSettings.storeLongitude}
-                                maxRadius={storeSettings.maxDeliveryRadius}
-                                minPurchase={storeSettings.minPurchaseDelivery}
-                                totalPrice={totalPrice}
-                                selectedLat={deliveryData.latitude}
-                                selectedLng={deliveryData.longitude}
-                                onLocationSelect={(lat, lng) =>
-                                    onDeliveryDataChange({ ...deliveryData, latitude: lat, longitude: lng })
-                                }
-                            />
+                            {withinRadius && meetsMinPurchase && (
+                                <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs sm:text-sm font-medium">
+                                    <FiCheckCircle size={14} />
+                                    {t("eligible")}
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>

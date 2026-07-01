@@ -27,6 +27,7 @@ type PaymentListProps = {
     currentPage: number;
     pageSize: number;
     refetch: () => void;
+    footer?: React.ReactNode;
 };
 
 export default function PaymentList({
@@ -38,7 +39,8 @@ export default function PaymentList({
     sortOrder,
     currentPage,
     pageSize,
-    refetch
+    refetch,
+    footer,
 }: PaymentListProps) {
     const t = useTranslations("pages.payments");
     const tc = useTranslations("common");
@@ -113,7 +115,7 @@ export default function PaymentList({
         const qris = isQris(payment);
 
         return (
-            <tr key={payment.id} className={`hover:bg-blue-50/50 transition-colors ${index % 2 === 0 ? "bg-white" : "bg-gray-50/50"} border-t border-gray-100`}>
+            <tr key={payment.id} className="hover:bg-orange-50 transition-colors">
                 {/* # */}
                 <td className="px-6 py-4 text-sm text-gray-500 font-medium">
                     {(currentPage - 1) * pageSize + index + 1}
@@ -225,6 +227,7 @@ export default function PaymentList({
                 skeleton={<PaymentListSkeleton />}
                 emptyText={t("noPayments")}
                 renderRow={renderRow}
+                footer={footer}
             />
 
             <ShowQrisImageModal

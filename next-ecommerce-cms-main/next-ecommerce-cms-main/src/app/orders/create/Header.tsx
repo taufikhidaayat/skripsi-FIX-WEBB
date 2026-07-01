@@ -21,9 +21,9 @@ export default function Header({ onClick }: Props) {
                 </div>
                 <button
                     onClick={onClick}
-                    className="flex items-center gap-2 bg-blue-100 text-blue-700 px-6 py-3 rounded-lg shadow hover:bg-blue-200"
+                    className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium text-base group bg-white hover:bg-blue-50 border border-blue-300 hover:border-blue-400 px-6 py-3 rounded-lg transition-all duration-200"
                 >
-                    <FaPlus />
+                    <FaPlus className="text-blue-400 group-hover:text-blue-600 transition-colors" />
                     <span>{t("addSearchProduct")}</span>
                 </button>
             </div>

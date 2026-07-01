@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Detail & Edit Pengguna CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Manajemen Pengguna — Modal Detail Pengguna &amp; Modal Edit Pengguna</span></div>
+
+<!-- Modal Detail Pengguna -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">A. Modal Detail Pengguna (User Details)</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px">
+    <div class="modal-box" style="max-width:680px">
+      <div class="modal-header" style="border-bottom:1px solid #000;padding:10px 14px">
+        <div class="modal-header-title" style="text-align:center;flex:1">User Details</div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div class="modal-body" style="padding:18px 24px">
+
+        <!-- Foto Profil (lingkaran, di atas tengah) -->
+        <div style="display:flex;justify-content:center;margin-bottom:16px">
+          <div class="img-ph circle" style="width:90px;height:90px"><span>Foto<br/>Profil</span></div>
+        </div>
+
+        <!-- Nama (centered) -->
+        <div style="text-align:center;font-size:13px;font-weight:bold;margin-bottom:14px">Budi Santoso</div>
+
+        <!-- Info detail (key-value rows, format flex justify-between) -->
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:9px">
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span style="font-weight:bold">Email:</span><span>budi@email.com</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span style="font-weight:bold">Role:</span><span>USER</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span style="font-weight:bold">Phone:</span><span>0812-xxxx-xxxx</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span style="font-weight:bold">Address:</span><span>Jl. Contoh No. 12, Yogyakarta</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span style="font-weight:bold">Birth Date:</span><span>01 Januari 1990</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span style="font-weight:bold">Gender:</span><span>MALE</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span style="font-weight:bold">Language Preference:</span><span>id</span></div>
+        </div>
+
+        <!-- Metadata (Created/Last Updated) -->
+        <div style="margin-top:14px;padding-top:10px;border-top:1px solid #ddd;display:flex;flex-direction:column;gap:8px;font-size:9px">
+          <div style="display:flex;justify-content:space-between"><span style="font-weight:bold">Created:</span><span style="text-align:right">10 Jan 2024, 09:00</span></div>
+          <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid #ddd"><span style="font-weight:bold">Last Updated:</span><span style="text-align:right">27 Apr 2026, 14:30</span></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="form-note">* Modal centered di tengah layar dengan overlay hitam transparan. Foto profil bulat di atas, nama di tengah, lalu key-value list. Tidak ada tombol footer (admin hanya melihat).</div>
+  </div>
+</div>
+
+<!-- Modal Edit Pengguna -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">B. Modal Edit Pengguna (hanya Peran &amp; Status)</div>
+<div class="screen">
+  <div style="padding:14px">
+    <div class="modal-box" style="max-width:480px">
+      <div class="modal-header">
+        <div class="modal-header-title">Perbarui Pengguna</div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:8px;color:#888;margin-bottom:8px;font-style:italic">
+          Catatan: admin hanya dapat mengubah <b>Peran</b> dan <b>Status Aktivasi</b>. Data pribadi (nama, telepon, alamat, dll.) hanya dapat diubah oleh pengguna sendiri di halaman Profil.
+        </div>
+
+        <!-- Field: Peran -->
+        <div class="form-group">
+          <div class="form-label" style="font-weight:bold">Peran <span style="color:#000">*</span></div>
+          <div class="form-select" style="color:#000">USER</div>
+          <div style="font-size:7px;color:#888;margin-top:2px">Pilih: ADMIN atau USER</div>
+        </div>
+
+        <!-- Field: Status Aktivasi -->
+        <div class="form-group">
+          <div class="form-label" style="font-weight:bold">Status <span style="color:#000">*</span></div>
+          <div class="form-select" style="color:#000">Aktif</div>
+          <div style="font-size:7px;color:#888;margin-top:2px">Pilih: Aktif atau Tidak Aktif</div>
+        </div>
+
+        <!-- Self-edit warning -->
+        <div style="background:#f5f5f5;border-left:2px solid #000;padding:6px 8px;font-size:8px;margin-top:8px;font-style:italic">
+          [Tampil jika admin sedang mengedit akunnya sendiri] Anda tidak dapat menonaktifkan akun Anda sendiri.
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <div class="btn btn-sm">Batal</div>
+        <div class="btn-primary btn-sm">Perbarui</div>
+      </div>
+    </div>
+    <div class="form-note">* Hanya 2 field yang dapat diubah: Peran (ADMIN/USER) dan Status (Aktif/Tidak Aktif). Status disabled bila admin mengedit dirinya sendiri (tidak bisa menonaktifkan akun sendiri).</div>
+  </div>
+</div>
+
+</div></body>
+</html>

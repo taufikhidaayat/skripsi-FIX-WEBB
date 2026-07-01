@@ -40,6 +40,11 @@ export class OrderController {
     return this.orderService.getAllOrdersByUserId(user.sub, query);
   }
 
+  @Get('first-purchase-check')
+  async checkFirstPurchaseDiscount(@CurrentUser() user: JwtPayload) {
+    return this.orderService.checkFirstPurchaseDiscount(user.sub);
+  }
+
   @Get('items/:id')
   async getItemsOrderById(
     @CurrentUser() user: JwtPayload,
@@ -167,23 +172,21 @@ export class OrderController {
 
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(RoleUser.ADMIN)
-  @Put('mark-as-delivery-failed/:id')
-  async markAsDeliveryFailed(
-    @CurrentUser() user: JwtPayload,
-    @Param('id') id: string,
-    @Body() body: { notes?: string },
-  ) {
-    return this.orderService.markAsDeliveryFailed(user.sub, id, body.notes);
-  }
-
-  @UseGuards(AuthGuard, RolesGuard)
-  @Roles(RoleUser.ADMIN)
   @Put('mark-as-done/:id')
   async markAsDoneOrder(
     @CurrentUser() user: JwtPayload,
     @Param('id') id: string,
   ) {
     return this.orderService.markAsDoneOrder(user.sub, id);
+  }
+
+  @Put('cancel/:id')
+  async cancelOrder(
+    @CurrentUser() user: JwtPayload,
+    @Param('id') id: string,
+  ) {
+    const isAdmin = user.role === RoleUser.ADMIN;
+    return this.orderService.cancelOrder(user.sub, id, isAdmin);
   }
 
   @Put(':id')

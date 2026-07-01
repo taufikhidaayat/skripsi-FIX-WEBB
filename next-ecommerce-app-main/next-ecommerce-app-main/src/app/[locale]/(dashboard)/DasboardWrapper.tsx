@@ -34,7 +34,9 @@ export default function DashboardWrapper() {
     return (
         <div className="flex flex-col gap-6 sm:gap-10">
             <Navbar />
-            <BannerSection banners={banners?.data} isPending={isPending} />
+            <div className="-mt-3 sm:-mt-6">
+                <BannerSection banners={banners?.data} isPending={isPending} />
+            </div>
 
             <RevealSection id="categories">
                 <CategorySection />

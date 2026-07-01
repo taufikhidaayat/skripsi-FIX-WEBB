@@ -10,6 +10,7 @@ type StateIndicatorProps = {
     errorDescription?: string;
     className?: string;
     isOverlay?: boolean;
+    fillParent?: boolean;
 };
 
 export default function StateIndicator(props: StateIndicatorProps) {
@@ -21,11 +22,14 @@ export default function StateIndicator(props: StateIndicatorProps) {
         errorDescription = "Maaf, terjadi kesalahan saat memuat data. Silakan coba lagi nanti.",
         className = "",
         isOverlay = false,
+        fillParent = false,
     } = props;
+
+    const fillClass = fillParent ? "h-full min-h-[300px]" : "py-12";
 
     if (isLoading) {
         const content = (
-            <div className={`flex flex-col items-center justify-center py-12 gap-4 ${className}`}>
+            <div className={`flex flex-col items-center justify-center gap-4 ${fillClass} ${className}`}>
                 <div className="w-10 h-10 border-t-4 border-b-4 border-gray-500 rounded-full animate-spin" />
                 <p className="text-gray-400 text-sm">{loadingMessage}</p>
             </div>
@@ -42,7 +46,7 @@ export default function StateIndicator(props: StateIndicatorProps) {
 
     if (isError) {
         return (
-            <div className={`flex flex-col items-center justify-center text-center py-12 px-4 ${className}`}>
+            <div className={`flex flex-col items-center justify-center text-center px-4 ${fillClass} ${className}`}>
                 <div className="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-4">
                     <HiOutlineExclamationTriangle className="text-red-500 text-2xl" />
                 </div>

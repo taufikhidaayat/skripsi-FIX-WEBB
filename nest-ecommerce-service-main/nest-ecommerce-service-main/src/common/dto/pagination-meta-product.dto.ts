@@ -62,4 +62,14 @@ export class ProductQueryDto extends PaginationMetaDto {
   @IsOptional()
   @IsString()
   brand?: string;
+
+  @ApiProperty({
+    required: false,
+    description:
+      'Pencarian persis (substring nama/kode) tanpa fuzzy. Dipakai POS/CMS. Kirim "true".',
+    example: 'true',
+  })
+  @IsOptional()
+  @IsString()
+  precise?: string;
 }

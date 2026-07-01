@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Wizard Verifikasi: Siap Diambil / Kirim Pesanan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Manajemen Pesanan — Wizard Verifikasi: Tahap 4 — Siap Diambil (PICKUP) / Kirim Pesanan (DELIVERY)</span></div>
+
+<!-- Variasi A: PICKUP — Tandai Siap Diambil -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi A — Tipe Pesanan: Ambil di Tempat (PICKUP)</div>
+<div class="screen" style="margin-bottom:18px">
+  <div style="padding:14px">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:1px;flex:1">
+          <div class="modal-header-title">Siap Diambil</div>
+          <div style="font-size:8px;color:#888">Order: ORD-2024-002</div>
+        </div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div style="padding:10px 12px;background:#fafafa;border-bottom:1px solid #ddd">
+        <div class="wizard-bar" style="border:none;padding:0;margin:0;background:transparent">
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Menunggu</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Verifikasi</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Diproses</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle active">4</div><div>Siap<br/>Diambil</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">5</div><div>Selesai</div></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom:10px">
+          <div style="font-size:11px;font-weight:bold">Tandai Siap Diambil</div>
+          <div style="font-size:9px;color:#666;margin-top:2px">Pesanan akan ditandai siap untuk diambil oleh customer</div>
+        </div>
+        <!-- List Item -->
+        <div style="border:1px solid #ddd;margin-bottom:10px;border-radius:4px;overflow:hidden">
+          <div style="display:flex;gap:8px;padding:8px;border-bottom:1px solid #eee;align-items:center">
+            <div class="img-ph" style="width:36px;height:36px;flex-shrink:0"><span>Prd</span></div>
+            <div style="flex:1;font-size:9px"><div style="font-weight:bold">Nama Produk A</div><div style="color:#666">2 x Rp 25.000</div></div>
+            <div style="font-size:9px;font-weight:bold;min-width:60px;text-align:right">Rp 50.000</div>
+          </div>
+        </div>
+        <div class="check-row" style="padding:8px;border:1px solid #ddd;background:#fafafa">
+          <div class="check-box">&#10003;</div>
+          <div>Saya telah memeriksa item dan setuju untuk menandai pesanan ini siap diambil oleh customer.</div>
+        </div>
+      </div>
+      <div style="padding:10px 12px;border-top:1px solid #ddd">
+        <div class="btn-primary btn-full" style="text-align:center;padding:7px">Tandai Siap Diambil</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Variasi B: DELIVERY — Kirim Pesanan -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi B — Tipe Pesanan: Pengantaran (DELIVERY)</div>
+<div class="screen">
+  <div style="padding:14px">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:1px;flex:1">
+          <div class="modal-header-title">Kirim Pesanan</div>
+          <div style="font-size:8px;color:#888">Order: ORD-2024-001</div>
+        </div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div style="padding:10px 12px;background:#fafafa;border-bottom:1px solid #ddd">
+        <div class="wizard-bar" style="border:none;padding:0;margin:0;background:transparent">
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Menunggu</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Verifikasi</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Diproses</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle active">4</div><div>Dikirim</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">5</div><div>Konfirmasi</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">6</div><div>Selesai</div></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom:10px">
+          <div style="font-size:11px;font-weight:bold">Kirim Pesanan</div>
+          <div style="font-size:9px;color:#666;margin-top:2px">Pesanan akan ditandai dalam pengiriman</div>
+        </div>
+        <!-- List Item -->
+        <div style="border:1px solid #ddd;margin-bottom:10px;border-radius:4px;overflow:hidden">
+          <div style="display:flex;gap:8px;padding:8px;border-bottom:1px solid #eee;align-items:center">
+            <div class="img-ph" style="width:36px;height:36px;flex-shrink:0"><span>Prd</span></div>
+            <div style="flex:1;font-size:9px"><div style="font-weight:bold">Nama Produk A</div><div style="color:#666">2 x Rp 25.000</div></div>
+            <div style="font-size:9px;font-weight:bold;min-width:60px;text-align:right">Rp 50.000</div>
+          </div>
+          <div style="display:flex;gap:8px;padding:8px;align-items:center">
+            <div class="img-ph" style="width:36px;height:36px;flex-shrink:0"><span>Prd</span></div>
+            <div style="flex:1;font-size:9px"><div style="font-weight:bold">Nama Produk B</div><div style="color:#666">1 x Rp 126.500</div></div>
+            <div style="font-size:9px;font-weight:bold;min-width:60px;text-align:right">Rp 126.500</div>
+          </div>
+        </div>
+        <div class="check-row" style="padding:8px;border:1px solid #ddd;background:#fafafa">
+          <div class="check-box">&#10003;</div>
+          <div>Saya telah memeriksa item dan setuju untuk mengirimkan pesanan ini ke customer.</div>
+        </div>
+      </div>
+      <div style="padding:10px 12px;border-top:1px solid #ddd">
+        <div class="btn-primary btn-full" style="text-align:center;padding:7px">Kirim Pesanan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

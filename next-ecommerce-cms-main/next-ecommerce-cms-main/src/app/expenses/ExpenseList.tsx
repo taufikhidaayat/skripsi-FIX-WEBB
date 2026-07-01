@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { FaEdit, FaInfoCircle, FaTrash } from "react-icons/fa";
 import { Expense } from "@/types/expense/expense";
 import { formatDate } from "@/utils/formatDate";
@@ -6,6 +7,7 @@ import { SORT_ORDER_ASC } from "@/lib/constant";
 import DataTable, { DataTableColumn } from "@/components/ui/table/DataTable";
 import { filterSortPaginate } from "@/utils/dataUtils";
 import { useDeleteExpense } from "@/satelite/services/expenseService";
+import ConfirmModal from "@/components/ui/modal/ConfirmModal";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
 import BrandListSkeleton from "@/components/skeletons/list/BrandListSkeleton";
@@ -47,7 +49,9 @@ export default function ExpenseList({
     onRefetch,
 }: ExpenseListProps) {
     const t = useTranslations("pages.expenses");
-    const { mutate: deleteExpense } = useDeleteExpense();
+    const tc = useTranslations("common");
+    const { mutate: deleteExpense, isPending: isDeleting } = useDeleteExpense();
+    const [deleteTarget, setDeleteTarget] = useState<Expense | null>(null);
 
     const columns: DataTableColumn[] = [
         { label: "#", key: "no" },
@@ -74,28 +78,29 @@ export default function ExpenseList({
         pageSize
     );
 
-    const handleDelete = (id: string | undefined) => {
-        if (!id) return;
-        if (!confirm(t("deleteConfirm"))) return;
+    const confirmDelete = () => {
+        if (!deleteTarget?.id) return;
 
-        deleteExpense(id, {
+        deleteExpense(deleteTarget.id, {
             onSuccess: () => {
                 toast.success(t("deleteSuccess"));
+                setDeleteTarget(null);
                 onRefetch();
             },
             onError: (error: unknown) => {
                 if (error instanceof AxiosError) {
-                    toast.error(t("deleteFailed") + (error.response?.data?.message || "Unknown error"));
+                    toast.error(t("deleteFailed") + (error.response?.data?.message || tc("unknownError")));
                 } else {
                     toast.error(t("deleteFailedGeneric"));
                 }
+                setDeleteTarget(null);
             },
         });
     };
 
     function renderRow(expense: Expense, index: number) {
         return (
-            <tr key={expense.id} className={`hover:bg-blue-50 ${index % 2 === 0 ? "bg-white" : "bg-gray-50"} border-t`}>
+            <tr key={expense.id} className="hover:bg-orange-50 transition-colors">
                 <td className="px-6 py-4 text-sm text-gray-800">{(currentPage - 1) * pageSize + index + 1}</td>
                 <td className="px-6 py-4 text-sm font-medium text-gray-900">{expense.name || "N/A"}</td>
                 <td className="px-6 py-4 text-sm text-gray-700">
@@ -122,7 +127,7 @@ export default function ExpenseList({
                 <td className="px-6 py-4 text-left">
                     <button
                         onClick={() => onClickDetail(expense.id)}
-                        className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded mx-1"
+                        className="bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700 px-3 py-2 rounded-lg mx-1 transition-colors"
                     >
                         <FaInfoCircle />
                     </button>
@@ -131,13 +136,13 @@ export default function ExpenseList({
                     <div className="flex justify-end gap-1">
                         <button
                             onClick={() => onUpdate(expense.id)}
-                            className="bg-blue-100 text-blue-600 hover:bg-blue-200 hover:text-blue-700 px-3 py-2 rounded"
+                            className="bg-blue-100 text-blue-600 hover:bg-blue-200 hover:text-blue-700 px-3 py-2 rounded-lg transition-colors"
                         >
                             <FaEdit />
                         </button>
                         <button
-                            onClick={() => handleDelete(expense.id)}
-                            className="bg-red-100 text-red-600 hover:bg-red-200 hover:text-red-700 px-3 py-2 rounded"
+                            onClick={() => setDeleteTarget(expense)}
+                            className="bg-red-100 text-red-600 hover:bg-red-200 hover:text-red-700 px-3 py-2 rounded-lg transition-colors"
                         >
                             <FaTrash />
                         </button>
@@ -148,13 +153,36 @@ export default function ExpenseList({
     }
 
     return (
-        <DataTable<Expense>
-            columns={columns}
-            data={paginatedExpenses}
-            loading={onLoading}
-            skeleton={<BrandListSkeleton />}
-            emptyText={t("noExpenses")}
-            renderRow={renderRow}
-        />
+        <>
+            <DataTable<Expense>
+                columns={columns}
+                data={paginatedExpenses}
+                loading={onLoading}
+                skeleton={<BrandListSkeleton />}
+                emptyText={t("noExpenses")}
+                renderRow={renderRow}
+            />
+
+            <ConfirmModal
+                isOpen={!!deleteTarget}
+                onClose={() => setDeleteTarget(null)}
+                onConfirm={confirmDelete}
+                title={t("deleteTitle")}
+                message={
+                    <>
+                        {deleteTarget?.name && (
+                            <span className="mb-3 inline-block rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 font-semibold text-blue-700">
+                                {deleteTarget.name}
+                            </span>
+                        )}
+                        <span className="block">{t("deleteConfirm")}</span>
+                    </>
+                }
+                confirmLabel={tc("delete")}
+                cancelLabel={tc("cancel")}
+                variant="danger"
+                isLoading={isDeleting}
+            />
+        </>
     );
 }

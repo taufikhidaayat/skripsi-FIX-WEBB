@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wireframe – Halaman Beranda</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #fff;
+        padding: 40px 24px;
+        color: #000;
+    }
+
+    .page-wrapper {
+        max-width: 980px;
+        margin: 0 auto;
+    }
+
+    /* ── Title box ── */
+    .page-title-box {
+        border: 2px solid #000;
+        background: #fff;
+        text-align: center;
+        padding: 10px 20px;
+        margin-bottom: 16px;
+    }
+    .page-title-box span {
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    /* ── Outer screen frame ── */
+    .screen {
+        border: 2px solid #000;
+        background: #fff;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       HEADER: Main Navbar
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .main-navbar {
+        border-bottom: 1px solid #000;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+    }
+    .logo-box {
+        border: 1px solid #000;
+        padding: 7px 16px;
+        font-size: 11px;
+        font-weight: bold;
+        text-align: center;
+        white-space: nowrap;
+        min-width: 90px;
+    }
+    .search-box {
+        flex: 1;
+        border: 1px solid #000;
+        padding: 7px 10px;
+        font-size: 10px;
+        color: #777;
+    }
+    .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .nav-btn {
+        border: 1px solid #000;
+        padding: 5px 10px;
+        font-size: 10px;
+        white-space: nowrap;
+        background: #fff;
+    }
+    .cart-btn {
+        position: relative;
+        padding-right: 22px;
+    }
+    .cart-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #000;
+        color: #fff;
+        border-radius: 50%;
+        width: 14px;
+        height: 14px;
+        font-size: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       Announcement Bar
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .announcement-bar {
+        background: #000;
+        color: #fff;
+        text-align: center;
+        font-size: 10px;
+        padding: 6px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    .announcement-close {
+        position: absolute;
+        right: 12px;
+        font-size: 13px;
+        color: #fff;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SUB-NAVBAR (anchor scroll links)
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .sub-navbar {
+        border-bottom: 1px solid #000;
+        padding: 7px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fafafa;
+    }
+    .sub-left { display: flex; gap: 20px; }
+    .sub-link {
+        font-size: 10px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 1px;
+    }
+    .sub-right { display: flex; align-items: center; gap: 10px; }
+    .sub-link-right {
+        font-size: 10px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 1px;
+    }
+    .sub-email-btn {
+        border: 1px solid #000;
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 10px;
+        background: #000;
+        color: #fff;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       GENERIC SECTION BLOCK
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .section {
+        padding: 14px 16px;
+        border-top: 1px solid #ddd;
+    }
+    .section-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+    .section-title-group { display: flex; flex-direction: column; gap: 2px; }
+    .section-heading {
+        font-size: 13px;
+        font-weight: bold;
+        border-left: 3px solid #000;
+        padding-left: 7px;
+    }
+    .section-subtitle {
+        font-size: 9px;
+        color: #555;
+        padding-left: 10px;
+    }
+    .view-all-btn {
+        border: 1px solid #000;
+        padding: 4px 12px;
+        font-size: 9px;
+        white-space: nowrap;
+        background: #fff;
+        flex-shrink: 0;
+        align-self: center;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       BANNER SECTION — carousel sederhana
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .banner-wrap { padding: 14px 16px; border-top: 1px solid #ddd; }
+    .banner-box {
+        border: 1px solid #000;
+        background: #ddd;
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+    }
+    .banner-arrow {
+        border: 1px solid #000;
+        background: #fff;
+        width: 26px; height: 26px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+    .banner-content { flex: 1; text-align: center; }
+    .b-type  { font-size: 9px; color: #555; margin-bottom: 4px; }
+    .b-title { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+    .b-desc  { font-size: 10px; color: #444; margin-bottom: 8px; }
+    .b-btn {
+        display: inline-block;
+        border: 1px solid #000;
+        background: #000;
+        color: #fff;
+        padding: 4px 14px;
+        font-size: 10px;
+    }
+    .dots-row {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 8px;
+    }
+    .dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        border: 1px solid #000;
+        background: #ccc;
+    }
+    .dot.active { background: #000; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       KATEGORI — Horizontal scroll carousel
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .category-scroll-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .scroll-arrow {
+        border: 1px solid #000;
+        background: #fff;
+        width: 22px; height: 22px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+    .category-row {
+        display: flex;
+        gap: 8px;
+        overflow: hidden;
+        flex: 1;
+    }
+    .cat-card {
+        border: 1px solid #000;
+        min-width: 100px;
+        height: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 8px;
+        background: #e8e8e8;
+        position: relative;
+        flex-shrink: 0;
+    }
+    .cat-text-group { display: flex; flex-direction: column; gap: 1px; }
+    .cat-name { font-size: 10px; font-weight: bold; }
+    .cat-sub { font-size: 8px; color: #555; }
+    .cat-img-area {
+        align-self: flex-end;
+        border: 1px dashed #888;
+        width: 38px; height: 38px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 8px; color: #888;
+        background: #fff;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       PROMOTIONS SECTION (asymmetric grid, no heading)
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .promo-grid {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        grid-template-rows: 80px 80px;
+        gap: 4px;
+    }
+    .promo-main {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        border: 1px solid #000;
+        background: #ccc;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 9px; color: #555;
+        position: relative; overflow: hidden;
+    }
+    .promo-side-top {
+        grid-column: 2;
+        grid-row: 1;
+        border: 1px solid #000;
+        background: #d5d5d5;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 8px; color: #666;
+        position: relative; overflow: hidden;
+    }
+    .promo-bottom-left {
+        grid-column: 1;
+        grid-row: 3;
+        border: 1px solid #000;
+        background: #d0d0d0;
+        height: 60px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 8px; color: #666;
+    }
+    .promo-bottom-right {
+        grid-column: 2;
+        grid-row: 3;
+        border: 1px solid #000;
+        background: #d0d0d0;
+        height: 60px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 8px; color: #666;
+    }
+    .promo-grid-full {
+        display: grid;
+        grid-template-areas:
+            "main side"
+            "main side"
+            "b1 b2";
+        grid-template-columns: 3fr 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 4px;
+    }
+    .pg-main  { grid-area: main; }
+    .pg-side  { grid-area: side; }
+    .pg-b1    { grid-area: b1; }
+    .pg-b2    { grid-area: b2; }
+
+    .promo-img {
+        border: 1px solid #000;
+        background: #ccc;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 9px; color: #555;
+        position: relative; overflow: hidden;
+    }
+    .promo-img::before {
+        content: "";
+        position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background:
+            linear-gradient(to bottom right,
+                transparent calc(50% - 0.5px), #aaa calc(50% - 0.5px),
+                #aaa calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+            linear-gradient(to top right,
+                transparent calc(50% - 0.5px), #aaa calc(50% - 0.5px),
+                #aaa calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .promo-img span { position: relative; z-index: 1; background: rgba(255,255,255,0.7); padding: 1px 4px; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       PRODUK REKOMENDASI
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+    }
+    .product-card {
+        border: 1px solid #000;
+        font-size: 9px;
+        overflow: hidden;
+    }
+    .product-img {
+        background: #ddd;
+        height: 88px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9px;
+        color: #555;
+        position: relative;
+    }
+    .product-img::before {
+        content: "";
+        position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background:
+            linear-gradient(to bottom right,
+                transparent calc(50% - 0.5px), #bbb calc(50% - 0.5px),
+                #bbb calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+            linear-gradient(to top right,
+                transparent calc(50% - 0.5px), #bbb calc(50% - 0.5px),
+                #bbb calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .product-img span { position: relative; z-index: 1; background: rgba(255,255,255,0.7); padding: 1px 4px; }
+    .disc-badge {
+        position: absolute;
+        top: 0; right: 0; z-index: 2;
+        background: #000; color: #fff;
+        font-size: 7px; padding: 1px 4px;
+        border-radius: 0 0 0 4px;
+    }
+    .cat-badge {
+        position: absolute;
+        bottom: 0; left: 0; z-index: 2;
+        background: #888; color: #fff;
+        font-size: 7px; padding: 1px 4px;
+        border-radius: 0 4px 0 0;
+    }
+    .product-body { padding: 6px; }
+    .pbrand { font-size: 8px; color: #777; text-transform: uppercase; margin-bottom: 1px; }
+    .pname  { font-weight: bold; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pweight { font-size: 8px; color: #888; margin-bottom: 2px; }
+    .pstars { margin-bottom: 3px; font-size: 8px; }
+    .pold   { text-decoration: line-through; color: #888; font-size: 8px; }
+    .pnew   { font-weight: bold; margin-bottom: 4px; }
+    .add-cart-btn {
+        border: 1px solid #000;
+        padding: 3px 0;
+        font-size: 8px;
+        text-align: center;
+        background: #fff;
+        width: 100%;
+        display: block;
+    }
+
+    .center-row { text-align: center; margin-top: 12px; }
+    .outline-btn {
+        display: inline-block;
+        border: 1px solid #000;
+        padding: 6px 22px;
+        font-size: 10px;
+        background: #fff;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       OFFER SECTION — full-width banner, no heading
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .offer-wrap { padding: 14px 16px; border-top: 1px solid #ddd; }
+    .offer-img {
+        border: 1px solid #000;
+        background: #ccc;
+        height: 100px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 9px; color: #555;
+        position: relative; overflow: hidden;
+        border-radius: 4px;
+    }
+    .offer-img::before {
+        content: "";
+        position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background:
+            linear-gradient(to bottom right,
+                transparent calc(50% - 0.5px), #aaa calc(50% - 0.5px),
+                #aaa calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+            linear-gradient(to top right,
+                transparent calc(50% - 0.5px), #aaa calc(50% - 0.5px),
+                #aaa calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .offer-img span { position: relative; z-index: 1; background: rgba(255,255,255,0.75); padding: 2px 6px; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       BRAND — grid 6 kolom, kartu circular logo
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .brand-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+    }
+    .brand-card {
+        border: 1px solid #000;
+        background: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 6px;
+        gap: 6px;
+        min-height: 80px;
+    }
+    .brand-logo-circle {
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        border: 1px solid #aaa;
+        background: #ddd;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 7px; color: #666;
+        position: relative; overflow: hidden;
+        flex-shrink: 0;
+    }
+    .brand-logo-circle::before {
+        content: "";
+        position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 50%;
+        background:
+            linear-gradient(to bottom right,
+                transparent calc(50% - 0.5px), #bbb calc(50% - 0.5px),
+                #bbb calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+            linear-gradient(to top right,
+                transparent calc(50% - 0.5px), #bbb calc(50% - 0.5px),
+                #bbb calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .brand-logo-circle span { position: relative; z-index: 1; background: rgba(255,255,255,0.7); padding: 0 2px; font-size: 7px; }
+    .brand-card-name { font-size: 8px; text-align: center; font-weight: bold; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       FAQ — 2-column: gambar kiri, accordion kanan
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .faq-layout {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    .faq-img-col { flex: 0 0 220px; }
+    .faq-img-placeholder {
+        border: 1px solid #000;
+        background: #ddd;
+        height: 200px;
+        border-radius: 4px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 9px; color: #555;
+        position: relative; overflow: hidden;
+    }
+    .faq-img-placeholder::before {
+        content: "";
+        position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background:
+            linear-gradient(to bottom right,
+                transparent calc(50% - 0.5px), #bbb calc(50% - 0.5px),
+                #bbb calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+            linear-gradient(to top right,
+                transparent calc(50% - 0.5px), #bbb calc(50% - 0.5px),
+                #bbb calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .faq-img-placeholder span { position: relative; z-index: 1; background: rgba(255,255,255,0.75); padding: 2px 6px; }
+    .faq-accordion-col { flex: 1; }
+    .faq-list { display: flex; flex-direction: column; gap: 5px; }
+    .faq-item { border: 1px solid #000; }
+    .faq-q {
+        padding: 8px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 10px;
+        font-weight: bold;
+    }
+    .faq-toggle { font-size: 14px; font-weight: normal; }
+    .faq-a {
+        padding: 6px 10px 8px;
+        font-size: 9px;
+        color: #444;
+        border-top: 1px dashed #999;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       FOOTER (4-kolom)
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .footer {
+        background: #111;
+        color: #fff;
+        padding: 16px;
+    }
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 12px;
+    }
+    .footer-col h4 {
+        font-size: 10px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        border-bottom: 1px solid #444;
+        padding-bottom: 4px;
+    }
+    .footer-col p {
+        font-size: 9px;
+        color: #bbb;
+        margin-bottom: 3px;
+    }
+    .footer-bottom {
+        border-top: 1px solid #333;
+        padding-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 9px;
+        color: #777;
+    }
+
+    /* ── Diagonal image placeholder helper ── */
+    .img-placeholder {
+        border: 1px dashed #888;
+        background: #ddd;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 9px; color: #666;
+        position: relative; overflow: hidden;
+    }
+    .img-placeholder::before {
+        content: "";
+        position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background:
+            linear-gradient(to bottom right,
+                transparent calc(50% - 0.5px), #bbb calc(50% - 0.5px),
+                #bbb calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+            linear-gradient(to top right,
+                transparent calc(50% - 0.5px), #bbb calc(50% - 0.5px),
+                #bbb calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .img-placeholder span { position: relative; z-index: 1; background: rgba(255,255,255,0.75); padding: 1px 4px; }
+
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- Title Box -->
+    <div class="page-title-box">
+        <span>Halaman Beranda</span>
+    </div>
+
+    <!-- Screen Frame -->
+    <div class="screen">
+
+        <!-- ═══════════════════════════════════════
+             HEADER
+             Layer 1: Main Navbar
+        ═══════════════════════════════════════ -->
+        <div class="main-navbar">
+            <div class="logo-box">Logo Toko</div>
+            <div class="search-box">Cari produk...</div>
+            <div class="nav-controls">
+                <div class="nav-btn">ID / EN</div>
+                <div class="nav-btn">Masuk</div>
+                <div class="nav-btn" style="background:#000;color:#fff;">Daftar</div>
+            </div>
+        </div>
+
+        <!-- Layer 2: Announcement Bar -->
+        <div class="announcement-bar">
+            Teks Pengumuman Aktif Toko
+            <span class="announcement-close">&times;</span>
+        </div>
+
+        <!-- Layer 3: Sub-Navbar (anchor scroll) -->
+        <div class="sub-navbar">
+            <div class="sub-left">
+                <span class="sub-link">Produk</span>
+                <span class="sub-link">Kategori</span>
+                <span class="sub-link">Brand</span>
+            </div>
+            <div class="sub-right">
+                <span class="sub-link-right">FAQ</span>
+                <span class="sub-email-btn">Email Dukungan</span>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             BANNER SECTION
+             Layout 2-kolom: teks kiri | gambar kanan
+             Carousel statis (bukan dari CMS)
+        ═══════════════════════════════════════ -->
+        <div class="banner-wrap">
+            <div class="banner-box">
+                <div class="banner-arrow">&lt;</div>
+                <div class="banner-content">
+                    <div class="b-type">Carousel / Slider Banner</div>
+                    <div class="b-title">Judul Banner</div>
+                    <div class="b-desc">Deskripsi atau slogan singkat</div>
+                    <div class="b-btn">Tombol Aksi</div>
+                </div>
+                <div class="banner-arrow">&gt;</div>
+            </div>
+            <div class="dots-row">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             SEKSI KATEGORI
+             Horizontal scroll carousel dengan tombol panah
+        ═══════════════════════════════════════ -->
+        <div class="section" id="categories">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <div class="section-heading">Belanja Berdasarkan Kategori</div>
+                    <div class="section-subtitle">Jelajahi koleksi produk berkualitas yang dikurasi sesuai kebutuhan Anda.</div>
+                </div>
+                <div class="view-all-btn">Lihat Semua Kategori</div>
+            </div>
+            <div class="category-scroll-wrap">
+                <div class="scroll-arrow">&lt;</div>
+                <div class="category-row">
+                    <div class="cat-card">
+                        <div class="cat-text-group">
+                            <div class="cat-name">Galeri Maduku</div>
+                            <div class="cat-sub">Menjaga kesehatan</div>
+                        </div>
+                        <div class="cat-img-area">Gambar</div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-text-group">
+                            <div class="cat-name">Roti &amp; Kue</div>
+                            <div class="cat-sub">Lezat &amp; bergizi</div>
+                        </div>
+                        <div class="cat-img-area">Gambar</div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-text-group">
+                            <div class="cat-name">Minuman</div>
+                            <div class="cat-sub">Minuman menyegarkan</div>
+                        </div>
+                        <div class="cat-img-area">Gambar</div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-text-group">
+                            <div class="cat-name">Makanan Instan</div>
+                            <div class="cat-sub">Makan cepat saji</div>
+                        </div>
+                        <div class="cat-img-area">Gambar</div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-text-group">
+                            <div class="cat-name">Camilan</div>
+                            <div class="cat-sub">Manjakan diri Anda</div>
+                        </div>
+                        <div class="cat-img-area">Gambar</div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-text-group">
+                            <div class="cat-name">Kebutuhan Rumah</div>
+                            <div class="cat-sub">Kebutuhan harian</div>
+                        </div>
+                        <div class="cat-img-area">Gambar</div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-text-group">
+                            <div class="cat-name">Perawatan Pribadi</div>
+                            <div class="cat-sub">Selalu segar</div>
+                        </div>
+                        <div class="cat-img-area">Gambar</div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-text-group">
+                            <div class="cat-name">Produk Susu</div>
+                            <div class="cat-sub">Susu &amp; keju</div>
+                        </div>
+                        <div class="cat-img-area">Gambar</div>
+                    </div>
+                </div>
+                <div class="scroll-arrow">&gt;</div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             PROMOSI — grid asimetris, tanpa heading
+             Main besar (kiri 3/4) + side kecil (kanan 1/4)
+             + 2 banner bawah sejajar
+        ═══════════════════════════════════════ -->
+        <div class="section">
+            <div style="display:grid; grid-template-columns:3fr 1fr; grid-template-rows:100px 80px; gap:4px;">
+                <!-- main promo: span 2 baris -->
+                <div class="promo-img" style="grid-column:1; grid-row:1/3;">
+                    <span>Banner Promosi Utama (Gambar)</span>
+                </div>
+                <!-- side top -->
+                <div class="promo-img" style="grid-column:2; grid-row:1;">
+                    <span>Gambar</span>
+                </div>
+                <!-- side bottom -->
+                <div class="promo-img" style="grid-column:2; grid-row:2;">
+                    <span>Gambar</span>
+                </div>
+            </div>
+            <!-- Baris bawah: 2 banner sejajar -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:4px;">
+                <div class="promo-img" style="height:60px;"><span>Banner Promosi (Gambar)</span></div>
+                <div class="promo-img" style="height:60px;"><span>Banner Promosi (Gambar)</span></div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             PRODUK REKOMENDASI — grid 5 kolom
+        ═══════════════════════════════════════ -->
+        <div class="section" id="products">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <div class="section-heading">Produk Rekomendasi</div>
+                    <div class="section-subtitle">Jelajahi pilihan produk berkualitas terbaik khusus untuk Anda</div>
+                </div>
+                <div class="view-all-btn">Lihat Semua Produk</div>
+            </div>
+            <div class="product-grid">
+
+                <!-- Kartu 1: ada diskon -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <div class="disc-badge">-XX%</div>
+                        <div class="cat-badge">Kategori</div>
+                        <span>Gambar</span>
+                    </div>
+                    <div class="product-body">
+                        <div class="pbrand">Brand XX</div>
+                        <div class="pname">Nama Produk</div>
+                        <div class="pweight">XXX gr / pcs</div>
+                        <div class="pstars">★ X.X (X)</div>
+                        <div class="pold">Rp XX.XXX</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                            <div class="pnew">Rp XX.XXX</div>
+                            <div class="add-cart-btn" style="width:auto;padding:4px 7px">[K]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 2: tanpa diskon -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <div class="cat-badge">Kategori</div>
+                        <span>Gambar</span>
+                    </div>
+                    <div class="product-body">
+                        <div class="pbrand">Brand XX</div>
+                        <div class="pname">Nama Produk</div>
+                        <div class="pweight">XXX gr / pcs</div>
+                        <div class="pstars">★ X.X (X)</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                            <div class="pnew">Rp XX.XXX</div>
+                            <div class="add-cart-btn" style="width:auto;padding:4px 7px">[K]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 3: ada diskon -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <div class="disc-badge">-XX%</div>
+                        <div class="cat-badge">Kategori</div>
+                        <span>Gambar</span>
+                    </div>
+                    <div class="product-body">
+                        <div class="pbrand">Brand XX</div>
+                        <div class="pname">Nama Produk</div>
+                        <div class="pweight">XXX gr / pcs</div>
+                        <div class="pstars">★ X.X (X)</div>
+                        <div class="pold">Rp XX.XXX</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                            <div class="pnew">Rp XX.XXX</div>
+                            <div class="add-cart-btn" style="width:auto;padding:4px 7px">[K]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 4: tanpa diskon -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <div class="cat-badge">Kategori</div>
+                        <span>Gambar</span>
+                    </div>
+                    <div class="product-body">
+                        <div class="pbrand">Brand XX</div>
+                        <div class="pname">Nama Produk</div>
+                        <div class="pweight">XXX gr / pcs</div>
+                        <div class="pstars">★ X.X (X)</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                            <div class="pnew">Rp XX.XXX</div>
+                            <div class="add-cart-btn" style="width:auto;padding:4px 7px">[K]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 5: ada diskon, habis stok -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <div class="disc-badge">-XX%</div>
+                        <div class="cat-badge">Kategori</div>
+                        <span>Gambar</span>
+                        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:3"><span style="background:rgba(0,0,0,0.7);color:#fff;font-size:7px;padding:2px 5px;border-radius:10px">Habis</span></div>
+                    </div>
+                    <div class="product-body">
+                        <div class="pbrand">Brand XX</div>
+                        <div class="pname">Nama Produk</div>
+                        <div class="pweight">XXX gr / pcs</div>
+                        <div class="pstars">★ X.X (X)</div>
+                        <div class="pold">Rp XX.XXX</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                            <div class="pnew">Rp XX.XXX</div>
+                            <div class="add-cart-btn" style="width:auto;padding:4px 7px;opacity:0.4">[K]</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             OFFER SECTION — banner penawaran full-width
+             Tanpa heading, hanya gambar banner
+        ═══════════════════════════════════════ -->
+        <div class="offer-wrap">
+            <div class="offer-img">
+                <span>Banner Penawaran (Gambar)</span>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             BRAND — grid 6 kolom, logo bulat + nama
+        ═══════════════════════════════════════ -->
+        <div class="section" id="brands">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <div class="section-heading">Belanja Berdasarkan Brand</div>
+                    <div class="section-subtitle">Temukan brand terbaik dan belanja produk terpercaya.</div>
+                </div>
+                <div class="view-all-btn">Lihat Semua Brand</div>
+            </div>
+            <div class="brand-grid">
+                <div class="brand-card">
+                    <div class="brand-logo-circle"><span>Gambar</span></div>
+                    <div class="brand-card-name">Brand A</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-logo-circle"><span>Gambar</span></div>
+                    <div class="brand-card-name">Brand B</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-logo-circle"><span>Gambar</span></div>
+                    <div class="brand-card-name">Brand C</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-logo-circle"><span>Gambar</span></div>
+                    <div class="brand-card-name">Brand D</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-logo-circle"><span>Gambar</span></div>
+                    <div class="brand-card-name">Brand E</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-logo-circle"><span>Gambar</span></div>
+                    <div class="brand-card-name">Brand F</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             FAQ — 2-kolom: gambar kiri, accordion kanan
+        ═══════════════════════════════════════ -->
+        <div class="section" id="faqs">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <div class="section-heading">FAQ</div>
+                    <div class="section-subtitle">Pertanyaan yang sering diajukan</div>
+                </div>
+            </div>
+            <div class="faq-layout">
+                <!-- Gambar kiri -->
+                <div class="faq-img-col">
+                    <div class="faq-img-placeholder">
+                        <span>Foto Toko</span>
+                    </div>
+                    <!-- Kartu Lokasi Toko (StoreLocationCard) — di bawah foto, alamat sinkron dgn Pengaturan Toko -->
+                    <div style="border:1px solid #000;margin-top:8px">
+                        <div style="display:flex;gap:8px;align-items:center;padding:7px 9px;border-bottom:1px solid #ddd">
+                            <div style="width:24px;height:24px;border:1px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0"></div>
+                            <div>
+                                <div style="font-size:10px;font-weight:bold">Toko Langgananku</div>
+                                <div style="font-size:7px;color:#666">Kunjungi toko kami langsung</div>
+                            </div>
+                        </div>
+                        <div style="padding:7px 9px">
+                            <div style="font-size:8px;color:#555;line-height:1.4">Jl. Contoh No. 1, Kel. Contoh, Kec. Mlati, Kab. Sleman, DI Yogyakarta 55284</div>
+                            <div class="btn" style="display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:7px;font-size:9px;border-color:#4285f4;color:#4285f4">Buka di Google Maps</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Accordion FAQ kanan -->
+                <div class="faq-accordion-col">
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-q">
+                                Apakah ada layanan pengiriman ke rumah?
+                                <span class="faq-toggle">&#8963;</span>
+                            </div>
+                            <div class="faq-a">
+                                Ya, tersedia layanan pengiriman ke rumah dengan minimum pembelian tertentu dan jangkauan area yang telah ditentukan.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-q">
+                                Bagaimana cara melakukan pemesanan?
+                                <span class="faq-toggle">&#8964;</span>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-q">
+                                Apakah ada minimal pembelian untuk pengiriman?
+                                <span class="faq-toggle">&#8964;</span>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-q">
+                                Berapa lama waktu pengiriman?
+                                <span class="faq-toggle">&#8964;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+             FOOTER — 4 kolom
+        ═══════════════════════════════════════ -->
+        <div class="footer">
+            <div class="footer-grid">
+                <!-- Kolom 1: Brand/Tentang — logo + deskripsi saja (sesuai Footer.tsx) -->
+                <div class="footer-col">
+                    <h4>Logo Toko</h4>
+                    <p>Deskripsi singkat toko (tagline).</p>
+                </div>
+                <!-- Kolom 2: Tautan Cepat -->
+                <div class="footer-col">
+                    <h4>Tautan Cepat</h4>
+                    <p>Produk</p>
+                    <p>Kategori</p>
+                    <p>Brand</p>
+                    <p>Pesanan</p>
+                </div>
+                <!-- Kolom 3: Bantuan -->
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
+                    <p>FAQ</p>
+                    <p>Support Kami</p>
+                    <p>Profil Saya</p>
+                </div>
+                <!-- Kolom 4: Hubungi Kami — tombol WhatsApp + lokasi singkat (alamat lengkap ada di kartu FAQ) -->
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <p style="display:inline-block;border:1px solid #000;background:#000;color:#fff;border-radius:14px;padding:3px 10px;font-weight:bold">[WA] Chat Admin</p>
+                    <p style="margin-top:6px">Yogyakarta, Indonesia</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; XXXX Nama Toko — All rights reserved</span>
+                <span>Made with ♥ Yogyakarta</span>
+            </div>
+        </div>
+
+    </div><!-- end .screen -->
+
+
+</div>
+</body>
+</html>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { BiChevronDown } from "react-icons/bi";
 import { Banner } from "@/types/banner/banner";
 import FAQImageSkeleton from "@/components/skeletons/dashboard/FAQImageSkeleton";
+import StoreLocationCard from "@/components/maps/StoreLocationCard";
 import { DEFAULT_BANNER_FAQ } from "@/lib/constant";
 import { useTranslations } from "next-intl";
 import { useScrollReveal } from "@/utils/useScrollReveal";
@@ -92,12 +93,12 @@ export default function FAQSection({ banners = [], isPending = false }: FAQSecti
                 {/* Left Image */}
                 <div
                     ref={imageRef}
-                    className={`scroll-reveal-left ${imageVisible ? 'visible' : ''} relative flex-shrink-0 w-full lg:w-[40%] flex mb-2 lg:mb-0`}
+                    className={`scroll-reveal-left ${imageVisible ? 'visible' : ''} relative flex-shrink-0 w-full lg:w-[40%] flex flex-col mb-2 lg:mb-0`}
                 >
                     {isPending ? (
                         <FAQImageSkeleton />
                     ) : (
-                        <div className="relative w-full h-auto flex-1 bg-white rounded-2xl shadow-lg overflow-hidden group">
+                        <div className="relative w-full h-auto bg-white rounded-2xl shadow-lg overflow-hidden group">
                             <Image
                                 src={imageSrc}
                                 alt={imageAlt}
@@ -108,6 +109,9 @@ export default function FAQSection({ banners = [], isPending = false }: FAQSecti
                             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl" />
                         </div>
                     )}
+
+                    {/* Store location — auto-syncs with coordinates from Store Settings */}
+                    <StoreLocationCard />
                 </div>
 
                 {/* FAQ List */}

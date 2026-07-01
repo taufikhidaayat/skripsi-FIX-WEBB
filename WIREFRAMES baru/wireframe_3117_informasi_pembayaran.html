@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Informasi Pembayaran</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.countdown{border:1px solid #000;padding:4px 10px;font-size:10px;font-weight:bold;display:inline-block;letter-spacing:2px;margin-top:4px}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Detail Pesanan — Komponen Informasi Pembayaran</span></div>
+
+<!-- Variasi A: Status Belum Bayar (Unpaid) -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi A — Belum Dibayar (Pilih Metode Pembayaran)</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px;max-width:500px">
+    <div class="info-card" style="margin-bottom:0">
+      <div class="info-card-title">Informasi Pembayaran</div>
+      <div style="font-size:9px;color:#666;margin-bottom:8px">Pilih metode pembayaran untuk melanjutkan:</div>
+
+      <!-- Radio Transfer Bank -->
+      <div style="border:1px solid #000;padding:8px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px">
+        <div style="width:13px;height:13px;border-radius:50%;border:2px solid #000;background:#000;flex-shrink:0"></div>
+        <div style="font-size:9px;font-weight:bold">Transfer Bank</div>
+      </div>
+      <!-- Radio QRIS -->
+      <div style="border:1px solid #aaa;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;gap:8px">
+        <div style="width:13px;height:13px;border-radius:50%;border:2px solid #aaa;background:#fff;flex-shrink:0"></div>
+        <div style="font-size:9px;color:#666">QRIS</div>
+      </div>
+
+      <!-- Info batas pergantian -->
+      <div style="border:1px dashed #aaa;padding:6px;margin-bottom:6px;font-size:8px;color:#666">
+        Batas pergantian metode: <strong>3x</strong> &bull; Tersisa: <strong>2x</strong> percobaan<br/>
+        Jeda pergantian berikutnya: <span class="countdown">01:45</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Variasi B: Bukti Pembayaran Dikirim (Menunggu Konfirmasi) -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi B — Bukti Dikirim, Menunggu Konfirmasi Admin</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px;max-width:500px">
+    <div class="info-card" style="margin-bottom:0">
+      <div class="info-card-title">Informasi Pembayaran</div>
+      <div style="font-size:9px;color:#666;margin-bottom:8px">Bukti pembayaran telah dikirim dan sedang menunggu konfirmasi dari admin.</div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div class="img-ph" style="width:90px;height:90px;flex-shrink:0"><span>Bukti Bayar</span></div>
+        <div style="flex:1">
+          <div class="info-row"><span class="info-key">Metode</span><span class="info-val">Transfer Bank</span></div>
+          <div class="info-row"><span class="info-key">ID Transaksi</span><span class="info-val">TXN-20240420-001</span></div>
+          <div class="info-row"><span class="info-key">Status</span><span class="info-val"><span class="badge-dashed">Menunggu Verifikasi</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Variasi C: Pembayaran Ditolak -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi C — Pembayaran Ditolak Admin</div>
+<div class="screen">
+  <div style="padding:14px;max-width:500px">
+    <div class="info-card" style="margin-bottom:0">
+      <div class="info-card-title">Informasi Pembayaran</div>
+      <div style="border:1px solid #000;background:#f5f5f5;padding:7px;margin-bottom:8px;font-size:8px">
+        <div style="font-weight:bold;margin-bottom:2px">Pembayaran Ditolak</div>
+        <div style="color:#555">Alasan: Bukti pembayaran tidak sesuai / tidak terbaca. Silakan kirim ulang dengan bukti yang valid.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div class="img-ph" style="width:90px;height:90px;flex-shrink:0"><span>Bukti Lama</span></div>
+        <div style="flex:1">
+          <div class="info-row"><span class="info-key">Metode</span><span class="info-val">QRIS</span></div>
+          <div class="info-row"><span class="info-key">Status</span><span class="info-val"><span class="badge-outline">Ditolak</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

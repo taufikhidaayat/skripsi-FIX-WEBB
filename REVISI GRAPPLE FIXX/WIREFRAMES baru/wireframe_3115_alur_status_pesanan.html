@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Alur Status Pesanan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Detail Pesanan — Alur Status Pesanan</span></div>
+
+<!-- Variasi 1: Tipe Pengiriman (Delivery) -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi A — Pesanan Pengiriman (Delivery)</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px">
+    <div style="font-size:9px;color:#666;margin-bottom:8px">Alur status untuk pesanan dengan tipe pengiriman:</div>
+    <div class="order-flow">
+      <div class="of-step">
+        <div class="of-icon done">&#10003;</div>
+        <div class="of-label">Menunggu Pembayaran</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon done">&#10003;</div>
+        <div class="of-label">Memverifikasi Pembayaran</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon active">3</div>
+        <div class="of-label">Mempersiapkan Pesanan</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon">4</div>
+        <div class="of-label">Dalam Pengiriman</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon">5</div>
+        <div class="of-label">Terkirim</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon">6</div>
+        <div class="of-label">Selesai</div>
+      </div>
+    </div>
+    <div style="font-size:8px;color:#666;margin-top:8px;border:1px dashed #ccc;padding:5px">
+      Keterangan: &#9679; hitam = tahap telah dilalui &nbsp;|&nbsp; &#9679; abu-abu = tahap aktif saat ini &nbsp;|&nbsp; &#9675; putih = tahap belum dicapai
+    </div>
+  </div>
+</div>
+
+<!-- Variasi 2: Tipe Ambil di Toko (Pickup) -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi B — Pesanan Ambil di Toko (Pickup)</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px">
+    <div style="font-size:9px;color:#666;margin-bottom:8px">Alur status untuk pesanan dengan tipe ambil di toko (tahap pengiriman digantikan dengan "Siap Diambil"):</div>
+    <div class="order-flow">
+      <div class="of-step">
+        <div class="of-icon done">&#10003;</div>
+        <div class="of-label">Menunggu Pembayaran</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon done">&#10003;</div>
+        <div class="of-label">Memverifikasi Pembayaran</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon done">&#10003;</div>
+        <div class="of-label">Mempersiapkan Pesanan</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon active">4</div>
+        <div class="of-label">Siap Diambil</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon">5</div>
+        <div class="of-label">Selesai</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Variasi 3: Pesanan Dibatalkan -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi C — Pesanan Dibatalkan</div>
+<div class="screen">
+  <div style="padding:14px">
+    <div style="font-size:9px;color:#666;margin-bottom:8px">Alur status saat pesanan dibatalkan (tahap terakhir berubah menjadi "Dibatalkan"):</div>
+    <div class="order-flow">
+      <div class="of-step">
+        <div class="of-icon done">&#10003;</div>
+        <div class="of-label">Menunggu Pembayaran</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon done">&#10003;</div>
+        <div class="of-label">Memverifikasi Pembayaran</div>
+      </div>
+      <div class="of-line"></div>
+      <div class="of-step">
+        <div class="of-icon cancelled">X</div>
+        <div class="of-label">Dibatalkan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

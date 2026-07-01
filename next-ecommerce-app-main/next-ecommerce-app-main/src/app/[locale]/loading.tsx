@@ -1,16 +1,12 @@
-import { getTranslations } from 'next-intl/server';
-
-export default async function Loading() {
-  const t = await getTranslations('loading');
-
+export default function Loading() {
   return (
-    <div className="flex flex-col justify-center items-center min-h-screen">
-      <div className="relative w-10 h-10 border-t-4 border-b-4 border-gray-500 rounded-full animate-spin"></div>
-      <h1 className="text-gray-700 text-xl font-semibold mt-6">
-        {t('title')}
-      </h1>
-      <p className="text-gray-600 mt-3 text-center max-w-sm text-base">
-        {t('desc')}
+    <div className="flex flex-col items-center justify-center min-h-screen gap-3 sm:gap-4 text-center px-6 pb-24 sm:pb-32">
+      <div className="w-10 h-10 sm:w-16 sm:h-16 rounded-full border-[3px] sm:border-4 border-emerald-100 border-t-emerald-600 animate-spin" />
+      <p className="text-gray-800 text-base sm:text-xl font-bold">Mohon Tunggu, Memuat...</p>
+      <p className="text-gray-500 text-xs sm:text-sm leading-relaxed max-w-xs sm:max-w-sm">
+        Kami sedang menyiapkan konten terbaik untuk Anda.
+        Proses ini mungkin membutuhkan beberapa detik.
+        Terima kasih atas kesabaran Anda!
       </p>
     </div>
   );

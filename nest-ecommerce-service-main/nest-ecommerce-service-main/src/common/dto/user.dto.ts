@@ -11,6 +11,8 @@ export class UserDto {
   languagePreference?: string;
   profileImageUrl?: string;
   gender: Gender;
+  passwordChangeCount?: number;
+  passwordChangeWaitSeconds?: number;
 
   constructor(partial: Partial<UserDto>) {
     Object.assign(this, partial);

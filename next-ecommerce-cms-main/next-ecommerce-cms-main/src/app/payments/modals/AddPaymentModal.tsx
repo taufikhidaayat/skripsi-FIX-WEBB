@@ -1,19 +1,16 @@
 "use client"
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
-import { FaSpinner } from "react-icons/fa";
-import ErrorComponent from "@/components/ui/feedback/Error";
-import ModalBox from "@/components/ui/modal/ModalBox";
+import { FaSpinner, FaTimes } from "react-icons/fa";
 import FormField from "@/components/ui/forms/FormField";
 import FormFileUpload from "@/components/ui/forms/FormFileUpload";
-import Button from "@/components/ui/button/Button";
 import { useAddPayment } from "@/satelite/services/paymentService";
 import SwitchToggle from "@/components/ui/button/SwitchToggle";
 import { PaymentMethod } from "@/enum/paymentMethod";
 import { useTranslations } from "next-intl";
-
 
 type AddPaymentModalProps = {
     isOpen: boolean;
@@ -35,17 +32,18 @@ export default function AddPaymentModal({
     const [bankAccountNumber, setBankAccountNumber] = useState("");
     const [accountHolderName, setAccountHolderName] = useState("");
 
-    const { mutate: addPayment, isPending, isError } = useAddPayment();
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        setMounted(true);
+        return () => setMounted(false);
+    }, []);
+
+    const { mutate: addPayment, isPending } = useAddPayment();
 
     const paymentTypeOptions = [
         { value: PaymentMethod.BANK_TRANSFER, label: t("bankTransfer") },
         { value: PaymentMethod.QRIS, label: t("qris") },
     ];
-
-    const handleClose = () => {
-        resetValue();
-        onClose(false);
-    }
 
     const resetValue = () => {
         setBankName("");
@@ -53,6 +51,11 @@ export default function AddPaymentModal({
         setAccountHolderName("");
         setImageFile(null);
         setPaymentType(PaymentMethod.BANK_TRANSFER);
+    }
+
+    const handleClose = () => {
+        resetValue();
+        onClose(false);
     }
 
     const handleSave = (e: React.FormEvent) => {
@@ -101,88 +104,106 @@ export default function AddPaymentModal({
         })
     };
 
-    if (!isOpen) return null;
+    if (!isOpen || !mounted) return null;
 
-    if (isError) return <ErrorComponent />;
-
-    return (
-        <ModalBox isOpen={isOpen} onClose={handleClose}>
-            <ModalBox.Header>
-                <div className="flex items-center justify-between">
-                    <h2>{t("addPaymentTitle")}</h2>
-                </div>
-            </ModalBox.Header>
-
-            <ModalBox.Body>
-                <div className="flex justify-end">
-                    <SwitchToggle
-                        value={paymentType}
-                        options={paymentTypeOptions}
-                        onChange={val => setPaymentType(val as PaymentMethod)}
-                        className="ml-4"
-                    />
+    return createPortal(
+        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+            <div className="flex w-full max-w-[40rem] flex-col rounded-t-3xl sm:rounded-3xl bg-gray-50 shadow-2xl max-h-[94vh] sm:min-h-[560px] overflow-hidden">
+                {/* Header */}
+                <div className="relative flex items-center justify-center bg-white px-5 pt-6 pb-5 border-b border-gray-100">
+                    <h3 className="text-xl font-bold text-blue-600 text-center">{t("addPaymentTitle")}</h3>
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full text-gray-400 hover:bg-red-50 hover:text-red-600 transition"
+                        aria-label="Close"
+                    >
+                        <FaTimes size={20} />
+                    </button>
                 </div>
 
-                {/* Bank Account Fields */}
-                {paymentType === PaymentMethod.BANK_TRANSFER && (
-                    <>
-                        <FormField
-                            label={t("bankName")}
-                            id="bankName"
-                            value={bankName}
-                            onChange={e => setBankName(e.target.value)}
-                            placeholder={t("bankName")}
-                            required
-                        />
-                        <FormField
-                            label={t("bankAccountNumber")}
-                            id="bankAccountNumber"
-                            value={bankAccountNumber}
-                            onChange={e => setBankAccountNumber(e.target.value)}
-                            placeholder={t("bankAccountNumber")}
-                            required
-                        />
-                        <FormField
-                            label={t("accountHolderName")}
-                            id="accountHolderName"
-                            value={accountHolderName}
-                            onChange={e => setAccountHolderName(e.target.value)}
-                            placeholder={t("accountHolderName")}
-                            required
-                        />
-                    </>
-                )}
+                <form onSubmit={handleSave} className="flex flex-1 flex-col overflow-hidden">
+                    <div className="flex-1 space-y-3 overflow-y-auto p-4">
+                        {/* Method toggle */}
+                        <div className="flex justify-center">
+                            <SwitchToggle
+                                value={paymentType}
+                                options={paymentTypeOptions}
+                                onChange={val => setPaymentType(val as PaymentMethod)}
+                            />
+                        </div>
 
-                {/* QRIS Image Field */}
-                {paymentType === PaymentMethod.QRIS && (
-                    <FormFileUpload
-                        label={t("qrisImage")}
-                        file={imageFile}
-                        setFile={setImageFile}
-                        maxSize={200_000}
-                        required
-                    />
-                )}
+                        {/* Card: details by method */}
+                        <section className="space-y-3 rounded-2xl bg-white p-4 shadow-sm">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                                {paymentType === PaymentMethod.BANK_TRANSFER ? t("bankTransfer") : t("qris")}
+                            </p>
 
-            </ModalBox.Body>
+                            {paymentType === PaymentMethod.BANK_TRANSFER ? (
+                                <>
+                                    <FormField
+                                        label={t("bankName")}
+                                        id="bankName"
+                                        value={bankName}
+                                        onChange={e => setBankName(e.target.value)}
+                                        placeholder={t("bankName")}
+                                        required
+                                    />
+                                    <FormField
+                                        label={t("bankAccountNumber")}
+                                        id="bankAccountNumber"
+                                        value={bankAccountNumber}
+                                        onChange={e => setBankAccountNumber(e.target.value)}
+                                        placeholder={t("bankAccountNumber")}
+                                        required
+                                    />
+                                    <FormField
+                                        label={t("accountHolderName")}
+                                        id="accountHolderName"
+                                        value={accountHolderName}
+                                        onChange={e => setAccountHolderName(e.target.value)}
+                                        placeholder={t("accountHolderName")}
+                                        required
+                                    />
+                                </>
+                            ) : (
+                                <FormFileUpload
+                                    label={t("qrisImage")}
+                                    file={imageFile}
+                                    setFile={setImageFile}
+                                    maxSize={200_000}
+                                    required
+                                />
+                            )}
+                        </section>
+                    </div>
 
-            <ModalBox.Footer>
-                <Button
-                    onClick={handleSave}
-                    loading={isPending}
-                    disabled={isPending}
-                    variant="primary"
-                    icon={!isPending ? undefined : <FaSpinner className="animate-spin" />}
-                >
-                    {isPending ? tc("loading") : tc("add")}
-                </Button>
-                <Button
-                    onClick={handleClose}
-                    variant="secondary"
-                >
-                    {tc("cancel")}
-                </Button>
-            </ModalBox.Footer>
-        </ModalBox>
-    )
+                    {/* Footer */}
+                    <div className="flex gap-3 border-t border-gray-100 bg-white px-4 py-3">
+                        <button
+                            type="button"
+                            onClick={handleClose}
+                            className="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                        >
+                            {tc("cancel")}
+                        </button>
+                        <button
+                            type="submit"
+                            disabled={isPending}
+                            className="flex flex-[2] items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                        >
+                            {isPending ? (
+                                <>
+                                    <FaSpinner className="animate-spin" /> {tc("adding")}
+                                </>
+                            ) : (
+                                tc("add")
+                            )}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>,
+        document.body
+    );
 }

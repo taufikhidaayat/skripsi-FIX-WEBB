@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Tipe Pesanan & Pengiriman</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Modal Keranjang Belanja — Bagian Tipe Pesanan &amp; Pengiriman</span></div>
+
+<!-- Variasi A: Tipe Ambil di Toko dipilih -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi A — Tipe: Ambil di Toko (Pickup)</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px;max-width:480px">
+
+    <!-- Tombol Pilih Tipe -->
+    <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Tipe Pesanan</div>
+    <div style="display:flex;gap:6px;margin-bottom:12px">
+      <div class="btn-primary" style="flex:1;text-align:center;padding:7px">Ambil di Toko (Pickup)</div>
+      <div class="btn" style="flex:1;text-align:center;padding:7px">Pengiriman (Delivery)</div>
+    </div>
+
+    <!-- Info Ambil di Toko -->
+    <div style="border:1px solid #ddd;padding:8px;background:#f9f9f9;font-size:9px">
+      <div style="font-weight:bold;margin-bottom:4px">Informasi Toko</div>
+      <div style="color:#555">Jl. Toko No. 1, Yogyakarta</div>
+      <div style="color:#555;margin-top:2px">Jam buka: 08.00 - 21.00 WIB</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Variasi B: Tipe Pengiriman dipilih (ada alamat) -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi B — Tipe: Pengiriman (Delivery) — Ada Alamat Tersimpan</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px;max-width:480px">
+
+    <!-- Tombol Pilih Tipe -->
+    <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Tipe Pesanan</div>
+    <div style="display:flex;gap:6px;margin-bottom:12px">
+      <div class="btn" style="flex:1;text-align:center;padding:7px">Ambil di Toko (Pickup)</div>
+      <div class="btn-primary" style="flex:1;text-align:center;padding:7px">Pengiriman (Delivery)</div>
+    </div>
+
+    <!-- Pilih Alamat -->
+    <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Pilih Alamat Pengiriman</div>
+
+    <!-- Alamat 1 (terpilih, dalam jangkauan) -->
+    <div style="border:2px solid #000;padding:8px;margin-bottom:6px;background:#f9f9f9">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:9px;font-weight:bold">Budi Santoso &bull; 0812-xxxx-xxxx <span class="badge-solid" style="font-size:7px">Default</span></div>
+          <div style="font-size:8px;color:#555">Jl. Contoh No. 12, Yogyakarta</div>
+        </div>
+        <div>
+          <div style="font-size:8px;border:1px solid #000;padding:1px 5px;white-space:nowrap">2.5 km</div>
+          <div class="badge-solid" style="font-size:7px;margin-top:2px;text-align:center">Dalam Jangkauan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alamat 2 (tidak dipilih, luar jangkauan) -->
+    <div style="border:1px solid #aaa;padding:8px;margin-bottom:10px;background:#fff;opacity:0.8">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:9px;font-weight:bold;color:#666">Siti Rahayu &bull; 0821-xxxx-xxxx</div>
+          <div style="font-size:8px;color:#888">Jl. Kedua No. 5, Sleman</div>
+        </div>
+        <div>
+          <div style="font-size:8px;border:1px solid #aaa;padding:1px 5px;color:#666;white-space:nowrap">15 km</div>
+          <div class="badge-dashed" style="font-size:7px;margin-top:2px;text-align:center">Luar Jangkauan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Catatan Pengiriman -->
+    <div class="form-group">
+      <div class="form-label">Catatan Pengiriman (opsional)</div>
+      <div class="form-textarea" style="min-height:40px">Tulis catatan pengiriman...</div>
+    </div>
+
+    <!-- Indikator Kelayakan -->
+    <div style="border:1px dashed #000;padding:6px;font-size:8px">
+      <div>&#9679; Jarak: <strong>2.5 km</strong> dari toko — <strong>Dalam jangkauan</strong></div>
+      <div style="margin-top:2px">&#9679; Min. pembelian pengiriman: <strong>Rp 50.000</strong> — Total: <strong>Rp 170.000 (terpenuhi)</strong></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Variasi C: Pengiriman — Belum ada alamat -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi C — Pengiriman — Belum Ada Alamat Tersimpan</div>
+<div class="screen">
+  <div style="padding:14px;max-width:480px">
+    <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Tipe Pesanan</div>
+    <div style="display:flex;gap:6px;margin-bottom:12px">
+      <div class="btn" style="flex:1;text-align:center;padding:7px">Ambil di Toko (Pickup)</div>
+      <div class="btn-primary" style="flex:1;text-align:center;padding:7px">Pengiriman (Delivery)</div>
+    </div>
+    <div style="border:1px dashed #000;padding:8px;font-size:8px;text-align:center">
+      Anda belum memiliki alamat tersimpan.
+      <div class="btn btn-sm" style="display:inline-block;margin-top:5px">Tambah Alamat di Profil</div>
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

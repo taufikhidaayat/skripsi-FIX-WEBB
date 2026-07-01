@@ -18,40 +18,111 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
 }
 
-/* Global Scrollbar Settings */
-* {
-  scrollbar-width: thin; /* For Firefox */
-  scrollbar-color: rgba(0, 0, 0, 0.4) transparent; /* Dark thumb, transparent track */
+html {
+  /* Guard against any stray wide element causing a sideways scroll. */
+  overflow-x: clip;
+  /* Disable the browser's native overscroll pull-to-refresh. */
+  overscroll-behavior-y: contain;
 }
 
-/* WebKit Scrollbar (Chrome, Edge, Safari) */
-*::-webkit-scrollbar {
-  width: 6px; /* Slim scrollbar width */
-  height: 6px; /* Slim scrollbar height for horizontal scrolling */
+/* Desktop: scrollbar gutter + styled scrollbar */
+@media (min-width: 640px) {
+  html {
+    /* Reserve gutter so locking body scroll (modal open) doesn't shift layout. */
+    scrollbar-gutter: stable;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.4) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: background-color 0.3s ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+
+  *::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
 }
 
-*::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.4); /* Dark semi-transparent thumb */
-  border-radius: 999px; /* Fully rounded for capsule shape */
-  border: 2px solid transparent; /* Space around thumb for clean design */
-  background-clip: padding-box; /* Allows transparent border */
+/* Mobile: sembunyikan semua scrollbar agar konten tidak termakan gutter */
+@media (max-width: 639px) {
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-*::-webkit-scrollbar-track {
-  background-color: transparent; /* Transparent track */
+/* Utility: sembunyikan scrollbar (untuk slider/chip horizontal) */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
 }
 
-/* Hover Effect for Thumb */
-*::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.6); /* Darker thumb on hover */
-  width: 8px; /* Slightly wider on hover */
+/* Header scroll animation — dikendalikan proporsional via JS langsung (seperti Chrome) */
+.header-row-animated {
+  overflow: hidden;
+  will-change: height, opacity;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, WebKit */
 }
 
-/* Scrollbar Animations */
-*::-webkit-scrollbar-thumb {
-  transition: background-color 0.3s ease, width 0.3s ease; /* Smooth animation */
+/* Carousel dot — active indicator fills over the auto-slide duration (loading bar feel) */
+@keyframes dotProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Wishlist saved sheet — slide up from bottom */
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.32s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes fade-scale {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-scale {
+  animation: fade-scale 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Heart wishlist — pop bloom when added */
+@keyframes heart-pop {
+  0%   { transform: scale(1); }
+  20%  { transform: scale(1.55); }
+  45%  { transform: scale(0.88); }
+  70%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.heart-pop {
+  animation: heart-pop 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
 }
 
 /* ===== Scroll Reveal Animations ===== */
@@ -109,6 +180,374 @@ body {
 
 /* Category scroll fade edges */
 .scroll-fade-edges {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 1%, rgba(0,0,0,0.85) 1.8%, black 2.5%, black 97.5%, rgba(0,0,0,0.85) 98.2%, rgba(0,0,0,0.5) 99%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 1%, rgba(0,0,0,0.85) 1.8%, black 2.5%, black 97.5%, rgba(0,0,0,0.85) 98.2%, rgba(0,0,0,0.5) 99%, rgba(0,0,0,0) 100%);
+}
+
+/* Override browser autofill styling — keep emerald text & subtle gray-50 bg consistent with form theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active {
+  -webkit-text-fill-color: #047857; /* emerald-700 */
+  -webkit-box-shadow: 0 0 0 1000px #f9fafb inset; /* gray-50 background */
+  caret-color: #047857;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset; /* white on focus, match form behavior */
+}
+
+/* ===== Modern Toast — Card + thick bottom progress bar ===== */
+.Toastify__toast-container {
+  --toastify-toast-width: 380px !important;
+  padding: 16px !important;
+  width: auto !important;
+}
+
+.Toastify__toast {
+  width: 380px !important;
+}
+
+.Toastify__toast {
+  border-radius: 14px !important;
+  padding: 14px 16px 18px 16px !important;
+  margin-bottom: 14px !important;
+  min-height: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #f1f5f9 !important;
+  box-shadow:
+    0 8px 24px -8px rgba(15, 23, 42, 0.12),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06) !important;
+  font-family: inherit !important;
+  overflow: hidden !important;
+  align-items: center !important;
+  gap: 12px !important;
+  position: relative !important;
+}
+
+.Toastify__toast-body {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.01em !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+/* Lock icon to fixed size — don't let it grow */
+.Toastify__toast-body > .Toastify__toast-icon {
+  flex: 0 0 36px !important;
+}
+
+/* All text content in body forced single-line with ellipsis */
+.Toastify__toast-body,
+.Toastify__toast-body * {
+  white-space: nowrap !important;
+}
+
+.Toastify__toast-body > div:not(.Toastify__toast-icon) {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Toast title + description structure */
+.Toastify__toast-body .toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.Toastify__toast-body .toast-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.Toastify__toast-body .toast-desc {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* Icon — outer light pastel rounded square (no border, just light fill) */
+.Toastify__toast-icon {
+  width: 36px !important;
+  height: 36px !important;
+  margin-right: 14px !important;
+  margin-inline-end: 14px !important;
+  margin-left: 2px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+}
+
+/* Glyph only — no inner solid badge, colored to match type */
+.Toastify__toast-icon svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
+
+/* Success — light CMS green bg + CMS green glyph */
+.Toastify__toast--success .Toastify__toast-icon {
+  background: rgba(7, 188, 12, 0.15) !important;
+}
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #07bc0c !important;
+}
+.Toastify__progress-bar--success {
+  background: #07bc0c !important;
+}
+
+/* Error — light red bg + red glyph */
+.Toastify__toast--error .Toastify__toast-icon {
+  background: rgba(239, 68, 68, 0.15) !important;
+}
+.Toastify__toast--error .Toastify__toast-icon svg {
+  fill: #dc2626 !important;
+}
+.Toastify__progress-bar--error {
+  background: #ef4444 !important;
+}
+
+/* Warning — light amber bg + amber glyph */
+.Toastify__toast--warning .Toastify__toast-icon {
+  background: rgba(245, 158, 11, 0.18) !important;
+}
+.Toastify__toast--warning .Toastify__toast-icon svg {
+  fill: #d97706 !important;
+}
+.Toastify__progress-bar--warning {
+  background: #f59e0b !important;
+}
+
+/* Info — light blue bg + blue glyph */
+.Toastify__toast--info .Toastify__toast-icon {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+.Toastify__toast--info .Toastify__toast-icon svg {
+  fill: #2563eb !important;
+}
+.Toastify__progress-bar--info {
+  background: #3b82f6 !important;
+}
+
+/* Thick bottom progress bar — rounded bottom corners, full width */
+.Toastify__progress-bar {
+  height: 5px !important;
+  opacity: 1 !important;
+  border-radius: 0 0 14px 14px !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+}
+
+/* Close button — modern, vertically centered, bigger hit area */
+.Toastify__close-button,
+.Toastify__close-button--light,
+.Toastify__close-button--colored {
+  position: absolute !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  margin: 0 !important;
+  align-self: auto !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: none !important;
+}
+.Toastify__close-button:hover {
+  color: #dc2626 !important;
+  background: #fef2f2 !important;
+  transform: translateY(-50%) scale(1.08) !important;
+}
+.Toastify__close-button:active {
+  transform: translateY(-50%) scale(0.94) !important;
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+.Toastify__close-button > svg {
+  width: 16px !important;
+  height: 16px !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.Toastify__close-button:hover > svg {
+  transform: rotate(90deg) !important;
+}
+
+/* Reserve space for absolute close button + separator */
+.Toastify__toast {
+  padding-right: 58px !important;
+}
+
+/* Vertical separator line before close button */
+.Toastify__toast::after {
+  content: '' !important;
+  position: absolute !important;
+  right: 46px !important;
+  top: 12px !important;
+  bottom: 14px !important;
+  width: 1px !important;
+  background: #e5e7eb !important;
+  pointer-events: none !important;
+}
+
+/* Smooth animation */
+.Toastify__bounce-enter--top-right,
+.Toastify__bounce-enter--bottom-right,
+.Toastify__bounce-enter--top-center {
+  animation-duration: 0.4s !important;
+  animation-timing-function: cubic-bezier(0.21, 1.02, 0.73, 1) !important;
+}
+
+/* Mobile — lebih kecil & ramping */
+@media (max-width: 480px) {
+  .Toastify__toast-container {
+    padding: 8px !important;
+    width: calc(100vw - 28px) !important;
+    min-width: 0 !important;
+    max-width: 330px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+  }
+  /* Lebar mengikuti container yang lebih ramping */
+  .Toastify__toast {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 11px !important;
+    padding: 8px 44px 9px 10px !important;
+    margin-bottom: 10px !important;
+    gap: 9px !important;
+    min-height: 0 !important;
+  }
+  .Toastify__progress-bar {
+    height: 4px !important;
+    border-radius: 0 0 11px 11px !important;
+  }
+  .Toastify__toast-body {
+    font-size: 11.5px !important;
+  }
+  .Toastify__toast-body .toast-title {
+    font-size: 11.5px !important;
+  }
+  .Toastify__toast-body .toast-desc {
+    font-size: 10.5px !important;
+  }
+  .Toastify__toast-icon {
+    width: 26px !important;
+    height: 26px !important;
+    margin-right: 8px !important;
+    margin-inline-end: 8px !important;
+    border-radius: 8px !important;
+  }
+  .Toastify__toast-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  /* Tombol close lebih ringkas */
+  .Toastify__close-button {
+    right: 7px !important;
+    width: 26px !important;
+    height: 26px !important;
+  }
+  .Toastify__close-button > svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .Toastify__toast::after {
+    right: 38px !important;
+    top: 10px !important;
+    bottom: 11px !important;
+  }
+}
+
+/* Animated moving gradient border — geser background-position untuk efek warna berjalan. */
+@keyframes border-gradient-move {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-border-gradient {
+  background-size: 300% 100%;
+  animation: border-gradient-move 3.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-border-gradient {
+    animation: none;
+  }
+}
+
+/* Progress fill — bar terisi dari kiri ke kanan sampai penuh, lalu mengulang.
+   Fade halus saat penuh menyamarkan reset agar tidak menyentak. Dipakai di
+   connector step yang sedang berproses. */
+@keyframes progress-fill {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  80% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progress-fill 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-progress-fill {
+    transform: scaleX(1);
+    animation: none;
+  }
 }

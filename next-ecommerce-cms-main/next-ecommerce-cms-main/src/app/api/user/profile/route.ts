@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { UserResponse } from "@/types/user/userResponse";
 
 export async function GET() {
-    const token = (await cookies()).get("token")?.value;
+    const token = (await cookies()).get("cms_token")?.value;
 
     if (!token) {
         return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
@@ -32,7 +32,7 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
-    const token = (await cookies()).get("token")?.value;
+    const token = (await cookies()).get("cms_token")?.value;
 
     if (!token) {
         return NextResponse.json({ message: "Unauthorized" }, { status: 401 });

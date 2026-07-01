@@ -113,7 +113,7 @@ export default function AnnouncementList({
 
     function renderRow(announcement: Announcement, index: number) {
         return (
-            <tr key={announcement.id} className={`hover:bg-blue-50/50 transition-colors ${index % 2 === 0 ? "bg-white" : "bg-gray-50/50"} border-t border-gray-100`}>
+            <tr key={announcement.id} className="hover:bg-orange-50 transition-colors">
                 <td className="px-6 py-4 text-sm text-gray-500 font-medium">{(currentPage - 1) * pageSize + index + 1}</td>
                 <td className="px-6 py-4 text-sm font-medium text-gray-900">{announcement.title || tc("na")}</td>
                 <td className="px-6 py-4 text-sm text-gray-700 max-w-xs truncate">

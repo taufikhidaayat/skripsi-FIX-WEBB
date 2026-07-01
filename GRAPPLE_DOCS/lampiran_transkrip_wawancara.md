@@ -1,0 +1,72 @@
+# Lampiran 2 — Transkrip Wawancara
+
+> **Catatan format Word:** Saat dipindah ke Word, gunakan layout dua kolom pada tabel (Pertanyaan | Jawaban) seperti contoh referensi. Tanda tangan dan stempel toko ditempelkan fisik di halaman akhir masing-masing transkrip. Sesuaikan tanggal dengan tanggal wawancara aktual yang kamu lakukan.
+
+---
+
+## TRANSKRIP WAWANCARA 1 — PEMILIK TOKO
+
+---
+
+**Narasumber :** Tri Utami
+**Divisi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:** Pemilik Toko Langgananku Yogyakarta
+**Hari/Tanggal :** Kamis, 15 Januari 2026
+**Tempat &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:** Toko Langgananku, Jl. Magelang KM 5 No. 30 Yogyakarta
+
+---
+
+| No | Pertanyaan | Jawaban |
+|:---:|---|---|
+| 1 | Boleh Ibu memperkenalkan diri dan menceritakan secara singkat mengenai Toko Langgananku? | Perkenalkan, nama saya Tri Utami, saya adalah pemilik Toko Langgananku yang berlokasi di Jl. Magelang KM 5 No. 30 Yogyakarta. Toko ini sudah berdiri cukup lama dan menjual berbagai kebutuhan sehari-hari secara grosir maupun eceran. Pelanggan kami mayoritas adalah warga sekitar dan beberapa pelanggan tetap dari luar daerah yang sudah langganan. |
+| 2 | Bagaimana kondisi operasional toko saat ini secara umum? Apa saja tantangan yang sedang dihadapi? | Secara umum toko masih berjalan baik dan pelanggan cukup setia. Tapi memang ada beberapa hal yang mulai terasa menjadi hambatan, terutama soal cara kami melayani pesanan dan mencatat administrasi toko. Dengan jumlah transaksi yang semakin banyak, cara-cara lama mulai terasa kurang efisien dan sering membuat kami kewalahan. |
+| 3 | Saya memahami bahwa Toko Langgananku sebelumnya pernah memiliki *website*. Boleh diceritakan mengapa *website* tersebut sudah tidak digunakan lagi? | Iya, memang dulu pernah ada *website*, tapi hasilnya tidak seperti yang kami harapkan. *Website*-nya waktu itu tidak dilengkapi fitur-fitur yang bisa mendorong pelanggan untuk berbelanja secara *online*, misalnya tidak ada promosi khusus, tidak ada diskon untuk pelanggan baru, dan tidak ada keunggulan yang membuat pelanggan merasa perlu membuka *website* dibanding langsung menghubungi kami. Jadi pelanggan tidak punya alasan untuk beralih ke *website* dan tetap lebih memilih pesan lewat WhatsApp atau datang langsung. Lama kelamaan *website*-nya tidak kami rawat dan akhirnya tidak digunakan sama sekali. Kami ingin *website* yang baru benar-benar punya daya tarik yang membuat pelanggan mau menggunakannya. |
+| 4 | Saat ini promosi produk dan proses pemesanan masih dilakukan melalui WhatsApp. Apa kendala yang paling dirasakan dengan cara tersebut? | Banyak sekali kendalanya. Pesan dari pelanggan bisa masuk kapan saja dan sering bersamaan, jadi sering tertumpuk dan tidak jarang ada yang terlewat atau terlambat dibalas. Kami juga harus membalas satu per satu untuk mengonfirmasi stok, harga, dan pembayaran, itu memakan waktu yang cukup banyak. Untuk promosi, jangkauannya sangat terbatas karena hanya bisa dilihat oleh kontak yang sudah menyimpan nomor kami. Banyak calon pelanggan yang tidak mengetahui produk apa saja yang kami jual. |
+| 5 | Bagaimana proses pencatatan pendapatan harian dan pembayaran kepada distributor yang saat ini berjalan? Apakah ada kesulitan? | Saat ini semuanya masih dicatat secara manual menggunakan buku dan kertas. Setiap hari kami tulis sendiri pendapatan yang masuk, dan untuk pembayaran ke distributor juga ada catatan tersendiri. Masalahnya kalau mau merekap data bulan lalu atau mencari transaksi tertentu, kami harus membuka-buka buku lagi dan itu memakan waktu. Pernah juga ada ketidaksesuaian pencatatan yang baru diketahui belakangan, sehingga harus ditelusuri ulang dari awal. Sangat tidak efisien dan rawan kesalahan. |
+| 6 | Mengenai layanan pengiriman produk ke alamat pelanggan, bagaimana kondisinya saat ini? Apakah ada rencana ke depannya? | Selama ini kami belum menyediakan layanan antar. Kalau pelanggan mau pesan, mereka harus datang langsung ke toko untuk mengambil barang. Kami pernah mencoba untuk bekerja sama dengan jasa pengiriman pihak ketiga, tapi terkendala di bagian administrasi dan prosedurnya yang cukup rumit, jadi belum terealisasi sampai sekarang. Padahal cukup banyak pelanggan yang menanyakan soal layanan antar ini, terutama yang rumahnya lebih jauh. Kalau nanti ada sistem yang bisa mengatur pengiriman sendiri langsung dari *website*, saya rasa itu akan menjadi daya tarik yang besar bagi pelanggan. |
+| 7 | Apa harapan Ibu terhadap fitur-fitur yang sebaiknya ada di *website* baru yang akan dibangun untuk Toko Langgananku? | Banyak yang saya harapkan. Yang paling penting menurut saya adalah ada fitur promosi dan diskon, misalnya diskon khusus untuk pelanggan yang baru pertama kali berbelanja di *website*. Itu menurut saya akan sangat efektif untuk mendorong pelanggan yang tadinya ragu mau mencoba berbelanja secara *online*. Selain itu juga perlu ada fitur katalog produk lengkap beserta harganya, termasuk harga grosir untuk pembelian dalam jumlah banyak. Fitur pengiriman ke alamat juga sangat kami butuhkan. Kemudian sistem pembayaran yang praktis, bisa lewat transfer bank maupun QRIS, dan verifikasi pembayaran tidak perlu dilakukan manual lagi. Intinya *website*-nya harus punya fitur yang memberikan keuntungan nyata bagi pelanggan sehingga mereka punya alasan untuk menggunakannya. |
+| 8 | Selain fitur untuk pelanggan, apakah Ibu juga membutuhkan fitur khusus dari sisi pengelolaan toko? | Sangat perlu. Saya ingin ada halaman admin yang bisa digunakan untuk mengelola produk, melihat dan memproses pesanan yang masuk, memverifikasi pembayaran, sampai mengatur tampilan dan isi konten *website*. Yang paling saya butuhkan sebetulnya adalah adanya *dashboard* yang bisa menampilkan ringkasan penjualan secara otomatis, seperti produk mana yang paling laris, berapa total pendapatan, dan bagaimana tren penjualan dari bulan ke bulan. Selama ini kami tidak punya gambaran yang jelas soal performa toko karena semuanya harus dihitung sendiri secara manual. |
+| 9 | Apakah ada hal lain yang ingin Ibu sampaikan terkait pengembangan sistem yang akan dibuat? | Semoga sistem yang nanti dibuat benar-benar bisa dipakai dan memberikan manfaat nyata bagi toko kami sehari-hari. Saya ingin pelanggan lama kami tetap setia dan ada pelanggan baru yang bisa mengenal toko kami lewat *website*. Yang terpenting sistemnya mudah digunakan, tidak terlalu rumit, baik untuk kami sebagai pengelola maupun untuk pelanggan yang berbelanja. |
+
+---
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Menyetujui,
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Narasumber
+
+*(Tempelkan stempel Toko Langgananku di sini)*
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**(Tri Utami)**
+
+---
+---
+
+## TRANSKRIP WAWANCARA 2 — PEGAWAI TOKO
+
+---
+
+**Narasumber :** Rina Marlina
+**Divisi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:** Pegawai Toko Langgananku Yogyakarta
+**Hari/Tanggal :** Sabtu, 17 Januari 2026
+**Tempat &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:** Toko Langgananku, Jl. Magelang KM 5 No. 30 Yogyakarta
+
+---
+
+| No | Pertanyaan | Jawaban |
+|:---:|---|---|
+| 1 | Boleh Anda memperkenalkan diri dan menceritakan posisi serta peran Anda di Toko Langgananku? | Nama saya Rina Marlina, saya sudah bekerja di Toko Langgananku sekitar dua tahun lebih. Posisi saya di bagian pelayanan pelanggan dan kasir, jadi setiap harinya saya yang langsung melayani pembeli yang datang ke toko maupun yang memesan lewat WhatsApp. Saya juga membantu pengecekan stok dan pencatatan transaksi harian. |
+| 2 | Apa saja kegiatan atau tugas utama yang Anda lakukan sehari-hari di toko ini? | Kegiatannya cukup beragam. Pagi biasanya saya bantu buka toko dan cek kondisi stok barang. Setelahnya melayani pelanggan yang datang langsung, sambil juga memantau dan membalas pesan WhatsApp dari pelanggan yang mau memesan. Kalau ada yang transfer, saya bantu cek buktinya dan konfirmasi ke pelanggan. Sore harinya kadang membantu pencatatan pemasukan harian sebelum toko tutup. |
+| 3 | Bagaimana proses penanganan pesanan yang masuk melalui WhatsApp? Apakah ada kendala yang sering Anda temui? | Kendalanya cukup sering terjadi terutama waktu ramai. Pesan dari pelanggan bisa masuk bersamaan dari banyak orang sekaligus, jadi saya harus membalas satu per satu sambil tetap melayani yang datang langsung ke toko. Kalau sudah seperti itu, mudah sekali ada pesan yang terlewat atau terlambat dibalas. Pernah juga ada pesanan yang salah karena informasinya tercampur di tengah banyaknya percakapan, dan pelanggan sempat komplain. Itu yang paling sering membuat saya kewalahan. |
+| 4 | Bagaimana dengan proses verifikasi pembayaran dari pelanggan? Apakah menurut Anda proses ini sudah berjalan dengan baik? | Menurut saya belum cukup efisien. Pelanggan mengirimkan foto bukti transfer lewat WhatsApp, lalu saya atau ibu pemilik yang mengecek apakah nominalnya sudah sesuai dengan total pesanan. Masalahnya kalau sedang banyak transaksi yang masuk bersamaan, foto bukti pembayaran bisa tertumpuk di antara banyaknya chat dan mudah terlewat. Pernah ada pelanggan yang sudah mengirim bukti bayar tapi tidak segera kami konfirmasi karena tidak terlihat, akhirnya pelanggannya menghubungi ulang. Kalau ada sistem yang bisa otomatis menerima dan mencatat bukti pembayaran, pekerjaan kami pasti jauh lebih ringan. |
+| 5 | Untuk pengelolaan stok produk, bagaimana cara yang digunakan saat ini? Apakah ada hambatan? | Stok dicatat di buku dan kadang di kertas terpisah, tapi tidak selalu diperbarui langsung setiap ada transaksi. Jadi kadang kami sendiri tidak mengetahui secara pasti berapa stok yang tersisa untuk produk tertentu. Baru ketahuan ketika pelanggan memesan dan ternyata barangnya sudah habis. Itu cukup sering terjadi dan tentunya membuat pelanggan kecewa, apalagi kalau mereka sudah menunggu konfirmasi. |
+| 6 | Apakah ada keluhan yang sering disampaikan pelanggan terkait cara berbelanja di toko saat ini? | Ada beberapa yang sering muncul. Pelanggan kerap mengeluh karena harus menunggu lama untuk mendapat balasan konfirmasi dari kami, terutama saat toko sedang ramai. Beberapa juga bertanya mengapa tidak ada layanan antar, karena mereka merasa repot harus datang sendiri ke toko hanya untuk mengambil pesanan. Ada juga yang meminta bisa melihat daftar produk secara lengkap beserta harganya tanpa perlu tanya dulu. |
+| 7 | Dari pengalaman Anda bekerja di sini, fitur apa yang paling Anda harapkan ada di sistem baru yang akan dikembangkan untuk toko ini? | Yang paling saya harapkan adalah adanya sistem pemesanan yang terorganisir, sehingga semua pesanan yang masuk bisa kami lihat di satu tempat dan status pengerjaannya jelas. Tidak perlu lagi memantau WhatsApp terus-menerus dan takut ada yang terlewat. Kalau bisa juga ada notifikasi otomatis untuk pesanan baru atau pembayaran yang masuk, sehingga kami langsung tahu tanpa harus mengecek manual. Pokoknya yang bisa membuat pekerjaan sehari-hari lebih teratur dan tidak terlalu membebani. |
+
+---
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Menyetujui,
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Narasumber
+
+*(Tempelkan stempel Toko Langgananku di sini)*
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**(Rina Marlina)**

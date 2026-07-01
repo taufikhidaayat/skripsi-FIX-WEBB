@@ -5,6 +5,16 @@ export interface UserAddress {
     recipientName: string;
     phone: string;
     address: string;
+    // Bagian terstruktur (opsional, untuk pre-fill form edit)
+    street?: string | null;
+    detail?: string | null;
+    regencyId?: string | null;
+    regencyName?: string | null;
+    districtId?: string | null;
+    districtName?: string | null;
+    villageId?: string | null;
+    villageName?: string | null;
+    postalCode?: string | null;
     latitude: number;
     longitude: number;
     isDefault: boolean;
@@ -17,6 +27,15 @@ export interface UserAddressInput {
     recipientName: string;
     phone: string;
     address: string;
+    street?: string | null;
+    detail?: string | null;
+    regencyId?: string | null;
+    regencyName?: string | null;
+    districtId?: string | null;
+    districtName?: string | null;
+    villageId?: string | null;
+    villageName?: string | null;
+    postalCode?: string | null;
     latitude: number;
     longitude: number;
     isDefault?: boolean;

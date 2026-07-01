@@ -3,12 +3,14 @@ export const ORDER_MESSAGE = {
     RETRIEVE: 'Successfully retrieved orders',
     CREATE: 'Order created successfully',
     UPDATE: 'Order updated successfully',
+    CANCEL: 'Order cancelled successfully',
     VALIDATE_DELIVERY: 'Delivery validation completed',
   },
   FAILURE: {
     RETRIEVE: 'Failed to retrieve orders',
     CREATE: 'Failed to create order',
     UPDATE: 'Error updating order',
+    CANCEL: 'Failed to cancel order',
     VALIDATE_DELIVERY: 'Failed to validate delivery',
   },
   DELIVERY: {
@@ -19,5 +21,10 @@ export const ORDER_MESSAGE = {
     MISSING_FIELDS:
       'Delivery memerlukan alamat, nomor telepon, dan koordinat lokasi',
     ELIGIBLE: 'Lokasi eligible untuk delivery',
+  },
+  STOCK: {
+    INSUFFICIENT:
+      'Stok produk "{productName}" tidak mencukupi (tersedia: {available}, diminta: {requested})',
+    OUT_OF_STOCK: 'Produk "{productName}" sudah habis',
   },
 };

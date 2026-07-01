@@ -5,10 +5,11 @@ import { useUserById } from "@/satelite/services/userService";
 import { formatDateAndTime } from "@/utils/formatDateAndTime";
 import Image from "next/image";
 import { DEFAULT_USER_URL } from "@/lib/constant";
-import CloseButton from "@/components/ui/button/CloseButton";
 import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
+import { FaTimes } from "react-icons/fa";
 import StateIndicator from "@/components/ui/feedback/StateIndicator";
+import { useTranslations } from "next-intl";
 
 type DetailUserModalProps = {
     userId: string | undefined;
@@ -21,6 +22,9 @@ export default function DetailUserModal({
     isOpen,
     onClose,
 }: DetailUserModalProps) {
+    const t = useTranslations("pages.users");
+    const tc = useTranslations("common");
+
     const [mounted, setMounted] = useState(false);
 
     const { data: user, isPending, isError } = useUserById(userId);
@@ -32,118 +36,123 @@ export default function DetailUserModal({
 
     const handleClose = () => {
         onClose(false);
-    }
+    };
 
     if (!mounted || !isOpen) return null;
 
     if (isError) return <ErrorComponent />;
 
+    const u = user?.data;
+
     return createPortal(
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 animate-fadeIn">
-            <div className="bg-white w-full max-w-4xl mx-auto my-12 p-8 rounded-3xl shadow-2xl relative max-h-[calc(100vh-3rem)] flex flex-col">
-                <CloseButton onClick={handleClose} className="absolute top-4 right-4" />
+        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+            <div className="flex w-full max-w-[34rem] flex-col rounded-t-3xl sm:rounded-3xl bg-gray-50 shadow-2xl max-h-[94vh] overflow-hidden">
+                {/* Header */}
+                <div className="relative flex items-center justify-center bg-white px-5 pt-6 pb-5 border-b border-gray-100">
+                    <h3 className="text-xl font-bold text-blue-600 text-center">{t("detailTitle")}</h3>
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full text-gray-400 hover:bg-red-50 hover:text-red-600 transition"
+                        aria-label="Close"
+                    >
+                        <FaTimes size={20} />
+                    </button>
+                </div>
 
-                <h2 className="text-2xl font-bold text-center text-gray-900 pb-4 border-b border-blue-100 tracking-wide mb-6">
-                    User Details
-                </h2>
-
-                {/* Content */}
-                <div className="space-y-5 mt-6 overflow-y-auto px-4">
-                    {isPending ? (
-                        <StateIndicator
-                            isLoading={isPending}
-                            isError={isError}
-                            className="my-12"
-                        />
+                {/* Body */}
+                <div className="flex-1 space-y-3 overflow-y-auto p-4">
+                    {isPending || !u ? (
+                        <StateIndicator isLoading={isPending} isError={isError} fillParent />
                     ) : (
                         <>
-                            {/* Image Section */}
-                            <div className="w-32 h-32 bg-gray-100 relative rounded-full overflow-hidden mx-auto">
-                                <Image
-                                    src={user?.data.profileImageUrl || DEFAULT_USER_URL}
-                                    alt={user?.data.name || "User Image"}
-                                    fill
-                                    style={{ objectFit: 'cover' }}
-                                    className="hover:scale-105 transition-transform duration-300"
-                                />
-                            </div>
-
-                            {user && (
-                                <>
-                                    <section className="space-y-6">
-                                        <header>
-                                            <h1 className="text-xl font-semibold text-gray-800 text-center">{user.data.name}</h1>
-                                        </header>
-                                        <div className="grid gap-4 text-sm text-gray-600">
-                                            <div className="flex justify-between">
-                                                <span className="font-medium text-gray-800">Email:</span>
-                                                <span>{user.data.email || "Unknown"}</span>
-                                            </div>
-                                            <div className="flex justify-between">
-                                                <span className="font-medium text-gray-800">Role:</span>
-                                                <span>{user.data.role || "Unknown"}</span>
-                                            </div>
-                                            <div className="flex justify-between">
-                                                <span className="font-medium text-gray-800">Phone:</span>
-                                                <span>{user.data.phone || "Unknown"}</span>
-                                            </div>
-                                            <div className="flex justify-between">
-                                                <span className="font-medium text-gray-800">Address:</span>
-                                                <span>{user.data.address || "Unknown"}</span>
-                                            </div>
-                                            <div className="flex justify-between">
-                                                <span className="font-medium text-gray-800">Phone:</span>
-                                                <span>{user.data.phone || "Unknown"}</span>
-                                            </div>
-                                            <div className="flex justify-between">
-                                                <span className="font-medium text-gray-800">Birth Date:</span>
-                                                <span>{formatDateAndTime(user.data.birthDate) || "Unknown"}</span>
-                                            </div>
-                                            <div className="flex justify-between">
-                                                <span className="font-medium text-gray-800">Gender:</span>
-                                                <span>{user.data.gender || "Unknown"}</span>
-                                            </div>
-                                            <div className="flex justify-between">
-                                                <span className="font-medium text-gray-800">Language Preference:</span>
-                                                <span>{user.data.languagePreference || "Unknown"}</span>
-                                            </div>
-                                        </div>
-                                    </section>
-                                </>
-                            )}
-
-                            {/* Metadata */}
-                            {user && (
-                                <div className="mt-6 pt-4 border-t border-gray-200 text-sm text-gray-600">
-                                    <div className="grid gap-4">
-                                        {/* Created Metadata */}
-                                        <div className="flex items-center justify-between">
-                                            <span className="font-medium text-gray-800">Created:</span>
-                                            <div className="text-right">
-                                                <p className="text-gray-700">Unknown</p>
-                                                <p className="text-gray-500">{formatDateAndTime(user.data.createdAt)}</p>
-                                            </div>
-                                        </div>
-                                        {/* Updated Metadata */}
-                                        <div className="flex items-center justify-between border-t border-gray-200 pt-4">
-                                            <span className="font-medium text-gray-800">Last Updated:</span>
-                                            <div className="text-right">
-                                                <p className="text-gray-700">
-                                                    Unknown
-                                                </p>
-                                                {user.data.updatedAt && (
-                                                    <p className="text-gray-500">{formatDateAndTime(user.data.updatedAt)}</p>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </div>
+                            {/* Card: Profile */}
+                            <section className="flex flex-col items-center gap-3 rounded-2xl bg-white p-5 shadow-sm">
+                                <div className="relative h-28 w-28 overflow-hidden rounded-full bg-gray-100 ring-4 ring-blue-50">
+                                    <Image
+                                        src={u.profileImageUrl || DEFAULT_USER_URL}
+                                        alt={u.name || "User Image"}
+                                        fill
+                                        style={{ objectFit: "cover" }}
+                                        className="transition-transform duration-300 hover:scale-105"
+                                    />
                                 </div>
-                            )}
+                                <div className="text-center">
+                                    <h4 className="text-lg font-semibold text-gray-900">{u.name || tc("na")}</h4>
+                                    <p className="text-sm text-gray-500">{u.email || tc("na")}</p>
+                                </div>
+                                <div className="flex flex-wrap items-center justify-center gap-2">
+                                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                                        {u.role || tc("na")}
+                                    </span>
+                                    <span
+                                        className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                                            u.isActive
+                                                ? "bg-emerald-50 text-emerald-700"
+                                                : "bg-gray-100 text-gray-500"
+                                        }`}
+                                    >
+                                        {u.isActive ? t("activeOption") : t("inactiveOption")}
+                                    </span>
+                                </div>
+                            </section>
+
+                            {/* Card: Account info */}
+                            <section className="space-y-2 rounded-2xl bg-white p-4 shadow-sm">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                                    {t("infoSection")}
+                                </p>
+                                <DetailRow label={t("emailLabel")} value={u.email || tc("na")} />
+                                <DetailRow label={t("roleLabel")} value={u.role || tc("na")} />
+                                <DetailRow label={t("phoneLabel")} value={u.phone || tc("na")} />
+                                <DetailRow label={t("addressLabel")} value={u.address || tc("na")} />
+                                <DetailRow
+                                    label={t("birthDateLabel")}
+                                    value={u.birthDate ? formatDateAndTime(u.birthDate) : tc("na")}
+                                />
+                                <DetailRow label={t("genderLabel")} value={u.gender || tc("na")} />
+                                <DetailRow label={t("languageLabel")} value={u.languagePreference || tc("na")} />
+                            </section>
+
+                            {/* Card: Metadata */}
+                            <section className="space-y-2 rounded-2xl bg-white p-4 shadow-sm">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                                    {t("metaSection")}
+                                </p>
+                                <DetailRow
+                                    label={t("createdLabel")}
+                                    value={u.createdAt ? formatDateAndTime(u.createdAt) : tc("na")}
+                                />
+                                <DetailRow
+                                    label={t("lastUpdatedLabel")}
+                                    value={u.updatedAt ? formatDateAndTime(u.updatedAt) : tc("na")}
+                                />
+                            </section>
                         </>
                     )}
+                </div>
+
+                {/* Footer */}
+                <div className="flex border-t border-gray-100 bg-white px-4 py-3">
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                    >
+                        {tc("close")}
+                    </button>
                 </div>
             </div>
         </div>,
         document.body
+    );
+}
+
+function DetailRow({ label, value }: { label: string; value: string }) {
+    return (
+        <div className="flex items-start justify-between gap-3 text-sm">
+            <span className="text-gray-500">{label}</span>
+            <span className="max-w-[60%] text-right font-medium text-gray-900">{value}</span>
+        </div>
     );
 }

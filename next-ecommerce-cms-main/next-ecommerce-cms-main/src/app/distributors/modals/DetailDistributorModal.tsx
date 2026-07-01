@@ -66,7 +66,7 @@ export default function DetailDistributorModal({
                     <StateIndicator
                         isLoading={isPending}
                         isError={isError}
-                        className="my-12"
+                        fillParent
                     />
                 ) : (
                     <>
@@ -113,23 +113,15 @@ export default function DetailDistributorModal({
                                     {/* Created Metadata */}
                                     <div className="flex items-center justify-between">
                                         <span className="font-medium text-gray-800">Dibuat:</span>
-                                        <div className="text-right">
-                                            <p className="text-gray-700">{distributor.data.createdBy || "Unknown"}</p>
-                                            <p className="text-gray-500">{formatDateAndTime(distributor.data.createdAt)}</p>
-                                        </div>
+                                        <p className="text-gray-500 text-right">{formatDateAndTime(distributor.data.createdAt)}</p>
                                     </div>
                                     {/* Updated Metadata */}
-                                    <div className="flex items-center justify-between border-t border-gray-200 pt-4">
-                                        <span className="font-medium text-gray-800">Terakhir Diperbarui:</span>
-                                        <div className="text-right">
-                                            <p className="text-gray-700">
-                                                {distributor.data.updatedBy || distributor.data.createdBy || "Belum ada pembaruan"}
-                                            </p>
-                                            {distributor.data.updatedAt && (
-                                                <p className="text-gray-500">{formatDateAndTime(distributor.data.updatedAt)}</p>
-                                            )}
+                                    {distributor.data.updatedAt && (
+                                        <div className="flex items-center justify-between border-t border-gray-200 pt-4">
+                                            <span className="font-medium text-gray-800">Terakhir Diperbarui:</span>
+                                            <p className="text-gray-500 text-right">{formatDateAndTime(distributor.data.updatedAt)}</p>
                                         </div>
-                                    </div>
+                                    )}
                                 </div>
                             </div>
                         )}

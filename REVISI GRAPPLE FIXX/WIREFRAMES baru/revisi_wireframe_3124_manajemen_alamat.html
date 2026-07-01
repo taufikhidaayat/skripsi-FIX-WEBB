@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Alamat Profil</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.pick-btn{display:flex;align-items:center;gap:8px;border:1px solid #aaa;background:#fafafa;padding:7px 9px;font-size:9px;color:#555}
+.pick-btn .chev{margin-left:auto;font-size:11px}
+.lbl-chip{border:1px solid #aaa;border-radius:12px;padding:3px 10px;font-size:9px;display:inline-flex;align-items:center;gap:4px}
+.lbl-chip.on{border:1px solid #000;background:#000;color:#fff;font-weight:bold}
+.sec-label{font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:#888;font-weight:bold;margin-bottom:6px}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Profil Pelanggan — Bagian Manajemen Alamat Pengiriman</span></div>
+
+<!-- Daftar Alamat -->
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px;max-width:560px">
+    <div class="info-card" style="margin-bottom:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #ddd">
+        <div class="info-card-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0">Alamat Pengiriman</div>
+        <div class="btn btn-sm">+ Tambah Alamat</div>
+      </div>
+
+      <!-- Alamat 1 (Default) -->
+      <div class="addr-card">
+        <div class="addr-info">
+          <div class="addr-name">
+            <span class="badge-outline" style="font-size:7px">Rumah</span>
+            Budi Santoso &bull; 0812-xxxx-xxxx
+            <span class="badge-solid" style="font-size:7px;margin-left:4px">Default</span>
+          </div>
+          <div class="addr-detail">Jl. Contoh No. 12, Kel. Contoh, Kec. Contoh, Kota Yogyakarta, DIY 55281 (dekat masjid)</div>
+          <div class="addr-detail" style="color:#0a0">Lokasi ditandai &middot; -7.79724, 110.36918</div>
+        </div>
+        <div class="addr-actions">
+          <div class="act-btn" style="font-size:8px">E</div>
+          <div class="act-btn" style="font-size:8px">H</div>
+        </div>
+      </div>
+
+      <!-- Alamat 2 (bukan default) -->
+      <div class="addr-card">
+        <div class="addr-info">
+          <div class="addr-name">
+            <span class="badge-outline" style="font-size:7px">Kantor</span>
+            Siti Rahayu &bull; 0821-xxxx-xxxx
+          </div>
+          <div class="addr-detail">Jl. Kedua No. 5, Kel. Lain, Kec. Lain, Sleman, DIY 55514</div>
+          <div class="addr-detail" style="color:#0a0">Lokasi ditandai &middot; -7.75612, 110.41003</div>
+          <div style="margin-top:4px"><span class="btn" style="font-size:7px;padding:1px 5px">Jadikan Default</span></div>
+        </div>
+        <div class="addr-actions">
+          <div class="act-btn" style="font-size:8px">E</div>
+          <div class="act-btn" style="font-size:8px">H</div>
+        </div>
+      </div>
+
+    </div>
+    <div style="font-size:7px;color:#888;margin-top:6px">Tiap alamat punya label (Rumah/Kantor/Lainnya), kontak penerima, alamat lengkap, dan koordinat peta. [E] edit &bull; [H] hapus.</div>
+  </div>
+</div>
+
+<!-- Modal Tambah/Edit Alamat -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Modal Tambah / Edit Alamat (bottom-sheet, 3 bagian)</div>
+<div class="screen">
+  <div style="padding:14px">
+    <div class="modal-box">
+      <div class="modal-header" style="justify-content:center">
+        <div class="modal-header-title">Tambah Alamat Baru</div>
+        <div class="modal-close" style="position:absolute;right:12px">&times;</div>
+      </div>
+      <div class="modal-body">
+
+        <!-- Bagian 1: Kontak -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:8px">
+          <div class="sec-label">Kontak</div>
+          <div class="form-row" style="margin-bottom:0">
+            <div class="form-group" style="margin-bottom:0">
+              <div class="form-label">Nama Penerima <span style="color:#888">*</span></div>
+              <div class="form-input">Nama penerima</div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <div class="form-label">No. Telepon <span style="color:#888">*</span></div>
+              <div class="form-input">0812-xxxx-xxxx</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian 2: Alamat -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:8px">
+          <div class="sec-label">Alamat</div>
+          <div class="form-group">
+            <div class="form-label">Wilayah</div>
+            <div class="pick-btn">Provinsi, Kota, Kecamatan, Kode Pos <span class="chev">&rsaquo;</span></div>
+            <div style="font-size:7px;color:#888;margin-top:2px">Membuka modal pilih wilayah (Provinsi &rarr; Kota &rarr; Kecamatan &rarr; Kelurahan &rarr; Kode Pos).</div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Jalan &amp; Lokasi (titik peta) <span style="color:#888">*</span></div>
+            <div class="pick-btn">Cari alamat &amp; tandai titik di peta <span class="chev">&rsaquo;</span></div>
+            <div style="font-size:8px;color:#0a0;margin-top:3px">&#10003; Lokasi ditandai &middot; -7.79724, 110.36918</div>
+            <div style="font-size:7px;color:#888;margin-top:2px">Membuka modal pencarian + peta (kunci titik). Koordinat wajib untuk hitung jangkauan pengiriman.</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <div class="form-label">Detail / Patokan</div>
+            <div class="form-input">Mis. warna pagar, dekat masjid (opsional)</div>
+          </div>
+        </div>
+
+        <!-- Bagian 3: Pengaturan -->
+        <div style="border:1px solid #ddd;padding:8px">
+          <div class="sec-label">Pengaturan</div>
+          <div class="form-group">
+            <div class="form-label">Tandai sebagai</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span class="lbl-chip on">Rumah</span>
+              <span class="lbl-chip">Kantor</span>
+              <span class="lbl-chip">Lainnya</span>
+            </div>
+          </div>
+          <div class="toggle-row" style="margin-bottom:0;justify-content:space-between">
+            <span>Jadikan sebagai alamat default</span>
+            <div class="toggle off"></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <div class="btn btn-sm">Batal</div>
+        <div class="btn-primary btn-sm">Simpan Alamat</div>
+      </div>
+    </div>
+    <div style="font-size:7px;color:#888;margin-top:8px">Modal ini memanggil dua modal bersarang: <b>Pilih Wilayah</b> (RegionPickerModal) dan <b>Cari Lokasi + Peta</b> (LocationSearchModal). Validasi: nama &amp; telepon (format 08/+62), jalan, dan titik peta wajib diisi.</div>
+  </div>
+</div>
+
+</div></body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Profil Pelanggan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Profil Pelanggan</span></div>
+<div class="screen">
+
+  <!-- Header Stub -->
+  <div class="header-stub">
+    <div class="h-main">
+      <div class="h-logo">Logo Toko</div>
+      <div class="h-search">Cari produk...</div>
+      <div class="h-nav">
+        <span>ID/EN</span>
+        <span class="cart">[K]<span class="cart-dot"></span></span>
+        <span>[P]</span>
+        <span>[Profil]</span>
+      </div>
+    </div>
+    <div class="h-ann">Teks Pengumuman Aktif Toko <span class="h-ann-x">&times;</span></div>
+    <div class="h-sub">
+      <div class="h-sub-links">
+        <span class="h-sub-link">Produk</span>
+        <span class="h-sub-link">Kategori</span>
+        <span class="h-sub-link">Brand</span>
+      </div>
+      <div class="h-sub-right">
+        <span class="h-sub-link">FAQ</span>
+        <span class="h-sub-btn">Email Dukungan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten -->
+  <div style="padding:10px 14px">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">Beranda <span>&rsaquo;</span> Profil</div>
+
+    <div style="margin:8px 0 12px">
+      <div style="font-size:14px;font-weight:bold">Profil Saya</div>
+      <div style="font-size:9px;color:#666">Kelola informasi profil dan keamanan akun Anda</div>
+    </div>
+
+    <!-- Layout 2 Kolom -->
+    <div style="display:grid;grid-template-columns:160px 1fr;gap:14px">
+
+      <!-- Kolom Kiri: Avatar -->
+      <div>
+        <div style="border:1px solid #000;padding:12px;text-align:center">
+          <div class="img-ph circle" style="width:80px;height:80px;margin:0 auto 8px;border-radius:50%"><span>Foto</span></div>
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Nama Pengguna</div>
+          <div style="font-size:8px;color:#666;margin-bottom:8px">email@contoh.com</div>
+          <div class="btn btn-sm" style="width:100%;text-align:center;display:block;font-size:8px">Ganti Foto Profil</div>
+          <div style="font-size:7px;color:#999;margin-top:4px">Format: JPG, PNG. Maks 2 MB</div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Bagian-bagian Form -->
+      <div style="display:flex;flex-direction:column;gap:10px">
+
+        <!-- Data Personal (ringkas) -->
+        <div class="info-card">
+          <div class="info-card-title">Data Personal</div>
+          <div style="font-size:8px;color:#888;font-style:italic">[Detail — lihat Gambar 3.123]</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+            <div class="form-group" style="margin-bottom:0"><div class="form-label">Nama Lengkap</div><div class="form-input">Nama Pengguna</div></div>
+            <div class="form-group" style="margin-bottom:0"><div class="form-label">No. Telepon</div><div class="form-input">0812-xxxx-xxxx</div></div>
+            <div class="form-group" style="margin-bottom:0"><div class="form-label">Email (tidak dapat diubah)</div><div class="form-input" style="background:#f5f5f5;color:#999">email@contoh.com</div></div>
+            <div class="form-group" style="margin-bottom:0"><div class="form-label">Tanggal Lahir</div><div class="form-input">01/01/1990</div></div>
+          </div>
+          <div style="margin-top:8px;text-align:right">
+            <div class="btn-primary btn-sm" style="display:inline-block">Simpan Perubahan</div>
+          </div>
+        </div>
+
+        <!-- Manajemen Alamat (ringkas) -->
+        <div class="info-card">
+          <div class="info-card-title">Manajemen Alamat Pengiriman</div>
+          <div style="font-size:8px;color:#888;font-style:italic">[Detail — lihat Gambar 3.124]</div>
+          <div class="addr-card" style="margin-top:6px">
+            <div class="addr-info">
+              <div class="addr-name">Budi Santoso &bull; 0812-xxxx-xxxx <span class="badge-solid" style="font-size:7px;margin-left:4px">Default</span></div>
+              <div class="addr-detail">Jl. Contoh No. 12, Kel. Contoh, Yogyakarta</div>
+            </div>
+            <div class="addr-actions">
+              <div class="act-btn">E</div>
+              <div class="act-btn">H</div>
+            </div>
+          </div>
+          <div style="margin-top:5px;text-align:right">
+            <div class="btn btn-sm" style="display:inline-block">+ Tambah Alamat</div>
+          </div>
+        </div>
+
+        <!-- Ubah Kata Sandi (ringkas) -->
+        <div class="info-card">
+          <div class="info-card-title">Ubah Kata Sandi</div>
+          <div style="font-size:8px;color:#888;font-style:italic">[Detail — lihat Gambar 3.125]</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px">
+            <div class="form-group" style="margin-bottom:0"><div class="form-label">Kata Sandi Saat Ini</div><div class="form-input">••••••••</div></div>
+            <div class="form-group" style="margin-bottom:0"><div class="form-label">Kata Sandi Baru</div><div class="form-input">••••••••</div></div>
+            <div class="form-group" style="margin-bottom:0"><div class="form-label">Konfirmasi</div><div class="form-input">••••••••</div></div>
+          </div>
+          <div style="margin-top:8px;text-align:right">
+            <div class="btn-primary btn-sm" style="display:inline-block">Ubah Kata Sandi</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

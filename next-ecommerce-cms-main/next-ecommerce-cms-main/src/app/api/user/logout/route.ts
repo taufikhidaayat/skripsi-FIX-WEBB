@@ -4,7 +4,7 @@ import { cookies } from 'next/headers';
 export async function POST() {
     (await
         cookies()).set({
-            name: 'token',
+            name: 'cms_token',
             value: '',
             path: '/',
             httpOnly: true,

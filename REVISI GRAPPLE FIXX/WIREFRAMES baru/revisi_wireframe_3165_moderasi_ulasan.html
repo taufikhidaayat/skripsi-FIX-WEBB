@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Moderasi Ulasan Dilaporkan CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.rep-card{border:1px solid #000;padding:10px;margin-bottom:8px}
+.rep-card.hidden{background:#f2f2f2;opacity:.85}
+.rep-prodbar{display:flex;align-items:center;gap:6px;border:1px solid #aaa;background:#f5f5f5;padding:4px 7px;margin-bottom:8px;font-size:9px;font-weight:bold}
+.rep-reviewer{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rep-chip{font-size:8px;border:1px solid #000;padding:1px 6px;display:inline-block}
+.rep-count{font-size:9px;font-weight:bold;border:1px solid #c00;background:#fee;color:#c00;padding:2px 7px;white-space:nowrap;border-radius:20px;display:inline-flex;align-items:center;gap:3px}
+.reporter-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;border:1px solid #ddd;background:#fff;padding:6px;font-size:8px;margin-bottom:4px}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Section Moderasi Ulasan Dilaporkan — Aplikasi CMS (Halaman Produk #review-reports)</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai ui/layout/Sidebar.tsx - 7 grup) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">Logo Toko<br/><span style="font-size:7px;font-weight:normal;letter-spacing:1px">PANEL ADMIN</span></div>
+      <div class="sidebar-menu">
+        <div class="sidebar-group-title">Menu Utama</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Pembayaran</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Konten</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-item">Pengumuman</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Produk</div>
+        <div class="sidebar-item">Brands</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item active">Produk</div>
+        <div class="sidebar-item">Restok</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Biaya Lain-Lain</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pesanan</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Pengguna</div>
+        <div class="sidebar-item">Pengguna</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pengaturan</div>
+        <div class="sidebar-item">Pengaturan Toko</div>
+      </div>
+      <div style="margin-top:auto;padding:8px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:bold">admin@email.com</div><div style="color:#888;margin-top:1px">Admin</div></div>
+        <div style="border:1px solid #000;width:20px;height:20px;display:flex;align-items:center;justify-content:center">x</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Kelola Produk</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <div style="font-size:8px;color:#888;border:1px dashed #aaa;padding:6px;margin-bottom:10px">Section ini berada di bagian bawah halaman Produk (anchor #review-reports). Diakses dari kartu "Ulasan Dilaporkan" pada dashboard.</div>
+
+        <!-- Header Section -->
+        <div style="border:1px solid #000;padding:9px 11px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;background:#fafafa">
+          <div style="display:flex;gap:8px;align-items:center">
+            <div style="width:24px;height:24px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:11px"></div>
+            <div>
+              <div style="font-size:12px;font-weight:bold">Ulasan Dilaporkan</div>
+              <div style="font-size:8px;color:#666">3 ulasan dilaporkan &bull; total 11 laporan &bull; 1 disembunyikan</div>
+            </div>
+          </div>
+          <div class="toggle-row" style="margin:0"><span style="font-size:8px">Tampilkan yang disembunyikan</span><div class="toggle off"></div></div>
+        </div>
+
+        <!-- Kartu Ulasan 1 (aktif) -->
+        <div class="rep-card">
+          <div class="rep-prodbar"><div class="img-ph" style="width:18px;height:18px"><span>&nbsp;</span></div><span style="flex:1">Nama Produk A</span><span>&rsaquo;</span></div>
+          <div class="rep-reviewer">
+            <div style="display:flex;gap:7px;align-items:flex-start;flex:1">
+              <div class="rv-avatar" style="width:36px;height:36px"></div>
+              <div>
+                <div style="font-size:9px;font-weight:bold">Budi Santoso</div>
+                <div style="font-size:8px">★★☆☆☆ <span style="color:#888">&middot; 22 Apr 2026, 14:30</span></div>
+              </div>
+            </div>
+            <div class="rep-count">[!] 5x</div>
+          </div>
+          <div style="border-left:2px solid #aaa;padding-left:8px;margin:8px 0;font-size:9px;font-style:italic;color:#444">"Produk jelek, jangan beli! Mending beli di toko sebelah, klik link ini..."</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="rep-chip">Spam / Promosi (3)</span>
+            <span class="rep-chip">Kata kasar (1)</span>
+            <span class="rep-chip">Menyesatkan (1)</span>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+            <div class="btn-primary btn-sm">Sembunyikan</div>
+            <div class="btn btn-sm">&times; Tolak Laporan</div>
+            <div class="btn btn-sm" style="margin-left:auto">&#9662; Lihat 5 laporan</div>
+          </div>
+        </div>
+
+        <!-- Kartu Ulasan 2 (expanded, menampilkan detail laporan) -->
+        <div class="rep-card">
+          <div class="rep-prodbar"><div class="img-ph" style="width:18px;height:18px"><span>&nbsp;</span></div><span style="flex:1">Nama Produk B</span><span>&rsaquo;</span></div>
+          <div class="rep-reviewer">
+            <div style="display:flex;gap:7px;align-items:flex-start;flex:1">
+              <div class="rv-avatar" style="width:36px;height:36px"></div>
+              <div>
+                <div style="font-size:9px;font-weight:bold">Sari Dewi</div>
+                <div style="font-size:8px">★☆☆☆☆ <span style="color:#888">&middot; 20 Apr 2026, 09:12</span></div>
+              </div>
+            </div>
+            <div class="rep-count">[!] 3x</div>
+          </div>
+          <div style="border-left:2px solid #aaa;padding-left:8px;margin:8px 0;font-size:9px;font-style:italic;color:#444">"Ulasan tidak nyambung dengan produknya sama sekali."</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="rep-chip">Tidak relevan (2)</span>
+            <span class="rep-chip">Lainnya (1)</span>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+            <div class="btn-primary btn-sm">Sembunyikan</div>
+            <div class="btn btn-sm">&times; Tolak Laporan</div>
+            <div class="btn btn-sm" style="margin-left:auto">&#9652; Tutup detail</div>
+          </div>
+          <!-- Daftar laporan individual -->
+          <div style="border-top:1px solid #000;padding-top:7px">
+            <div class="reporter-row">
+              <div style="display:flex;gap:5px;align-items:center"><div class="rv-avatar" style="width:24px;height:24px"></div><div><div style="font-weight:bold">Andi Pratama</div><div style="color:#888">20 Apr 2026, 10:05</div></div></div>
+              <span class="rep-chip">Tidak relevan</span>
+            </div>
+            <div class="reporter-row">
+              <div style="display:flex;gap:5px;align-items:center"><div class="rv-avatar" style="width:24px;height:24px"></div><div><div style="font-weight:bold">Citra Lestari</div><div style="color:#888">20 Apr 2026, 11:40</div></div></div>
+              <span class="rep-chip">Lainnya</span>
+            </div>
+            <div style="font-size:8px;color:#666;font-style:italic;padding:2px 4px">"Isi ulasan menyinggung pengguna lain."</div>
+          </div>
+        </div>
+
+        <!-- Kartu Ulasan 3 (disembunyikan) -->
+        <div class="rep-card hidden">
+          <div class="rep-prodbar"><div class="img-ph" style="width:18px;height:18px"><span>&nbsp;</span></div><span style="flex:1">Nama Produk C</span><span>&rsaquo;</span></div>
+          <div class="rep-reviewer">
+            <div style="display:flex;gap:7px;align-items:flex-start;flex:1">
+              <div class="rv-avatar" style="width:36px;height:36px"></div>
+              <div>
+                <div style="font-size:9px;font-weight:bold">Pengguna X <span class="badge-solid" style="font-size:7px">DISEMBUNYIKAN</span></div>
+                <div style="font-size:8px">★★★☆☆ <span style="color:#888">&middot; 15 Apr 2026</span></div>
+              </div>
+            </div>
+            <div class="rep-count">[!] 3x</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:8px">
+            <div class="btn btn-sm" style="background:#555;color:#fff">Tampilkan</div>
+            <div class="btn btn-sm">&times; Tolak Laporan</div>
+          </div>
+        </div>
+
+        <!-- Modal konfirmasi -->
+        <div style="font-size:9px;font-weight:bold;margin:14px 0 5px">Modal Konfirmasi (Sembunyikan / Tampilkan / Tolak)</div>
+        <div class="modal-box" style="max-width:340px;margin:0">
+          <div class="modal-header"><div class="modal-header-title">Sembunyikan ulasan?</div><div class="modal-close">&times;</div></div>
+          <div class="modal-body" style="font-size:9px;color:#444">Ulasan akan disembunyikan dan tidak terlihat oleh publik. Tindakan dapat dibatalkan dengan "Tampilkan".</div>
+          <div class="modal-footer"><div class="btn">Batal</div><div class="btn-primary">Ya, Sembunyikan</div></div>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:10px">
+          Aksi admin: <b>Sembunyikan</b> (set isHidden) → ulasan hilang dari publik; <b>Tampilkan</b> mengembalikannya; <b>Tolak Laporan</b> menghapus semua laporan tetapi ulasan tetap tampil &bull; Bilah produk (biru di sistem) membuka detail produk &bull; Toggle "Tampilkan yang disembunyikan" hanya muncul bila ada ulasan tersembunyi &bull; Badge counter [!] Nx: latar merah muda, border &amp; teks merah, ikon segitiga peringatan (FaExclamationTriangle) &bull; Avatar reviewer 36×36px; avatar reporter 24×24px.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

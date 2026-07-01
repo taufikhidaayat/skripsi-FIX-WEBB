@@ -3,4 +3,6 @@ export interface ProductRating {
     rating: number;
     comment: string;
     isPublic: boolean;
+    pointsAwarded?: number;
+    editCount?: number;
 }

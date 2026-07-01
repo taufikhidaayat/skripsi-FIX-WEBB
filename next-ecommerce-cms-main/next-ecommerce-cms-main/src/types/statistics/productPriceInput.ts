@@ -4,4 +4,5 @@ export interface ProductPriceInput {
   discountPercentage: number,
   minQuantityForDiscount: number,
   bulkDiscountPrice: number,
+  bulkDiscountEnabled?: boolean,
 }

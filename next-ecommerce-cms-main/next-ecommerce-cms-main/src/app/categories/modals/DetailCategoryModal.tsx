@@ -3,7 +3,7 @@
 import ErrorComponent from "@/components/ui/feedback/Error";
 import { useCategoryById } from "@/satelite/services/categoryService";
 import { FaTimes } from "react-icons/fa";
-import { HiOutlineTag, HiOutlineCalendar, HiOutlineUser, HiOutlineDocumentText } from "react-icons/hi2";
+import { HiOutlineTag, HiOutlineCalendar, HiOutlineDocumentText } from "react-icons/hi2";
 import { formatDateAndTime } from "@/utils/formatDateAndTime";
 import StateIndicator from "@/components/ui/feedback/StateIndicator";
 import { useEffect, useState } from "react";
@@ -73,9 +73,7 @@ export default function DetailCategoryModal({
                 {/* Content */}
                 <div className="p-6 overflow-y-auto h-[calc(100%-81px)]">
                     {isPending ? (
-                        <div className="flex items-center justify-center h-full">
-                            <StateIndicator isLoading={isPending} isError={isError} />
-                        </div>
+                        <StateIndicator isLoading={isPending} isError={isError} fillParent />
                     ) : category ? (
                         <div className="space-y-6">
                             {/* Category Name */}
@@ -108,10 +106,6 @@ export default function DetailCategoryModal({
                                     <div className="flex-1 min-w-0">
                                         <p className="text-xs font-medium text-gray-400 uppercase tracking-wide mb-1">Created</p>
                                         <p className="text-sm font-semibold text-gray-800">{formatDateAndTime(category.data.createdAt)}</p>
-                                        <div className="flex items-center gap-1.5 mt-1">
-                                            <HiOutlineUser className="text-gray-400 text-xs" />
-                                            <p className="text-xs text-gray-500">{category.data.createdBy || "-"}</p>
-                                        </div>
                                     </div>
                                 </div>
 
@@ -125,12 +119,6 @@ export default function DetailCategoryModal({
                                         <p className="text-sm font-semibold text-gray-800">
                                             {category.data.updatedAt ? formatDateAndTime(category.data.updatedAt) : "-"}
                                         </p>
-                                        <div className="flex items-center gap-1.5 mt-1">
-                                            <HiOutlineUser className="text-gray-400 text-xs" />
-                                            <p className="text-xs text-gray-500">
-                                                {category.data.updatedBy || category.data.createdBy || "-"}
-                                            </p>
-                                        </div>
                                     </div>
                                 </div>
                             </div>

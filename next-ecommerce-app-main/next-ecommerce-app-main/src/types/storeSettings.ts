@@ -6,6 +6,8 @@ export interface StoreSettings {
     storeLongitude: number;
     maxDeliveryRadius: number;
     minPurchaseDelivery: number;
+    firstPurchaseDiscountEnabled: boolean;
+    firstPurchaseDiscountPercent: number;
 }
 
 export interface StoreSettingsResponse {

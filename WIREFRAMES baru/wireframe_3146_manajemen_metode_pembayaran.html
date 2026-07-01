@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Metode Pembayaran CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Kelola Pembayaran — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai komponen Sidebar.tsx — 5 grup menu, halaman ini diakses via URL /payments, tidak ada di sidebar) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">E-Commerce</div>
+      <div class="sidebar-menu">
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Main Menu</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Product Management</div>
+        <div class="sidebar-item">Brand</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Orders</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Pengeluaran</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">User Management</div>
+        <div class="sidebar-item">Pengguna</div>
+      </div>
+      <div style="padding:7px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888">Admin</div>
+        </div>
+        <div style="border:1px solid #aaa;padding:3px 5px;font-size:8px">⎋</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Kelola Pembayaran</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <!-- Page Header -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:13px;font-weight:bold">Kelola Pembayaran</div>
+            <div style="font-size:9px;color:#666;margin-top:1px">Kelola rekening bank dan metode pembayaran QRIS untuk transaksi pelanggan.</div>
+          </div>
+          <div class="btn-primary btn-sm">+ Tambah Pembayaran</div>
+        </div>
+
+        <!-- Search + Sort + Filter Bar -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:10px">
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+            <div class="sf-input" style="flex:1">Cari nama bank, nomor rekening, atau pemilik...</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:8px">
+            <span style="color:#666;font-weight:bold">Urutkan:</span>
+            <div class="btn btn-sm" style="background:#000;color:#fff">Nama Bank ↑↓</div>
+            <div class="btn btn-sm">Nomor Rekening</div>
+            <div class="btn btn-sm">Pemilik Rekening</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Filter:</span>
+            <div class="sf-select" style="min-width:80px">Tipe Pembayaran</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Tampilkan:</span>
+            <div class="sf-select" style="min-width:55px">5 item</div>
+          </div>
+        </div>
+
+        <!-- Tabel Pembayaran (sesuai PaymentList.tsx — 7 kolom) -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Metode Pembayaran</th>
+                <th>Info Rekening</th>
+                <th>Status</th>
+                <th>Tanggal Dibuat</th>
+                <th>Pembaruan Terakhir</th>
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Transfer Bank -->
+              <tr>
+                <td>1</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <div style="width:24px;height:24px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;flex-shrink:0">$</div>
+                    <span class="badge-outline" style="font-size:8px">Transfer Bank</span>
+                  </div>
+                </td>
+                <td>
+                  <div style="font-weight:bold">Bank BCA</div>
+                  <div style="font-size:8px;color:#666;font-family:monospace">1234-5678-90</div>
+                  <div style="font-size:8px;color:#888">PT. Nama Toko</div>
+                </td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:5px">
+                    <div class="toggle on"></div>
+                    <span style="font-size:8px;font-weight:bold">Aktif</span>
+                  </div>
+                </td>
+                <td>20 Apr 2026<br/><span style="font-size:7px;color:#888">10:00</span></td>
+                <td>27 Apr 2026<br/><span style="font-size:7px;color:#888">14:30</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+              <!-- QRIS -->
+              <tr>
+                <td>2</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <div style="width:24px;height:24px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;flex-shrink:0">▦</div>
+                    <span class="badge-outline" style="font-size:8px">QRIS</span>
+                  </div>
+                </td>
+                <td>
+                  <div style="font-weight:bold">Pembayaran QRIS</div>
+                </td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:5px">
+                    <div class="toggle on"></div>
+                    <span style="font-size:8px;font-weight:bold">Aktif</span>
+                  </div>
+                </td>
+                <td>21 Apr 2026<br/><span style="font-size:7px;color:#888">11:15</span></td>
+                <td>26 Apr 2026<br/><span style="font-size:7px;color:#888">09:45</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn" style="background:#fff">[i]</div><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+              <!-- Bank lain (nonaktif) -->
+              <tr>
+                <td>3</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <div style="width:24px;height:24px;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;flex-shrink:0">$</div>
+                    <span class="badge-outline" style="font-size:8px">Transfer Bank</span>
+                  </div>
+                </td>
+                <td>
+                  <div style="font-weight:bold">Bank Mandiri</div>
+                  <div style="font-size:8px;color:#666;font-family:monospace">9876-5432-10</div>
+                  <div style="font-size:8px;color:#888">PT. Nama Toko</div>
+                </td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:5px">
+                    <div class="toggle off"></div>
+                    <span style="font-size:8px;color:#888">Nonaktif</span>
+                  </div>
+                </td>
+                <td>22 Apr 2026<br/><span style="font-size:7px;color:#888">08:00</span></td>
+                <td>23 Apr 2026<br/><span style="font-size:7px;color:#888">13:00</span></td>
+                <td style="text-align:right">
+                  <div style="display:inline-flex;gap:3px"><div class="act-btn">E</div></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:6px">
+          Toggle "Aktif/Nonaktif" mengubah status metode pembayaran (apakah pelanggan bisa pakai). Tombol [i] (ungu) hanya pada baris QRIS → membuka modal "Lihat QR Code". Tombol E (biru) → membuka modal edit metode pembayaran.
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Modal Tambah/Edit -->
+        <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Tambah / Edit Metode Pembayaran:</div>
+          <div class="modal-box" style="max-width:420px">
+            <div class="modal-header">
+              <div class="modal-header-title">Tambah Pembayaran</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div class="form-group">
+                <div class="form-label">Tipe Pembayaran <span style="color:#888">*</span></div>
+                <div class="form-select">Transfer Bank</div>
+                <div style="font-size:7px;color:#888;margin-top:2px">Pilih: Transfer Bank atau QRIS</div>
+              </div>
+              <!-- Field Transfer Bank -->
+              <div style="border-left:2px solid #000;padding-left:6px;margin-bottom:8px;font-size:8px;color:#666">[Tampil jika Transfer Bank]</div>
+              <div class="form-group"><div class="form-label">Nama Bank</div><div class="form-input">Bank BCA</div></div>
+              <div class="form-group"><div class="form-label">Nomor Rekening</div><div class="form-input">1234-5678-90</div></div>
+              <div class="form-group"><div class="form-label">Nama Pemilik Rekening</div><div class="form-input">PT. Nama Toko</div></div>
+              <!-- Field QRIS -->
+              <div style="border-left:2px solid #000;padding-left:6px;margin:8px 0;font-size:8px;color:#666">[Tampil jika QRIS]</div>
+              <div class="form-group">
+                <div class="form-label">Gambar QRIS</div>
+                <div class="upload-area" style="padding:8px">[Upload] Klik atau seret gambar QRIS</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn btn-sm">Batal</div>
+              <div class="btn-primary btn-sm">Simpan</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

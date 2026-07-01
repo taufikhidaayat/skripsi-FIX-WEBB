@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Detail Produk</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.offer-card{border:1px solid #000;padding:7px 10px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;font-size:9px;background:#f9f9f9}
+.offer-card.selected{background:#000;color:#fff}
+.offer-card-label{font-weight:bold}
+.offer-card-price{font-size:10px;font-weight:bold}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Detail Produk</span></div>
+<div class="screen">
+
+  <div class="header-stub">
+    <div class="h-ann">Teks Pengumuman Aktif Toko <span class="h-ann-x">&times;</span></div>
+    <div class="h-main">
+      <div class="h-logo">Logo Toko</div>
+      <div class="h-search">Cari produk...</div>
+      <div class="h-nav">
+        <span>ID / EN</span>
+        <span class="cart">[K]<span class="cart-dot"></span></span>
+        <span>[P]</span><span>[U]</span>
+      </div>
+    </div>
+    <div class="h-sub">
+      <div class="h-sub-links">
+        <span class="h-sub-link">Produk</span>
+        <span class="h-sub-link">Kategori</span>
+        <span class="h-sub-link">Brand</span>
+      </div>
+      <div class="h-sub-right">
+        <span class="h-sub-link">FAQ</span>
+        <span class="h-sub-btn">Email Dukungan</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:12px">
+
+    <div class="breadcrumb">Beranda <span>&rsaquo;</span> Produk <span>&rsaquo;</span> Nama Produk</div>
+
+    <div style="display:flex;gap:16px;margin-top:10px">
+
+      <!-- Left: Product Image -->
+      <div style="flex:1">
+        <div class="img-ph" style="width:100%;height:260px;position:relative">
+          <div class="disc-badge" style="font-size:9px;padding:2px 5px">-15%</div>
+          <div class="cat-badge-img" style="font-size:9px;padding:2px 5px">Minuman</div>
+          <span>Gambar Produk</span>
+        </div>
+      </div>
+
+      <!-- Right: Product Info -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+        <div>
+          <div style="font-size:15px;font-weight:bold;margin-bottom:3px">Nama Produk Lengkap</div>
+          <div style="font-size:9px;color:#555">Deskripsi produk singkat. Produk berkualitas tinggi untuk kebutuhan sehari-hari Anda.</div>
+        </div>
+
+        <!-- Price + Rating -->
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:8px;text-decoration:line-through;color:#888">Rp 20.000</div>
+            <div style="font-size:14px;font-weight:bold">Rp 17.000</div>
+          </div>
+          <div style="font-size:9px">★★★★☆ (4.2) &bull; 128 ulasan</div>
+        </div>
+
+        <!-- Offer Cards -->
+        <div>
+          <div class="offer-card selected">
+            <div>
+              <div class="offer-card-label">Harga Eceran</div>
+              <div style="font-size:8px">Harga normal per unit</div>
+            </div>
+            <div class="offer-card-price">Rp 17.000 / pcs</div>
+          </div>
+          <div class="offer-card">
+            <div>
+              <div class="offer-card-label">Harga Grosir</div>
+              <div style="font-size:8px">Min. 12 pcs — hemat lebih banyak</div>
+            </div>
+            <div class="offer-card-price">Rp 14.000 / pcs</div>
+          </div>
+        </div>
+
+        <!-- Quantity + Stock -->
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="qty-control">
+            <div class="qty-btn">−</div>
+            <div class="qty-val">1</div>
+            <div class="qty-btn">+</div>
+          </div>
+          <div style="font-size:9px;color:#555">Sisa stok: 48 unit</div>
+        </div>
+
+        <!-- Total Price -->
+        <div style="display:flex;justify-content:space-between;font-size:9px">
+          <span>Total Harga</span>
+          <div style="text-align:right">
+            <div style="font-size:8px;text-decoration:line-through;color:#888">Rp 20.000</div>
+            <div style="font-size:13px;font-weight:bold">Rp 17.000</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display:flex;gap:8px">
+          <div class="btn btn-full" style="flex:1;text-align:center">Tambah ke Keranjang</div>
+          <div class="btn-primary btn-full" style="flex:1;text-align:center">Beli Sekarang</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Review Section -->
+    <div class="divider" style="margin-top:14px"></div>
+    <div style="font-size:11px;font-weight:bold;margin:8px 0 6px;border-left:3px solid #000;padding-left:6px">Ulasan Produk</div>
+
+    <!-- Rating summary -->
+    <div style="display:flex;gap:16px;align-items:center;margin-bottom:10px">
+      <div style="text-align:center">
+        <div style="font-size:28px;font-weight:bold">4.2</div>
+        <div style="font-size:9px">★★★★☆</div>
+        <div style="font-size:8px;color:#666">128 ulasan</div>
+      </div>
+      <div style="flex:1">
+        <div class="rating-bar-row"><div class="r-label">5★</div><div class="r-bar"><div class="r-fill" style="width:65%"></div></div><div class="r-count">83</div></div>
+        <div class="rating-bar-row"><div class="r-label">4★</div><div class="r-bar"><div class="r-fill" style="width:20%"></div></div><div class="r-count">26</div></div>
+        <div class="rating-bar-row"><div class="r-label">3★</div><div class="r-bar"><div class="r-fill" style="width:8%"></div></div><div class="r-count">10</div></div>
+        <div class="rating-bar-row"><div class="r-label">2★</div><div class="r-bar"><div class="r-fill" style="width:4%"></div></div><div class="r-count">5</div></div>
+        <div class="rating-bar-row"><div class="r-label">1★</div><div class="r-bar"><div class="r-fill" style="width:3%"></div></div><div class="r-count">4</div></div>
+      </div>
+    </div>
+
+    <!-- Review Cards -->
+    <div class="review-card">
+      <div class="rv-header">
+        <div class="rv-avatar"></div>
+        <div>
+          <div class="rv-name">Nama Pelanggan</div>
+          <div class="rv-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="rv-text">Produk bagus dan sesuai deskripsi. Pengiriman cepat.</div>
+      <div class="rv-date">20 April 2025</div>
+    </div>
+
+    <div class="review-card">
+      <div class="rv-header">
+        <div class="rv-avatar"></div>
+        <div>
+          <div class="rv-name">Pelanggan Lain</div>
+          <div class="rv-stars">★★★★☆</div>
+        </div>
+      </div>
+      <div class="rv-text">Kualitas oke, harga terjangkau. Akan beli lagi.</div>
+      <div class="rv-date">15 April 2025</div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

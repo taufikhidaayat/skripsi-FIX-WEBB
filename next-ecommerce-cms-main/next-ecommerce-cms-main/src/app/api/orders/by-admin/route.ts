@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
-    const token = (await cookies()).get("token")?.value;
+    const token = (await cookies()).get("cms_token")?.value;
 
     if (!token) {
         return NextResponse.json({ message: "Unauthorized" }, { status: 401 });

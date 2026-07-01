@@ -15,6 +15,8 @@ import OrderItemView from "@/components/card/OrderItemView";
 import { formatCurrency } from "@/utils/formatCurrency";
 import ModalBox from "@/components/ui/modal/ModalBox";
 import Button from "@/components/ui/button/Button";
+import { formatPaymentMethod } from "@/utils/formatPaymentMethod";
+import { formatPaymentStatus } from "@/utils/formatPaymentStatus";
 
 type OrderFinalizationModalProps = {
     orderIdToUpdate: string | undefined
@@ -100,7 +102,7 @@ export default function OrderFinalizationModal({
                                 <div className="grid gap-4 text-sm text-gray-600">
                                     <div className="flex justify-between">
                                         <span className="font-medium text-gray-800">Payment Method:</span>
-                                        <span className="font-bold">{order.data.order.paymentMethod || "Unknown"}</span>
+                                        <span className="font-bold">{formatPaymentMethod(order.data.order.paymentMethod)}</span>
                                     </div>
                                     <div className="flex justify-between">
                                         <span className="font-medium text-gray-800">Total Price:</span>
@@ -112,7 +114,7 @@ export default function OrderFinalizationModal({
                                     </div>
                                     <div className="flex justify-between">
                                         <span className="font-medium text-gray-800">Payment Status:</span>
-                                        <span className="font-bold">{order.data.payment.paymentStatus || "Unknown"}</span>
+                                        <span className="font-bold">{formatPaymentStatus(order.data.payment.paymentStatus)}</span>
                                     </div>
                                 </div>
                             </div>

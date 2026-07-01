@@ -3,12 +3,11 @@
 import Image from "next/image";
 import ErrorComponent from "@/components/ui/feedback/Error";
 import { useProductById } from "@/satelite/services/productService";
-import { FaTimes } from "react-icons/fa";
 import { formatDateAndTime } from "@/utils/formatDateAndTime";
 import { DEFAULT_PRODUCT_URL } from "@/lib/constant";
 import StateIndicator from "@/components/ui/feedback/StateIndicator";
-import { createPortal } from "react-dom";
-import { useEffect, useState } from "react";
+import ProductReviewReportsSection from "../sections/ProductReviewReportsSection";
+import DetailDrawer from "@/components/ui/modal/DetailDrawer";
 
 type DetailProductModalProps = {
     productId: string | undefined;
@@ -16,163 +15,234 @@ type DetailProductModalProps = {
     onClose: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
+const formatIDR = (value: number) =>
+    new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0,
+    }).format(value);
+
 export default function DetailProductModal({
     productId,
     isOpen,
     onClose,
 }: DetailProductModalProps) {
-    const [mounted, setMounted] = useState(false);
-
     const { data: product, isPending, isError } = useProductById(productId);
-
-    useEffect(() => {
-        setMounted(true);
-        return () => setMounted(false);
-    }, []);
-
-    if (!mounted || !isOpen) return null;
 
     if (isError) return <ErrorComponent />;
 
-    return createPortal(
-        <div
-            className={`fixed inset-y-0 right-0 bg-white shadow-xl z-50 border-l border-gray-300 transform ${isOpen ? "translate-x-0" : "translate-x-full"
-                } transition-transform duration-300 w-full md:w-2/5`}
-        >
-            {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 bg-gray-100 border-b border-gray-300">
-                <h2 className="text-lg font-medium text-gray-700">Product Details</h2>
-                <button
-                    className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-100 rounded-full transition"
-                    onClick={() => onClose(false)}
-                    aria-label="Close Modal"
-                >
-                    <FaTimes className="text-lg" />
-                </button>
-            </div>
-
-            {/* Content */}
-            <div className="p-6 space-y-6 overflow-y-auto h-[calc(100%-72px)]">
+    return (
+        <DetailDrawer isOpen={isOpen} onClose={() => onClose(false)} size="lg">
+            <DetailDrawer.Header>Product Details</DetailDrawer.Header>
+            <DetailDrawer.Body>
                 {isPending ? (
-                    <StateIndicator
-                        isLoading={isPending}
-                        isError={isError}
-                        className="my-12"
-                    />
+                    <StateIndicator isLoading={isPending} isError={isError} fillParent />
                 ) : (
-                    <>
-                        {product && (
-                            <div className="flex flex-col items-center justify-center w-full">
-                                {/* Product Title */}
-                                <h1 className="text-xl font-semibold text-gray-800">
+                    product && (
+                        <div className="space-y-6">
+                            {/* Hero: title + code */}
+                            <div className="text-center">
+                                <h1 className="text-xl font-bold text-gray-900">
                                     {product.data.name}
                                 </h1>
-                                {/* Product Code */}
-                                <p className="text-sm text-gray-500 italic">
+                                <p className="text-sm text-gray-500 italic mt-1">
                                     {product.data.code}
                                 </p>
                             </div>
-                        )}
-                        {/* Image Section */}
-                        <div className="w-full h-64 bg-gray-100 relative rounded-lg overflow-hidden">
-                            <Image
-                                src={product?.data.imageUrl || DEFAULT_PRODUCT_URL}
-                                alt={product?.data.name || "Product Image"}
-                                fill
-                                style={{ objectFit: 'contain' }}
-                                className="hover:scale-105 transition-transform duration-300"
-                            />
-                        </div>
 
-                        {/* Product Information */}
-                        {product && (
-                            <div className="space-y-6">
-                                {/* Stock, Category, and Brand */}
-                                <div className="grid grid-cols-4 gap-4 text-sm text-gray-600">
-                                    <div className="flex flex-col items-center">
-                                        <span className="font-semibold text-gray-800">Stock</span>
-                                        <span className="text-center">{product.data.stock + " " + product.data.unit?.toUpperCase()}</span>
-                                    </div>
-                                    <div className="flex flex-col items-center">
-                                        <span className="font-semibold text-gray-800">Category</span>
-                                        <span className="text-center">{product.data.categoryName || "N/A"}</span>
-                                    </div>
-                                    <div className="flex flex-col items-center">
-                                        <span className="font-semibold text-gray-800">Brand</span>
-                                        <span className="text-center">{product.data.brandName || "N/A"}</span>
-                                    </div>
-                                    <div className="flex flex-col items-center">
-                                        <span className="font-semibold text-gray-800">Weight</span>
-                                        <span className="text-center">{product.data.weight && product.data.weightUnit ? product.data.weight + " " + product.data.weightUnit?.toUpperCase() : "N/A"}</span>
-                                    </div>
-                                </div>
+                            {/* Image */}
+                            <div className="w-full h-64 bg-gradient-to-br from-gray-50 to-gray-100 relative rounded-xl overflow-hidden ring-1 ring-gray-200">
+                                <Image
+                                    src={product.data.imageUrl || DEFAULT_PRODUCT_URL}
+                                    alt={product.data.name}
+                                    fill
+                                    style={{ objectFit: "contain" }}
+                                    className="hover:scale-105 transition-transform duration-300"
+                                />
+                            </div>
 
-                                {/* Product Description */}
-                                <p className="text-gray-600 px-3 text-center">{product.data.description || "No description available."}</p>
+                            {/* Quick stats */}
+                            <div className="grid grid-cols-4 gap-2">
+                                {[
+                                    {
+                                        label: "Stock",
+                                        value: `${product.data.stock} ${(product.data.unit || "").toUpperCase()}`,
+                                    },
+                                    {
+                                        label: "Category",
+                                        value: product.data.categoryName || "N/A",
+                                    },
+                                    {
+                                        label: "Brand",
+                                        value: product.data.brandName || "N/A",
+                                    },
+                                    {
+                                        label: "Weight",
+                                        value:
+                                            product.data.weight && product.data.weightUnit
+                                                ? `${product.data.weight} ${product.data.weightUnit.toUpperCase()}`
+                                                : "N/A",
+                                    },
+                                ].map((item) => (
+                                    <div
+                                        key={item.label}
+                                        className="rounded-xl border border-gray-200 bg-white p-3 text-center"
+                                    >
+                                        <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                                            {item.label}
+                                        </p>
+                                        <p className="text-xs font-semibold text-gray-800 mt-1 truncate">
+                                            {item.value}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
 
-                                {/* Product Price */}
-                                <p className="text-center text-xl font-extrabold text-green-900 px-3">
-                                    {new Intl.NumberFormat("id-ID", {
-                                        style: "currency",
-                                        currency: "IDR",
-                                    }).format(product.data.price)}
+                            {/* Description */}
+                            {product.data.description && (
+                                <p className="text-sm text-gray-600 text-center px-3">
+                                    {product.data.description}
                                 </p>
+                            )}
 
-                                {/* discountPercentage, minQuantityForDiscount, bulkDiscountPrice */}
-                                <div className="text-lg font-bold text-gray-700 px-3 space-y-6">
-                                    <div className="grid gap-4 text-sm text-gray-600">
-                                        <div className="flex justify-between">
-                                            <span className="font-medium text-gray-800">Discount Percentage:</span>
-                                            <span>{product.data.discountPercentage ? `${product.data.discountPercentage}%` : "N/A"}</span>
-                                        </div>
-                                        <div className="flex justify-between">
-                                            <span className="font-medium text-gray-800">Min Quantity for Discount:</span>
-                                            <span>{product.data.minQuantityForDiscount || "N/A"}</span>
-                                        </div>
-                                        <div className="flex justify-between">
-                                            <span className="font-medium text-gray-800">Bulk Discount Price:</span>
-                                            <span>{product.data.bulkDiscountPrice ? `${product.data.bulkDiscountPrice.toLocaleString()} IDR` : "N/A"}</span>
-                                        </div>
-                                        <div className="flex justify-between">
-                                            <span className="font-medium text-gray-800">Purchase Price:</span>
-                                            <span>{product.data.purchasePrice ? `${parseFloat(product.data.purchasePrice).toLocaleString()} IDR` : "N/A"}</span>
-                                        </div>
-                                    </div>
+                            {/* Pricing Cards */}
+                            <div className="grid grid-cols-2 gap-3">
+                                {/* Selling Price */}
+                                <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 border border-blue-200 rounded-xl p-4">
+                                    <p className="text-xs font-medium text-blue-600 uppercase tracking-wide mb-1">
+                                        Selling Price
+                                    </p>
+                                    <p className="text-lg font-bold text-blue-900">
+                                        {formatIDR(product.data.price)}
+                                    </p>
+                                    {product.data.discountPercentage > 0 && (
+                                        <span className="inline-block mt-1.5 text-[10px] font-semibold bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">
+                                            Discount {product.data.discountPercentage}%
+                                        </span>
+                                    )}
                                 </div>
-                            </div>
-                        )}
 
-                        {/* Metadata */}
-                        {product && (
-                            <div className="mt-6 pt-4 border-t border-gray-200 text-sm text-gray-600">
-                                <div className="grid gap-4">
-                                    {/* Created Metadata */}
-                                    <div className="flex items-center justify-between">
-                                        <span className="font-medium text-gray-800">Created:</span>
-                                        <div className="text-right">
-                                            <p className="text-gray-700">{product.data.createdBy || "Unknown"}</p>
-                                            <p className="text-gray-500">{formatDateAndTime(product.data.createdAt)}</p>
-                                        </div>
-                                    </div>
-                                    {/* Updated Metadata */}
-                                    <div className="flex items-center justify-between border-t border-gray-200 pt-4">
-                                        <span className="font-medium text-gray-800">Last Updated:</span>
-                                        <div className="text-right">
-                                            <p className="text-gray-700">
-                                                {product.data.updatedBy || product.data.createdBy || "No updates made"}
-                                            </p>
-                                            {product.data.updatedAt && (
-                                                <p className="text-gray-500">{formatDateAndTime(product.data.updatedAt)}</p>
+                                {/* Purchase Price */}
+                                <div className="bg-gradient-to-br from-gray-50 to-gray-100/50 border border-gray-200 rounded-xl p-4">
+                                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
+                                        Purchase Price
+                                    </p>
+                                    <p className="text-lg font-bold text-gray-800">
+                                        {product.data.purchasePrice
+                                            ? formatIDR(parseFloat(product.data.purchasePrice))
+                                            : "N/A"}
+                                    </p>
+                                    {product.data.purchasePrice && product.data.price > 0 && (
+                                        <span className="inline-block mt-1.5 text-[10px] font-semibold bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                                            Margin{" "}
+                                            {Math.round(
+                                                ((product.data.price -
+                                                    parseFloat(product.data.purchasePrice)) /
+                                                    product.data.price) *
+                                                    100,
                                             )}
-                                        </div>
-                                    </div>
+                                            %
+                                        </span>
+                                    )}
                                 </div>
                             </div>
-                        )}
-                    </>
+
+                            {/* Wholesale Pricing */}
+                            {product.data.bulkDiscountEnabled &&
+                            product.data.bulkDiscountPrice > 0 &&
+                            product.data.minQuantityForDiscount > 0 ? (
+                                <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl p-4">
+                                    <div className="flex items-center justify-between mb-3">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                                            <p className="text-xs font-semibold text-emerald-700 uppercase tracking-wide">
+                                                Wholesale Pricing
+                                            </p>
+                                        </div>
+                                        <span className="text-[10px] font-bold bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full">
+                                            ACTIVE
+                                        </span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <p className="text-[11px] text-emerald-600 mb-0.5">
+                                                Bulk Price
+                                            </p>
+                                            <p className="text-base font-bold text-emerald-800">
+                                                {formatIDR(product.data.bulkDiscountPrice)}
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[11px] text-emerald-600 mb-0.5">
+                                                Min. Quantity
+                                            </p>
+                                            <p className="text-base font-bold text-emerald-800">
+                                                {product.data.minQuantityForDiscount}{" "}
+                                                {product.data.unit || "pcs"}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className="mt-3 pt-3 border-t border-emerald-200">
+                                        <p className="text-[11px] text-emerald-600">
+                                            Savings:{" "}
+                                            <span className="font-bold text-emerald-800">
+                                                {Math.round(
+                                                    ((product.data.price -
+                                                        product.data.bulkDiscountPrice) /
+                                                        product.data.price) *
+                                                        100,
+                                                )}
+                                                %
+                                            </span>{" "}
+                                            per unit vs regular price
+                                        </p>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="bg-gray-50 border border-gray-200 border-dashed rounded-xl p-4">
+                                    <div className="flex items-center gap-2">
+                                        <div className="w-2 h-2 rounded-full bg-gray-300" />
+                                        <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">
+                                            Wholesale Pricing
+                                        </p>
+                                        <span className="text-[10px] font-medium bg-gray-200 text-gray-500 px-2 py-0.5 rounded-full ml-auto">
+                                            NOT SET
+                                        </span>
+                                    </div>
+                                    <p className="text-xs text-gray-400 mt-2">
+                                        No wholesale pricing configured for this product.
+                                    </p>
+                                </div>
+                            )}
+
+                            {/* Metadata card */}
+                            <div className="rounded-xl border border-gray-200 bg-gray-50/40 divide-y divide-gray-200">
+                                <div className="flex items-center justify-between px-4 py-3">
+                                    <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                                        Created
+                                    </span>
+                                    <span className="text-sm text-gray-700">
+                                        {formatDateAndTime(product.data.createdAt)}
+                                    </span>
+                                </div>
+                                {product.data.updatedAt && (
+                                    <div className="flex items-center justify-between px-4 py-3">
+                                        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                                            Last Updated
+                                        </span>
+                                        <span className="text-sm text-gray-700">
+                                            {formatDateAndTime(product.data.updatedAt)}
+                                        </span>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Review Reports */}
+                            {productId && <ProductReviewReportsSection productId={productId} />}
+                        </div>
+                    )
                 )}
-            </div>
-        </div>,
-        document.body
+            </DetailDrawer.Body>
+        </DetailDrawer>
     );
 }

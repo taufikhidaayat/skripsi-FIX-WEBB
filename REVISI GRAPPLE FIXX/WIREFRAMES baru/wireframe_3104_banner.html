@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Section Banner</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.banner-2col{display:flex;align-items:center;gap:0;border:1px solid #000;background:#f5f5f5;padding:24px 30px;min-height:160px}
+.banner-text-col{flex:1;display:flex;flex-direction:column;gap:6px}
+.banner-img-col{flex:1;display:flex;align-items:center;justify-content:center}
+.b-badge-wf{border:1px solid #000;border-radius:10px;padding:2px 8px;font-size:8px;background:#fff;display:inline-block;margin-bottom:2px}
+.b-title-wf{font-size:15px;font-weight:bold;margin-bottom:3px}
+.b-desc-wf{font-size:9px;color:#444;margin-bottom:7px}
+.b-cta-wf{border:1px solid #000;background:#000;color:#fff;padding:4px 14px;font-size:9px;display:inline-block;margin-bottom:0}
+.slide-nav{display:flex;align-items:center;justify-content:space-between}
+.slide-nav-btn{border:1px solid #000;background:#fff;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Beranda — Section Banner / Carousel</span></div>
+<div class="screen">
+
+  <div class="header-stub">
+    <div class="h-ann">Teks Pengumuman Aktif Toko <span class="h-ann-x">&times;</span></div>
+    <div class="h-main">
+      <div class="h-logo">Logo Toko</div>
+      <div class="h-search">Cari produk...</div>
+      <div class="h-nav">
+        <span>ID / EN</span>
+        <span class="cart">[K]<span class="cart-dot"></span></span>
+        <span>[P]</span><span>[U]</span>
+      </div>
+    </div>
+    <div class="h-sub">
+      <div class="h-sub-links">
+        <span class="h-sub-link">Produk</span>
+        <span class="h-sub-link">Kategori</span>
+        <span class="h-sub-link">Brand</span>
+      </div>
+      <div class="h-sub-right">
+        <span class="h-sub-link">FAQ</span>
+        <span class="h-sub-btn">Email Dukungan</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:14px">
+
+    <!-- Slide 1 -->
+    <div style="font-size:8px;color:#555;margin-bottom:4px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px">Slide 1 / 2</div>
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+      <div class="slide-nav-btn">&lsaquo;</div>
+      <div class="banner-2col" style="flex:1">
+        <div class="banner-text-col">
+          <div class="b-badge-wf">Dapatkan Diskon 5% untuk Pesanan Pertama Anda</div>
+          <div class="b-title-wf">Bahan Makanan Segar<br/>dengan Harga Menarik</div>
+          <div class="b-desc-wf">Nikmati penawaran terbaik untuk bahan makanan berkualitas,<br/>dikirim langsung ke rumah Anda.</div>
+          <div class="b-cta-wf">Belanja Sekarang &amp; Hemat 5% &rarr;</div>
+        </div>
+        <div class="banner-img-col">
+          <div class="img-ph" style="width:160px;height:110px"><span>Gambar Kurir</span></div>
+        </div>
+      </div>
+      <div class="slide-nav-btn">&rsaquo;</div>
+    </div>
+
+    <!-- Dots -->
+    <div class="dots-row" style="margin-bottom:12px">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Slide 2 preview -->
+    <div style="font-size:8px;color:#555;margin-bottom:4px;margin-top:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px">Slide 2 / 2 (Galeri Maduku)</div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <div class="slide-nav-btn">&lsaquo;</div>
+      <div class="banner-2col" style="flex:1;background:#eee">
+        <div class="banner-text-col">
+          <div class="b-badge-wf">Brand Eksklusif</div>
+          <div class="b-title-wf">Temukan Koleksi Galeri Maduku</div>
+          <div class="b-desc-wf">Produk pilihan eksklusif dari Galeri Maduku.<br/>Kualitas terjamin dengan sentuhan khas yang unik.</div>
+          <div class="b-cta-wf">Lihat Koleksi Maduku</div>
+        </div>
+        <div class="banner-img-col">
+          <div class="img-ph" style="width:160px;height:110px"><span>Gambar Produk</span></div>
+        </div>
+      </div>
+      <div class="slide-nav-btn">&rsaquo;</div>
+    </div>
+    <div class="dots-row">
+      <div class="dot"></div>
+      <div class="dot active"></div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

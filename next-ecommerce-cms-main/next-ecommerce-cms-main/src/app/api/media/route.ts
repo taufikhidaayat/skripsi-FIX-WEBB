@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-    const token = (await cookies()).get("token")?.value;
+    const token = (await cookies()).get("cms_token")?.value;
 
     if (!token) {
         return NextResponse.json({ message: "Unauthorized" }, { status: 401 });

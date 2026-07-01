@@ -26,6 +26,8 @@ export class StoreSettingsController {
       storeLongitude?: number;
       maxDeliveryRadius?: number;
       minPurchaseDelivery?: number;
+      firstPurchaseDiscountEnabled?: boolean;
+      firstPurchaseDiscountPercent?: number;
     },
   ) {
     return this.storeSettingsService.updateStoreSettings(body);

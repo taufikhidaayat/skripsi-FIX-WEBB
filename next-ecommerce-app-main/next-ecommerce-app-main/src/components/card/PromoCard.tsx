@@ -42,12 +42,20 @@ export default function PromoCard({
                     href={link}
                     className="relative flex w-full h-full rounded-md sm:rounded-lg overflow-hidden group"
                 >
+                    {/* Mobile: gambar penuh sesuai rasio asli (tanpa terpotong) */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src={backgroundImage || DEFAULT_PROMO_IMAGE}
+                        alt={altText}
+                        className="block w-full h-auto rounded-md sm:hidden"
+                    />
+                    {/* Desktop: isi penuh slot (cover) untuk tata letak grid */}
                     <Image
                         src={backgroundImage || DEFAULT_PROMO_IMAGE}
                         alt={altText}
                         fill
                         sizes={getSizeByPosition()}
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="hidden object-cover transition-transform duration-300 group-hover:scale-105 sm:block"
                     />
                     <div className="absolute inset-0 bg-black bg-opacity-25 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
                 </a>

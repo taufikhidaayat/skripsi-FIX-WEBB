@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Set-Location \"nest-ecommerce-service-main\\\\nest-ecommerce-service-main\"; $migrations = @\\(\"20241203140832_update_name_category_as_unique\",\"20241215011952_add_image_url\",\"20241217083656_add_field_for_image_url_input\",\"20241218071657_add_user_and_role_enum\",\"20241218084337_change_table_name\",\"20241218094636_add_create_and_update_by_in_category\",\"20241220035554_add_brand\",\"20241221133912_add_order_management\",\"20241221135536_delete_shipment_fee\",\"20241221161904_delete_unit_price_on_order_item\",\"20241226073132_add_unpaid_to_payment_status\",\"20241226073258_use_unpaid_as_default_payment_status\",\"20241230073853_add_order_id_column\",\"20241230074652_make_order_id_unique\"\\); foreach \\($m in $migrations\\) { Write-Output \"Marking $m\"; npx prisma migrate resolve --applied $m })",
+      "Bash(dir)",
+      "Bash(npx ts-node *)",
+      "Bash(timeout 60 powershell -Command \"Get-Content 'C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-User-OneDrive-Documents-KULIAH-SKRIPSI-ASIK-WEBSITE-EDIT\\\\e77975b0-2760-4553-b523-9928f1417ffb\\\\tasks\\\\bkocn09qw.output' -Tail 10 -Wait\")",
+      "Bash(timeout 15 powershell -Command \"Get-Content 'C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-User-OneDrive-Documents-KULIAH-SKRIPSI-ASIK-WEBSITE-EDIT\\\\e77975b0-2760-4553-b523-9928f1417ffb\\\\tasks\\\\bb6xgkeaw.output' -Tail 30 -Wait\")",
+      "Bash(git show *)",
+      "Read(//tmp/**)",
+      "WebFetch(domain:www.emsifa.com)",
+      "Bash(node -e \"const s=require\\('./package.json'\\).scripts; console.log\\(JSON.stringify\\(s,null,2\\)\\)\")",
+      "Bash(node -e \"require\\('./src/i18n/messages/id.json'\\);require\\('./src/i18n/messages/en.json'\\);console.log\\('JSON OK: id.json + en.json valid'\\)\")",
+      "Bash(tee tsc_out.txt)",
+      "Bash(npx eslint *)",
+      "Bash(npx next *)",
+      "Bash(rm -f \"src/app/[locale]/profile/MapPickerModal.tsx\")",
+      "Bash(node -e \"require\\('./src/i18n/messages/id.json'\\);require\\('./src/i18n/messages/en.json'\\);console.log\\('JSON OK'\\)\")",
+      "Bash(grep -vE \"\\\\.next[\\\\\\\\/]\")",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('src/i18n/messages/id.json','utf8'\\)\\); JSON.parse\\(require\\('fs'\\).readFileSync\\('src/i18n/messages/en.json','utf8'\\)\\); console.log\\('both JSON valid'\\)\")",
+      "Bash(node -e \"const j=require\\('./src/i18n/messages/id.json'\\); console.log\\('HEADER:',JSON.stringify\\(j.header\\)\\); console.log\\('BUTTON:',JSON.stringify\\(j.button\\)\\); console.log\\('CART keys:',Object.keys\\(j.cart||{}\\)\\);\")",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('src/i18n/messages/id.json','utf8'\\)\\);JSON.parse\\(require\\('fs'\\).readFileSync\\('src/i18n/messages/en.json','utf8'\\)\\);console.log\\('json ok'\\)\")",
+      "Bash(node -e \"const j=require\\('./src/i18n/messages/id.json'\\); console.log\\(JSON.stringify\\(j.delivery,null,1\\)\\);\")",
+      "Bash(node -e \"const c=require\\('./next-ecommerce-cms-main/next-ecommerce-cms-main/package.json'\\); const a=require\\('./next-ecommerce-app-main/next-ecommerce-app-main/package.json'\\); console.log\\('CMS leaflet:', c.dependencies.leaflet, c.dependencies['react-leaflet'], '| types:', \\(c.devDependencies||{}\\)['@types/leaflet']\\); console.log\\('APP leaflet:', a.dependencies.leaflet, a.dependencies['react-leaflet'], '| types:', \\(a.devDependencies||{}\\)['@types/leaflet']\\);\")",
+      "Bash(node -e \"const c=require\\('./next-ecommerce-cms-main/next-ecommerce-cms-main/package.json'\\); console.log\\('CMS react:', c.dependencies.react, '| next:', c.dependencies.next\\); const a=require\\('./next-ecommerce-app-main/next-ecommerce-app-main/package.json'\\); console.log\\('APP react:', a.dependencies.react, '| next:', a.dependencies.next\\);\")",
+      "Bash(npm install *)",
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\(JSON.stringify\\(p.scripts,null,2\\)\\)\")",
+      "Bash(node _blackbox_test.cjs)",
+      "Bash(node -e ' *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(break)",
+      "Bash(py -c ' *)",
+      "Bash(py _seq_gen.py _m62.mmd \"Sequence-3.62 \\(revisi\\)\" sq62)",
+      "Bash(py -c \"import xml.etree.ElementTree as ET; ET.parse\\('_s62.xml'\\); print\\('WELL-FORMED 3.62'\\)\")",
+      "Bash(py _seq_gen.py _m67.mmd \"Sequence-3.67 \\(revisi\\)\" sq67)",
+      "Bash(py _seq_gen.py _m71.mmd \"Sequence-3.71 \\(revisi\\)\" sq71)",
+      "Bash(py _seq_gen.py _m81.mmd \"Sequence-3.81 \\(revisi\\)\" sq81)",
+      "Bash(py _seq_gen.py _m101a.mmd \"Sequence-3.101a \\(baru\\)\" sq101a)",
+      "Bash(py _seq_gen.py _m101b.mmd \"Sequence-3.101b \\(baru\\)\" sq101b)",
+      "Bash(py _fixsidebar.py)"
+    ]
+  }
+}

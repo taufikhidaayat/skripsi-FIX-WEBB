@@ -3,6 +3,7 @@
 import React, { useEffect, useState, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import CloseButton from "../ui/button/CloseButton";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 type ModalBoxProps = {
     isOpen: boolean;
@@ -28,15 +29,7 @@ function ModalBox({
         return () => setMounted(false);
     }, []);
 
-    useEffect(() => {
-        if (isOpen) {
-            const originalOverflow = document.body.style.overflow;
-            document.body.style.overflow = "hidden";
-            return () => {
-                document.body.style.overflow = originalOverflow;
-            };
-        }
-    }, [isOpen]);
+    useScrollLock(isOpen);
 
     if (!mounted || !isOpen) return null;
 

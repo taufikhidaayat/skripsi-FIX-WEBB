@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Rekomendasi Restok CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Rekomendasi Restok — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai ui/layout/Sidebar.tsx - 7 grup) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">Logo Toko<br/><span style="font-size:7px;font-weight:normal;letter-spacing:1px">PANEL ADMIN</span></div>
+      <div class="sidebar-menu">
+        <div class="sidebar-group-title">Menu Utama</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Pembayaran</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Konten</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-item">Pengumuman</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Produk</div>
+        <div class="sidebar-item">Brands</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-item active">Restok</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Biaya Lain-Lain</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pesanan</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Pengguna</div>
+        <div class="sidebar-item">Pengguna</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pengaturan</div>
+        <div class="sidebar-item">Pengaturan Toko</div>
+      </div>
+      <div style="margin-top:auto;padding:8px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:bold">admin@email.com</div><div style="color:#888;margin-top:1px">Admin</div></div>
+        <div style="border:1px solid #000;width:20px;height:20px;display:flex;align-items:center;justify-content:center">x</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Restok</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <!-- Page Header -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:13px;font-weight:bold">Rekomendasi Restok</div>
+            <div style="font-size:9px;color:#666;margin-top:1px">Saran produk yang perlu dipesan ulang berdasarkan kecepatan penjualan.</div>
+          </div>
+          <div class="btn btn-sm">Export Excel</div>
+        </div>
+
+        <!-- Kartu Ringkasan -->
+        <div style="border:1.5px solid #000;background:#f0f0f0;padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:8px;color:#555;font-weight:bold;text-transform:uppercase">Estimasi Total Biaya Restok</div>
+            <div style="font-size:18px;font-weight:bold;margin-top:2px">Rp 6.480.000</div>
+            <div style="font-size:8px;color:#666;margin-top:2px">15 produk disarankan untuk direstok</div>
+          </div>
+          <div style="width:34px;height:34px;border:1px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px"></div>
+        </div>
+
+        <!-- Parameter Perhitungan (reorder point) -->
+        <div style="border:1px solid #000;padding:10px;margin-bottom:10px">
+          <div style="font-size:10px;font-weight:bold">Parameter Perhitungan</div>
+          <div style="font-size:8px;color:#666;margin-bottom:8px">Sesuaikan asumsi untuk menghitung titik pemesanan ulang (reorder point).</div>
+          <div class="form-row-3">
+            <div>
+              <div class="form-label">Rentang Data (hari)</div>
+              <div class="form-input" style="color:#000">30</div>
+              <div style="font-size:7px;color:#888;margin-top:2px">Periode penjualan yang dihitung</div>
+            </div>
+            <div>
+              <div class="form-label">Lead Time (hari)</div>
+              <div class="form-input" style="color:#000">7</div>
+              <div style="font-size:7px;color:#888;margin-top:2px">Lama barang sampai setelah dipesan</div>
+            </div>
+            <div>
+              <div class="form-label">Stok Aman (hari)</div>
+              <div class="form-input" style="color:#000">3</div>
+              <div style="font-size:7px;color:#888;margin-top:2px">Cadangan untuk antisipasi lonjakan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Sort Bar -->
+        <div class="sf-bar">
+          <div class="sf-input" style="flex:1">Cari nama atau kode produk...</div>
+          <div class="sf-select">Urutkan: Saran Pesan</div>
+          <div class="sf-select">Asc / Desc</div>
+          <div class="sf-select">Tampil: 10</div>
+        </div>
+
+        <!-- Tabel Rekomendasi Restok -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Produk<br/><span style="font-size:7px;font-weight:normal;color:#888">Nama &amp; kode</span></th>
+                <th>Stok<br/><span style="font-size:7px;font-weight:normal;color:#888">Stok sekarang</span></th>
+                <th>Terjual<br/><span style="font-size:7px;font-weight:normal;color:#888">Dalam rentang data</span></th>
+                <th>Rata/Hari<br/><span style="font-size:7px;font-weight:normal;color:#888">Penjualan harian</span></th>
+                <th>Sisa Stok<br/><span style="font-size:7px;font-weight:normal;color:#888">Perkiraan hari</span></th>
+                <th>Saran Pesan<br/><span style="font-size:7px;font-weight:normal;color:#888">Jumlah restok</span></th>
+                <th>Estimasi Biaya<br/><span style="font-size:7px;font-weight:normal;color:#888">Qty &times; harga beli</span></th>
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div style="display:flex;gap:5px;align-items:center"><div class="img-ph" style="width:24px;height:24px"><span>&nbsp;</span></div><div><div style="font-weight:bold">Beras Premium 5kg</div><div style="font-size:7px;color:#888">BRG-001</div></div></div></td>
+                <td>4</td>
+                <td>120</td>
+                <td>4,0</td>
+                <td><span class="badge-solid" style="font-size:7px">1 hari</span></td>
+                <td style="font-weight:bold">40</td>
+                <td>Rp 2.400.000</td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div style="display:flex;gap:5px;align-items:center"><div class="img-ph" style="width:24px;height:24px"><span>&nbsp;</span></div><div><div style="font-weight:bold">Minyak Goreng 2L</div><div style="font-size:7px;color:#888">BRG-014</div></div></div></td>
+                <td>9</td>
+                <td>88</td>
+                <td>2,9</td>
+                <td><span class="badge-outline" style="font-size:7px">3 hari</span></td>
+                <td style="font-weight:bold">25</td>
+                <td>Rp 1.250.000</td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+              <tr style="color:#888">
+                <td>3</td>
+                <td><div style="display:flex;gap:5px;align-items:center"><div class="img-ph" style="width:24px;height:24px"><span>&nbsp;</span></div><div><div style="font-weight:bold">Gula Pasir 1kg</div><div style="font-size:7px;color:#888">BRG-007 &bull; harga beli belum diisi</div></div></div></td>
+                <td>12</td>
+                <td>60</td>
+                <td>2,0</td>
+                <td><span class="badge-outline" style="font-size:7px">6 hari</span></td>
+                <td style="font-weight:bold">18</td>
+                <td>&mdash;</td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:6px">[E] kolom Aksi = Edit stok produk &bull; "Saran Pesan" = reorder point &minus; stok, dihitung dari rata penjualan harian &times; (lead time + stok aman) &bull; Baris abu-abu = harga beli belum diisi sehingga estimasi biaya tak terhitung.</div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Section terpisah: Stok Menipis -->
+        <div style="border-top:2px solid #000;margin-top:14px;padding-top:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div>
+              <div style="font-size:11px;font-weight:bold">Stok Menipis</div>
+              <div style="font-size:8px;color:#666">6 produk berada di bawah ambang batas stok.</div>
+            </div>
+            <div style="display:flex;gap:4px;align-items:center;font-size:8px">
+              <span style="color:#666">Tampilkan stok &le;</span>
+              <div class="form-input" style="width:40px;color:#000;padding:3px 5px">5</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Produk</th><th>Kategori</th><th>Stok</th><th style="text-align:right">Aksi</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Beras Premium 5kg</td><td>Bahan Pokok</td><td><span class="badge-solid" style="font-size:7px">2</span></td><td style="text-align:right"><div class="act-btn">E</div></td></tr>
+                <tr><td>2</td><td>Kopi Sachet</td><td>Minuman</td><td><span class="badge-outline" style="font-size:7px">4</span></td><td style="text-align:right"><div class="act-btn">E</div></td></tr>
+                <tr><td>3</td><td>Teh Celup</td><td>Minuman</td><td><span class="badge-dashed" style="font-size:7px">0</span></td><td style="text-align:right"><div class="act-btn">E</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

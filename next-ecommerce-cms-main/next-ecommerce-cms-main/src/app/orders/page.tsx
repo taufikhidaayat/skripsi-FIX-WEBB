@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Order } from "@/types/order/order";
 import OrderList from "./OrderList";
 import Pagination from "@/components/ui/table/Pagination";
 import { useOrders } from "@/satelite/services/orderService";
+import { fetchOrders } from "@/satelite/hook/order/useOrders";
+import { FetchParamsOrders } from "@/types/fetchParamsOrders";
+import { FaFileExcel } from "react-icons/fa";
+import ExportPreviewModal from "@/components/export/ExportPreviewModal";
+import { ExcelColumn, fetchAllPaginated } from "@/utils/excel/exportExcel";
 import ErrorComponent from "@/components/ui/feedback/Error";
 import DetailOrderModal from "./modals/DetailOrderModal";
 import { PaymentStatus } from "@/enum/paymentStatus";
@@ -18,9 +24,32 @@ import { ORDER_SORT_FIELDS } from "@/lib/constant";
 import OrderVerificationWizard from "./modals/OrderVerificationWizard";
 import { useReadOrders } from "@/satelite/hook/order/useReadOrders";
 import { useTranslations } from "next-intl";
+import ReturnsSection from "../returns/ReturnsSection";
+import { SectionDivider } from "@/components/ui/layout/SectionDivider";
+
+// Rapikan enum (mis. "ON_DELIVERY" -> "On delivery") untuk Excel.
+const prettyEnum = (s?: string) => {
+    if (!s) return "-";
+    const text = s.replace(/_/g, " ").toLowerCase();
+    return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+// Kolom export pesanan (1 baris per order, level header).
+const ORDER_EXPORT_COLUMNS: ExcelColumn<Order>[] = [
+    { header: "No. Order", type: "text", width: 22, value: (o) => o.orderId },
+    { header: "Tanggal", type: "date", width: 16, value: (o) => o.createdAt },
+    { header: "Pelanggan", type: "text", width: 24, value: (o) => o.user?.name },
+    { header: "Status Order", type: "text", width: 16, value: (o) => prettyEnum(o.orderStatus) },
+    { header: "Status Bayar", type: "text", width: 16, value: (o) => prettyEnum(o.paymentStatus) },
+    { header: "Metode Bayar", type: "text", width: 16, value: (o) => prettyEnum(o.paymentMethod) },
+    { header: "Tipe", type: "text", width: 14, value: (o) => prettyEnum(o.orderType) },
+    { header: "Total", type: "number", width: 16, value: (o) => o.totalPrice },
+];
 
 export default function OrderPage() {
+    const router = useRouter();
     const t = useTranslations("pages.orders");
+    const tExport = useTranslations("exportModal");
     const [search, setSearch] = useState("");
     const [sortField, setSortField] = useState<keyof Order>("updatedAt");
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
@@ -32,6 +61,7 @@ export default function OrderPage() {
     const [orderStatus, setOrderStatus] = useState<OrderStatus>(OrderStatus.PENDING);
     const [orderType, setOrderType] = useState<string>("");
     const [isModalDetailOpen, setIsModalDetailOpen] = useState(false);
+    const [isExportOpen, setIsExportOpen] = useState(false);
     const [orderIdDetail, setOrderIdDetail] = useState<string | undefined>("");
     const [orderIdToUpdate, setOrderIdToUpdate] = useState<string | undefined>("");
 
@@ -64,12 +94,58 @@ export default function OrderPage() {
 
     const { data, isPending, isError, refetch } = useOrders(filters);
 
+    // Export ikut semua filter aktif (struktur param sama dengan list).
+    const fetchAllForExport = useCallback(async (): Promise<Order[]> => {
+        const rows = await fetchAllPaginated<Order, FetchParamsOrders>(
+            fetchOrders,
+            {
+                search,
+                sortField,
+                sortOrder,
+                filterOrderStatus,
+                filterPaymentStatus,
+                filterPaymentMethod,
+                filterOrderSource,
+                filterOrderType,
+            } as unknown as FetchParamsOrders
+        );
+        if (rows.length === 0) return rows;
+
+        // Baris TOTAL di akhir: jumlahkan kolom Total (totalPrice tersimpan sebagai string).
+        const totalPrice = rows.reduce((sum, o) => sum + Number(o.totalPrice || 0), 0);
+        return [
+            ...rows,
+            {
+                orderId: "TOTAL",
+                orderStatus: "" as Order["orderStatus"],
+                totalPrice: String(totalPrice),
+            },
+        ];
+    }, [search, sortField, sortOrder, filterOrderStatus, filterPaymentStatus, filterPaymentMethod, filterOrderSource, filterOrderType]);
+
     useEffect(() => {
         if (data) {
             setOrders(data.data.data || []);
             setTotalItems(data.data.meta.totalItems || 0);
         }
     }, [data]);
+
+    // Auto-buka wizard saat datang dari dashboard (klik baris pesanan yang masih
+    // berjalan → /orders?orderId=...). Lalu bersihkan query agar tidak terbuka
+    // lagi ketika refresh / navigasi balik.
+    useEffect(() => {
+        const sp = new URLSearchParams(window.location.search);
+        const oid = sp.get("orderId");
+        if (!oid) return;
+        setPaymentStatus((sp.get("paymentStatus") as PaymentStatus) || PaymentStatus.PENDING);
+        setOrderStatus((sp.get("orderStatus") as OrderStatus) || OrderStatus.PENDING);
+        setOrderType(sp.get("orderType") || "");
+        setOrderIdToUpdate(oid);
+        markAsRead(oid);
+        setIsModalOpen(true);
+        router.replace("/orders");
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const handleClickDetail = (orderId: string | undefined) => {
         setIsModalDetailOpen(true);
@@ -158,8 +234,18 @@ export default function OrderPage() {
         <>
             <div className="p-8 min-h-screen space-y-8">
                 <PageHeader
+                    variant="full"
                     title={t("title")}
                     subtitle={t("subtitle")}
+                    actionElement={
+                        <button
+                            onClick={() => setIsExportOpen(true)}
+                            className="group inline-flex items-center gap-2 rounded-lg border border-emerald-300 bg-white px-5 py-3 text-base font-medium text-emerald-700 transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-50"
+                        >
+                            <FaFileExcel className="text-emerald-500 transition-colors group-hover:text-emerald-600" />
+                            <span>{tExport("button")}</span>
+                        </button>
+                    }
                 />
 
                 <SearchSortBar
@@ -201,6 +287,12 @@ export default function OrderPage() {
                     totalItems={totalItems}
                     pageSize={pageSize}
                 />
+
+                <SectionDivider label={t("returnsSection")} className="pt-6" />
+
+                <section id="returns" className="scroll-mt-6">
+                    <ReturnsSection />
+                </section>
             </div>
 
             {/* Order Verification Wizard - Unified modal for all steps */}
@@ -218,6 +310,16 @@ export default function OrderPage() {
                 isOpen={isModalDetailOpen}
                 orderId={orderIdDetail}
                 onClose={handleOnClickCloseDetail}
+            />
+            <ExportPreviewModal<Order>
+                isOpen={isExportOpen}
+                onClose={() => setIsExportOpen(false)}
+                entity={t("exportEntity")}
+                columns={ORDER_EXPORT_COLUMNS}
+                fetchAll={fetchAllForExport}
+                fileNamePrefix="pesanan"
+                sheetName="Pesanan"
+                searchTerm={search}
             />
         </>
     );

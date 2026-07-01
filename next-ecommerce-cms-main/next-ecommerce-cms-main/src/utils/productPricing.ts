@@ -9,18 +9,23 @@ export function calculateUnitPrice({
   discountPercentage,
   minQuantityForDiscount,
   bulkDiscountPrice,
+  bulkDiscountEnabled = true,
 }: ProductPriceInput): number {
   const minQty =
     typeof minQuantityForDiscount === 'string'
       ? parseInt(minQuantityForDiscount)
       : minQuantityForDiscount;
 
-  if (quantity >= minQty && bulkDiscountPrice > 0) {
-    return bulkDiscountPrice;
+  const discountedPrice = price - (discountPercentage / 100) * price;
+
+  const qualifiesForBulk =
+    bulkDiscountEnabled && quantity >= minQty && bulkDiscountPrice > 0;
+
+  if (qualifiesForBulk) {
+    return Math.min(bulkDiscountPrice, discountedPrice);
   }
 
-  const discount = (discountPercentage / 100) * price;
-  return price - discount;
+  return discountedPrice;
 }
 
 /**

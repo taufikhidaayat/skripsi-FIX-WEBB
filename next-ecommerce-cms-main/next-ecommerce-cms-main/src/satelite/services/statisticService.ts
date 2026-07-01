@@ -9,6 +9,9 @@ import { fetchTopSellingProducts } from "../hook/statistics/useTopSellingProduct
 import { fetchMonthlyDistributorPayments } from "../hook/statistics/useMonthlyDistributorPayments";
 import { fetchTopDeliveryOptions } from "../hook/statistics/useTopDeliveryOptions";
 import { fetchAvailableYears } from "../hook/statistics/useAvailableYears";
+import { fetchRevenueReport, RevenueReportParams } from "../hook/statistics/useRevenueReport";
+import { fetchDistributorPaymentsSummary, DistributorSummaryParams } from "../hook/statistics/useDistributorPaymentsSummary";
+import { fetchTopProductPairs } from "../hook/statistics/useTopProductPairs";
 
 export const useStatistics = () => {
     return useQuery<StatisticsResponse>({
@@ -87,5 +90,34 @@ export const useAvailableYears = () => {
     return useQuery({
         queryKey: ['availableYears'],
         queryFn: fetchAvailableYears,
+    });
+};
+
+export const useRevenueReport = (params: RevenueReportParams, enabled = true) => {
+    return useQuery({
+        queryKey: ['revenueReport', params],
+        queryFn: ({ queryKey }: QueryFunctionContext) => {
+            const [, params] = queryKey as [string, RevenueReportParams];
+            return fetchRevenueReport(params);
+        },
+        enabled,
+    });
+};
+
+export const useDistributorPaymentsSummary = (params: DistributorSummaryParams, enabled = true) => {
+    return useQuery({
+        queryKey: ['distributorPaymentsSummary', params],
+        queryFn: ({ queryKey }: QueryFunctionContext) => {
+            const [, params] = queryKey as [string, DistributorSummaryParams];
+            return fetchDistributorPaymentsSummary(params);
+        },
+        enabled,
+    });
+};
+
+export const useTopProductPairs = (limit = 10) => {
+    return useQuery({
+        queryKey: ['topProductPairs', limit],
+        queryFn: () => fetchTopProductPairs(limit),
     });
 };

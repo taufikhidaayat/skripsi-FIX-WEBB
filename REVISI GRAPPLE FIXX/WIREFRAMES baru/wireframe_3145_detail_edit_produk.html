@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Modal Detail & Edit Produk CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.price-card{border:1px solid #000;padding:8px;text-align:center}
+.price-card-label{font-size:8px;text-transform:uppercase;color:#666;margin-bottom:3px}
+.price-card-main{font-size:13px;font-weight:bold;margin-bottom:2px}
+.price-card-sub{font-size:8px;color:#555}
+.price-card.dark{background:#000;color:#fff}
+.price-card.dark .price-card-label{color:#ccc}
+.price-card.dark .price-card-sub{color:#ccc}
+.price-card.mid{background:#555;color:#fff}
+.price-card.mid .price-card-label{color:#ccc}
+.price-card.mid .price-card-sub{color:#ccc}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Manajemen Produk — Modal Detail Produk &amp; Modal Edit Produk</span></div>
+
+<!-- Modal Detail Produk -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Modal Detail Produk</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px">
+    <div class="modal-box" style="max-width:660px">
+      <div class="modal-header">
+        <div class="modal-header-title">Detail Produk</div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div class="modal-body">
+
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:14px;margin-bottom:12px">
+          <!-- Gambar Produk -->
+          <div>
+            <div style="font-size:8px;color:#666;margin-bottom:4px">Gambar Produk (zoom saat hover)</div>
+            <div class="img-ph" style="width:100%;height:130px"><span>Gambar Produk</span></div>
+          </div>
+
+          <!-- Info Produk -->
+          <div>
+            <div style="font-size:12px;font-weight:bold;margin-bottom:4px">Nama Produk Alpha</div>
+            <div style="font-size:8px;color:#888;margin-bottom:8px">Kode: PROD-001</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
+              <div class="info-row"><span class="info-key">Stok</span><span class="info-val">50 pcs</span></div>
+              <div class="info-row"><span class="info-key">Kategori</span><span class="info-val">Makanan</span></div>
+              <div class="info-row"><span class="info-key">Brand</span><span class="info-val">Brand A</span></div>
+              <div class="info-row"><span class="info-key">Berat</span><span class="info-val">250 gram</span></div>
+            </div>
+            <div style="font-size:8px;color:#555;border:1px dashed #ccc;padding:5px">
+              Deskripsi: Lorem ipsum produk alpha merupakan produk unggulan dari brand A dengan kualitas terbaik.
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Harga -->
+        <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Informasi Harga</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div class="price-card dark">
+            <div class="price-card-label">Harga Jual</div>
+            <div class="price-card-main">Rp 25.000</div>
+            <div class="price-card-sub"><span class="badge-outline" style="border-color:#fff;color:#fff;font-size:7px">-10%</span> dari Rp 27.800</div>
+          </div>
+          <div class="price-card mid">
+            <div class="price-card-label">Harga Beli</div>
+            <div class="price-card-main">Rp 18.000</div>
+            <div class="price-card-sub">Margin: 38.9%</div>
+          </div>
+          <div class="price-card" style="border:2px solid #000">
+            <div class="price-card-label">Harga Grosir</div>
+            <div class="price-card-main">Rp 21.000</div>
+            <div class="price-card-sub">Min. 5 pcs &bull; Hemat 16%</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Edit Produk -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Modal Edit Produk (form terisi data yang ada)</div>
+<div class="screen">
+  <div style="padding:14px">
+    <div class="modal-box" style="max-width:680px">
+      <div class="modal-header">
+        <div class="modal-header-title">Edit Produk — Produk Alpha</div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><div class="form-label">Nama Produk</div><div class="form-input" style="color:#000">Produk Alpha</div></div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0"><div class="form-label">Harga Jual</div><div class="form-input" style="color:#000">25000</div></div>
+          <div class="form-group" style="margin-bottom:0"><div class="form-label">Harga Beli</div><div class="form-input" style="color:#000">18000</div></div>
+          <div class="form-group" style="margin-bottom:0"><div class="form-label">Diskon (%)</div><div class="form-input" style="color:#000">10</div></div>
+        </div>
+        <div class="form-row" style="margin-top:8px">
+          <div class="form-group" style="margin-bottom:0"><div class="form-label">Stok</div><div class="form-input" style="color:#000">50</div></div>
+          <div class="form-group" style="margin-bottom:0"><div class="form-label">Satuan</div><div class="form-select" style="color:#000">pcs</div></div>
+          <div class="form-group" style="margin-bottom:0"><div class="form-label">Berat</div><div class="form-input" style="color:#000">250</div></div>
+        </div>
+        <div style="font-size:8px;color:#888;margin-top:8px;font-style:italic">[Semua field terisi data produk yang sudah ada — scroll untuk lihat seluruh form]</div>
+      </div>
+      <div class="modal-footer">
+        <div class="btn btn-sm">Batal</div>
+        <div class="btn-primary btn-sm">Simpan Perubahan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

@@ -8,17 +8,19 @@ import { formatDate } from "@/utils/formatDate";
 import { formatTime } from "@/utils/formatTime";
 import { capitalizeWords } from "@/utils/stringUtils";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import DataTable, { DataTableColumn } from "@/components/ui/table/DataTable";
 import { Order } from "@/types/order/order";
 import { useTranslations } from "next-intl";
 import { useReadOrders } from "@/satelite/hook/order/useReadOrders";
+import DetailOrderModal from "@/app/orders/modals/DetailOrderModal";
 
 export default function RecentOrders() {
     const router = useRouter();
     const t = useTranslations("dashboard");
     const tc = useTranslations("common");
-    const { isUnread } = useReadOrders();
+    const { isUnread, markAsRead } = useReadOrders();
 
     const { data: order, isPending, isError } = useOrders({
         page: 1,
@@ -26,6 +28,32 @@ export default function RecentOrders() {
         sortOrder: "desc",
         limit: 5,
     });
+
+    // Preview detail (untuk pesanan yang sudah selesai/batal)
+    const [detailOrderId, setDetailOrderId] = useState<string>();
+    const [isDetailOpen, setIsDetailOpen] = useState(false);
+
+    const handleRowClick = (order: Order) => {
+        markAsRead(order.id);
+        const isFinished =
+            order.orderStatus === OrderStatus.COMPLETED || order.orderStatus === OrderStatus.DELIVERED;
+        const isFailed = order.orderStatus === OrderStatus.CANCELLED;
+
+        // Masih berjalan → pindah ke halaman Kelola Pesanan & buka wizard di sana.
+        // Selesai/batal → preview detail langsung di dashboard.
+        if (!isFinished && !isFailed) {
+            const params = new URLSearchParams({
+                orderId: order.id ?? "",
+                paymentStatus: order.paymentStatus ?? "",
+                orderStatus: order.orderStatus ?? "",
+                orderType: order.orderType ?? "",
+            });
+            router.push(`/orders?${params.toString()}`);
+        } else {
+            setDetailOrderId(order.id);
+            setIsDetailOpen(true);
+        }
+    };
 
     const handleClick = () => {
         router.push("/orders");
@@ -65,20 +93,21 @@ export default function RecentOrders() {
 
     const renderOrderRow = (order: Order, index: number) => {
         const isFinished = order.orderStatus === OrderStatus.COMPLETED || order.orderStatus === OrderStatus.DELIVERED;
-        const isFailed = order.orderStatus === OrderStatus.CANCELLED || order.orderStatus === OrderStatus.DELIVERY_FAILED;
+        const isFailed = order.orderStatus === OrderStatus.CANCELLED;
         const unread = !isFinished && !isFailed && isUnread(order.id);
         const needsVerification = !unread && !isFinished && !isFailed;
 
         return (
         <tr
             key={order.id}
+            onClick={() => handleRowClick(order)}
             className={`
-                border-t border-l-4 transition-all duration-200 cursor-pointer text-gray-800
+                border-l-4 transition-all duration-200 cursor-pointer text-gray-800
                 ${unread
                     ? "bg-blue-50 hover:bg-blue-200 border-l-blue-500"
                     : needsVerification
                         ? "bg-amber-50 hover:bg-amber-200 border-l-amber-400"
-                        : `hover:bg-gray-100 border-l-transparent ${index % 2 === 0 ? "bg-white" : "bg-gray-50"}`
+                        : "hover:bg-gray-100 border-l-transparent"
                 }
             `}
         >
@@ -144,18 +173,18 @@ export default function RecentOrders() {
     };
 
     return (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div>
             <div className="flex justify-between items-center mb-5">
                 <div>
                     <h2 className="text-xl font-bold text-gray-800">{t("recentOrders")}</h2>
                     <p className="text-gray-500 text-sm mt-1">{t("recentOrdersSubtitle")}</p>
                 </div>
                 <button
-                    className="flex items-center gap-2 text-blue-600 font-medium text-sm group hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-lg transition-all duration-300"
+                    className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-medium text-sm group bg-white hover:bg-blue-50 border border-gray-200 hover:border-blue-300 px-3.5 py-2 rounded-lg transition-all duration-200"
                     onClick={handleClick}
                 >
-                    <span>{tc("viewAll")}</span>
-                    <FaArrowRight className="group-hover:translate-x-1 transition-transform duration-300" />
+                    <span>{t("viewAllOrders")}</span>
+                    <FaArrowRight className="text-blue-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all duration-200 text-xs" />
                 </button>
             </div>
 
@@ -165,6 +194,12 @@ export default function RecentOrders() {
                 loading={false}
                 emptyText={t("noOrders")}
                 renderRow={renderOrderRow}
+            />
+
+            <DetailOrderModal
+                isOpen={isDetailOpen}
+                orderId={detailOrderId}
+                onClose={setIsDetailOpen}
             />
         </div>
     );

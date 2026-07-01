@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Modal Unggah Bukti Pembayaran</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Detail Pesanan — Modal Unggah Bukti Pembayaran</span></div>
+
+<!-- Variasi A: Transfer Bank -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi A — Metode Transfer Bank</div>
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-title">Lengkapi Pembayaran — Transfer Bank</div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div class="modal-body">
+
+        <!-- Info Rekening -->
+        <div style="border:1px solid #000;padding:9px;margin-bottom:12px;background:#f9f9f9">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:5px;border-bottom:1px solid #ddd;padding-bottom:4px">Informasi Rekening Tujuan Transfer</div>
+          <div class="info-row"><span class="info-key">Bank</span><span class="info-val">Bank BCA</span></div>
+          <div class="info-row"><span class="info-key">No. Rekening</span><span class="info-val">1234-5678-90</span></div>
+          <div class="info-row"><span class="info-key">Nama Pemilik</span><span class="info-val">PT. Nama Toko</span></div>
+          <div class="info-row"><span class="info-key">Jumlah Transfer</span><span class="info-val" style="font-size:11px;font-weight:bold">Rp 176.500</span></div>
+        </div>
+
+        <!-- Upload Bukti -->
+        <div style="font-size:9px;font-weight:bold;margin-bottom:5px">Unggah Bukti Pembayaran</div>
+        <div class="upload-area">
+          <div style="font-size:20px;margin-bottom:4px">[Gambar]</div>
+          <div>Klik atau seret file ke sini</div>
+          <div style="font-size:8px;color:#999;margin-top:2px">Format: JPG, PNG, PDF (Maks. 5 MB)</div>
+        </div>
+
+        <!-- Tombol Kirim -->
+        <div class="btn-primary btn-full" style="text-align:center">Kirim Bukti Pembayaran</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Variasi B: QRIS -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Variasi B — Metode QRIS</div>
+<div class="screen">
+  <div style="padding:14px">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-title">Lengkapi Pembayaran — QRIS</div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div class="modal-body">
+
+        <!-- QR Code Placeholder -->
+        <div style="text-align:center;margin-bottom:12px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Scan kode QRIS berikut:</div>
+          <div class="img-ph" style="width:120px;height:120px;margin:0 auto"><span>Kode QRIS</span></div>
+          <div style="font-size:8px;color:#666;margin-top:5px">Bayar sebesar: <strong>Rp 176.500</strong></div>
+        </div>
+
+        <!-- Upload Bukti -->
+        <div style="font-size:9px;font-weight:bold;margin-bottom:5px">Unggah Bukti Pembayaran QRIS</div>
+        <div class="upload-area">
+          <div style="font-size:20px;margin-bottom:4px">[Gambar]</div>
+          <div>Klik atau seret file ke sini</div>
+          <div style="font-size:8px;color:#999;margin-top:2px">Format: JPG, PNG (Maks. 5 MB)</div>
+        </div>
+
+        <div class="btn-primary btn-full" style="text-align:center">Kirim Bukti Pembayaran</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

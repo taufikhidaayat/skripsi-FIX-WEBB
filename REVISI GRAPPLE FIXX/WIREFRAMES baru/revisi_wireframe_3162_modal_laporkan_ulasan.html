@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Modal Laporkan Ulasan</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.reason-row{display:flex;align-items:center;gap:8px;border:1px solid #aaa;padding:7px 9px;margin-bottom:6px;font-size:10px}
+.reason-row.selected{border:1px solid #000;background:#f0f0f0;font-weight:bold}
+.radio{width:13px;height:13px;border-radius:50%;border:2px solid #aaa;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.radio.on{border-color:#000}
+.radio.on::after{content:"";width:6px;height:6px;border-radius:50%;background:#000}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Modal Laporkan Ulasan — Aplikasi Pelanggan</span></div>
+
+<!-- Konteks pemicu -->
+<div style="font-size:9px;color:#666;border:1px dashed #aaa;padding:8px;margin-bottom:10px">
+  Konteks: pada setiap kartu ulasan (section ulasan produk) terdapat ikon laporkan []. Menekannya membuka modal di bawah ini. Pelanggan harus login.
+</div>
+
+<div class="screen" style="border:none">
+  <div class="modal-box" style="max-width:420px">
+
+    <!-- Header -->
+    <div class="modal-header" style="justify-content:center;gap:8px">
+      <div style="width:22px;height:22px;border-radius:50%;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:11px"></div>
+      <div class="modal-header-title">Laporkan Ulasan</div>
+      <div class="modal-close" style="position:absolute;right:12px">&times;</div>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+      <div style="font-size:9px;color:#666;text-align:center;margin-bottom:10px">Bantu kami menjaga ulasan tetap relevan. Pilih alasan pelaporan.</div>
+
+      <div style="font-size:9px;font-weight:bold;margin-bottom:5px">Alasan Laporan</div>
+
+      <div class="reason-row selected">
+        <div class="radio on"></div>
+        <span>Spam / Promosi</span>
+      </div>
+      <div class="reason-row">
+        <div class="radio"></div>
+        <span>Kata kasar / kasar</span>
+      </div>
+      <div class="reason-row">
+        <div class="radio"></div>
+        <span>Tidak relevan</span>
+      </div>
+      <div class="reason-row">
+        <div class="radio"></div>
+        <span>Menyesatkan</span>
+      </div>
+      <div class="reason-row">
+        <div class="radio"></div>
+        <span>Lainnya</span>
+      </div>
+
+      <!-- Catatan -->
+      <div style="margin-top:8px">
+        <div class="form-label">Catatan tambahan (opsional)<span style="color:#888"> — wajib bila memilih "Lainnya"</span></div>
+        <div class="form-textarea" style="height:48px;color:#999">Tulis detail laporan Anda di sini...</div>
+      </div>
+
+      <!-- Contoh pesan error -->
+      <div style="border:1px dashed #000;padding:5px 7px;font-size:8px;margin-top:8px;background:#fafafa">[Validasi] "Pilih alasan terlebih dahulu" / "Catatan minimal 5 karakter untuk alasan Lainnya".</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <div class="btn">Batal</div>
+      <div class="btn-primary">Kirim Laporan</div>
+    </div>
+
+  </div>
+</div>
+
+<div style="font-size:7px;color:#888;margin-top:8px;max-width:420px">
+  Header merah + ikon bendera di sistem &bull; Setelah berhasil, toast "Ulasan dilaporkan" muncul dan modal tertutup &bull; Satu pelanggan tidak dapat melaporkan ulasan yang sama dua kali.
+</div>
+
+</div></body>
+</html>

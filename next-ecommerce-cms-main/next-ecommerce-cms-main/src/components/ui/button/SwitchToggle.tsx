@@ -52,13 +52,47 @@ export default function SwitchToggle<T extends string>({
         );
     }
 
+    // Dua opsi → seluruh kontrol jadi satu toggle: klik di mana saja langsung berganti.
+    if (options.length === 2) {
+        return (
+            <button
+                type="button"
+                role="switch"
+                aria-checked={isOn}
+                disabled={disabled}
+                onClick={() => !disabled && onChange(options[isOn ? 0 : 1].value)}
+                className={`relative flex rounded-full bg-gray-100 border border-gray-200 p-1 w-fit cursor-pointer ${className || ""} ${disabled ? "opacity-50 pointer-events-none" : ""}`}
+                style={{ minWidth: `${options.length * 110}px` }}
+            >
+                <span
+                    className="pointer-events-none absolute top-1 bottom-1 rounded-full bg-blue-600 shadow-sm transition-all duration-300 ease-out"
+                    style={{
+                        width: `calc(50% - 4px)`,
+                        left: `calc(${activeIndex} * 50% + 2px)`,
+                    }}
+                />
+                {options.map((opt) => (
+                    <span
+                        key={opt.value}
+                        className={`relative z-10 flex flex-1 items-center justify-center px-4 py-2 text-sm font-semibold text-center rounded-full transition-colors duration-300 ${
+                            value === opt.value ? "text-white" : "text-gray-500"
+                        }`}
+                        style={{ minWidth: "100px" }}
+                    >
+                        {opt.label}
+                    </span>
+                ))}
+            </button>
+        );
+    }
+
     return (
         <div
-            className={`relative flex rounded-full bg-gray-200 p-1 w-fit ${className || ""} ${disabled ? "opacity-50 pointer-events-none" : ""}`}
-            style={{ minWidth: `${options.length * 100}px` }}
+            className={`relative flex rounded-full bg-gray-100 border border-gray-200 p-1 w-fit ${className || ""} ${disabled ? "opacity-50 pointer-events-none" : ""}`}
+            style={{ minWidth: `${options.length * 110}px` }}
         >
             <div
-                className="absolute top-1 bottom-1 rounded-full bg-white shadow-md transition-all duration-300 ease-in-out"
+                className="absolute top-1 bottom-1 rounded-full bg-blue-600 shadow-sm transition-all duration-300 ease-out"
                 style={{
                     width: `calc(100% / ${options.length} - 4px)`,
                     left: `calc(${activeIndex} * 100% / ${options.length} + 2px)`,
@@ -68,8 +102,8 @@ export default function SwitchToggle<T extends string>({
             {options.map((opt) => (
                 <button
                     key={opt.value}
-                    className={`relative z-10 flex-1 px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-300 ${
-                        value === opt.value ? "text-gray-800" : "text-gray-400"
+                    className={`relative z-10 flex-1 px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-300 ${
+                        value === opt.value ? "text-white" : "text-gray-500 hover:text-gray-700"
                     }`}
                     onClick={() => !disabled && onChange(opt.value)}
                     style={{ minWidth: "100px", border: "none", outline: "none" }}

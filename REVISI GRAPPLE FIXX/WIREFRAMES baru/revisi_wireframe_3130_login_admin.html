@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Halaman Login Admin CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+<style>
+.login-wrap{display:flex;min-height:360px;border:1px solid #000}
+.login-left{flex:1;background:#fafafa;position:relative;display:flex;align-items:center;justify-content:center;padding:22px;border-right:1px solid #000}
+.login-card{width:100%;max-width:300px;border:1px solid #aaa;background:#fff;padding:20px;box-shadow:2px 2px 0 #eee}
+.login-right{flex:1;background:#333;color:#fff;position:relative;padding:20px;display:flex;flex-direction:column;justify-content:flex-start}
+.ipt-ico{position:relative}
+.ipt-ico .ic{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:9px}
+.ipt-ico .form-input{padding-left:22px}
+.ipt-ico .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:9px;border:1px solid #000;padding:0 3px}
+.analytics{position:absolute;bottom:14px;right:14px;width:150px;background:#fff;color:#000;border:1px solid #000;padding:8px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:26px;margin-top:6px}
+.bars div{flex:1;background:#888}
+</style>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Login Admin — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="login-wrap">
+
+    <!-- Panel KIRI — Formulir Login -->
+    <div class="login-left">
+      <div class="login-card">
+        <!-- Branding -->
+        <div style="text-align:center;margin-bottom:14px">
+          <div class="img-ph" style="height:22px;width:130px;margin:0 auto 4px"><span>Logo Toko</span></div>
+          <div style="font-size:8px;letter-spacing:2px;color:#0a0;font-weight:bold">CONTENT MANAGEMENT SYSTEM</div>
+        </div>
+        <!-- Judul -->
+        <div style="text-align:center;margin-bottom:14px">
+          <div style="font-size:15px;font-weight:bold">Masuk Admin</div>
+          <div style="font-size:8px;color:#666">Masuk untuk mengelola konten toko Anda</div>
+        </div>
+        <!-- Form -->
+        <div class="form-group">
+          <div class="form-label" style="font-weight:bold">Email</div>
+          <div class="ipt-ico"><span class="ic"></span><div class="form-input">admin@email.com</div></div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <div class="form-label" style="font-weight:bold">Kata Sandi</div>
+          <div class="ipt-ico"><span class="ic"></span><div class="form-input">Masukkan kata sandi</div><span class="eye"></span></div>
+        </div>
+        <div class="btn-primary btn-full" style="text-align:center">Masuk</div>
+      </div>
+      <!-- Footer copyright -->
+      <div style="position:absolute;bottom:8px;left:14px;font-size:7px;color:#888">&copy; 2026 Content Management System Toko Langgananku</div>
+    </div>
+
+    <!-- Panel KANAN — Ilustrasi + Headline -->
+    <div class="login-right">
+      <div class="img-ph" style="position:absolute;inset:0;border:none;background:#444"><span style="color:#fff;background:rgba(0,0,0,.3)">Ilustrasi / Foto CMS</span></div>
+      <!-- Logo pojok kanan atas -->
+      <div style="position:absolute;top:12px;right:14px;z-index:2;border:1px solid #fff;padding:3px 6px;font-size:8px">Logo</div>
+      <!-- Headline -->
+      <div style="position:relative;z-index:2">
+        <span class="b-badge" style="background:rgba(255,255,255,.2);color:#fff;border-color:#fff">&bull; Control Center</span>
+        <div style="font-size:15px;font-weight:bold;margin-top:8px;max-width:200px">Kelola Toko Anda dalam Satu Dasbor</div>
+        <div style="font-size:9px;color:#ddd;margin-top:6px;max-width:190px">Pantau pesanan, produk, dan laporan penjualan secara real-time.</div>
+      </div>
+      <!-- Widget analitik melayang -->
+      <div class="analytics">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="font-size:14px;font-weight:bold">87%</div>
+          <div class="badge-solid" style="font-size:7px">+12%</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:4px">
+          <div class="img-ph circle" style="width:30px;height:30px"><span>&nbsp;</span></div>
+          <div style="flex:1;font-size:7px;color:#666">
+            <div>&bull; Pengiriman</div>
+            <div>&bull; Ambil di toko</div>
+            <div>&bull; Lainnya</div>
+          </div>
+        </div>
+        <div class="bars"><div style="height:40%"></div><div style="height:65%"></div><div style="height:35%"></div><div style="height:80%"></div><div style="height:55%"></div><div style="height:70%"></div><div style="height:48%"></div><div style="height:90%"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="font-size:7px;color:#888;margin:8px 14px">
+    Tata letak: form di KIRI, panel ilustrasi emerald di KANAN (tersembunyi pada layar mobile) &bull; Validasi peran: hanya pengguna ADMIN yang dapat masuk &bull; [] tombol tampilkan/sembunyikan kata sandi.
+  </div>
+
+</div>
+</div></body>
+</html>

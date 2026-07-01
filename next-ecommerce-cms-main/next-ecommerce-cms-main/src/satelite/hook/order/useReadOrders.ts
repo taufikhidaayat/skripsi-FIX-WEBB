@@ -3,23 +3,7 @@
 import { useState, useCallback, useEffect } from "react";
 
 const STORAGE_KEY = "read_orders";
-const ACTIVATION_KEY = "read_orders_activated_at";
 const MAX_STORED = 500;
-
-function getActivationTimestamp(): string {
-    if (typeof window === "undefined") return new Date().toISOString();
-    try {
-        const stored = localStorage.getItem(ACTIVATION_KEY);
-        if (stored) return stored;
-        // First time: set activation timestamp to NOW
-        // All existing orders before this timestamp are considered "read"
-        const now = new Date().toISOString();
-        localStorage.setItem(ACTIVATION_KEY, now);
-        return now;
-    } catch {
-        return new Date().toISOString();
-    }
-}
 
 function getStoredReadOrders(): Set<string> {
     if (typeof window === "undefined") return new Set();
@@ -45,11 +29,8 @@ function saveReadOrders(ids: Set<string>) {
 
 export function useReadOrders() {
     const [readIds, setReadIds] = useState<Set<string>>(new Set());
-    const [activatedAt, setActivatedAt] = useState<string>("");
-
     useEffect(() => {
         setReadIds(getStoredReadOrders());
-        setActivatedAt(getActivationTimestamp());
     }, []);
 
     const markAsRead = useCallback((orderId: string | undefined) => {

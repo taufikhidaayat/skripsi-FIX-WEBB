@@ -78,7 +78,7 @@ export default function FormFileUpload({
                                 if (file) URL.revokeObjectURL(imagePreview);
                             }}
                         />
-                        {(file || url) && (
+                        {(file || (url && onRemoveUrl)) && (
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Retur CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Manajemen Retur Barang — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai ui/layout/Sidebar.tsx - 7 grup) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">Logo Toko<br/><span style="font-size:7px;font-weight:normal;letter-spacing:1px">PANEL ADMIN</span></div>
+      <div class="sidebar-menu">
+        <div class="sidebar-group-title">Menu Utama</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Pembayaran</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Konten</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-item">Pengumuman</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Produk</div>
+        <div class="sidebar-item">Brands</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-item">Restok</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Biaya Lain-Lain</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pesanan</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Pengguna</div>
+        <div class="sidebar-item">Pengguna</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pengaturan</div>
+        <div class="sidebar-item">Pengaturan Toko</div>
+      </div>
+      <div style="margin-top:auto;padding:8px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:bold">admin@email.com</div><div style="color:#888;margin-top:1px">Admin</div></div>
+        <div style="border:1px solid #000;width:20px;height:20px;display:flex;align-items:center;justify-content:center">x</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Manajemen Retur</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <!-- Page Header -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:13px;font-weight:bold">Manajemen Retur</div>
+            <div style="font-size:9px;color:#666;margin-top:1px">Catat retur barang dari pelanggan beserta hasil dan kerugiannya. Juga dapat diakses dari kartu "Laporan Retur &amp; Kerugian" pada dashboard.</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div class="btn btn-sm">Export Excel</div>
+            <div class="btn-primary btn-sm">+ Tambah Retur</div>
+          </div>
+        </div>
+
+        <!-- Kartu Ringkasan (3) -->
+        <div class="stats-grid-3">
+          <div class="stat-card">
+            <div class="stat-label">Total Kasus Retur</div>
+            <div class="stat-value">24</div>
+            <div class="stat-sub">38 item diretur</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Tertutupi (Distributor)</div>
+            <div class="stat-value">Rp 1.250.000</div>
+            <div class="stat-sub">nilai yang sudah diganti</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Kerugian Bersih</div>
+            <div class="stat-value">Rp 480.000</div>
+            <div class="stat-sub">refund &minus; tertutupi</div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:10px">
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+            <div class="sf-input" style="flex:1">Cari no. order, produk, atau pelanggan...</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:8px">
+            <span style="color:#666;font-weight:bold">Urutkan:</span>
+            <div class="btn btn-sm" style="background:#000;color:#fff">Tanggal ↑↓</div>
+            <div class="btn btn-sm">Refund</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Filter Diganti Distributor:</span>
+            <div class="sf-select" style="min-width:70px">Semua</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Tampilkan:</span>
+            <div class="sf-select" style="min-width:55px">5 item</div>
+          </div>
+        </div>
+
+        <!-- Tabel Retur -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Produk</th>
+                <th>Order / Pelanggan</th>
+                <th>Qty</th>
+                <th>Refund</th>
+                <th>Alasan</th>
+                <th>Hasil Retur</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div style="display:flex;gap:5px;align-items:center"><div class="img-ph" style="width:24px;height:24px"><span>&nbsp;</span></div><span style="font-weight:bold">Produk A</span></div></td>
+                <td><span style="font-family:monospace">ORD-2024-018</span><br/><span style="font-size:7px;color:#888">Budi Santoso</span></td>
+                <td>2</td>
+                <td style="font-weight:bold">Rp 51.000</td>
+                <td>Kemasan rusak</td>
+                <td><span class="badge-outline">Tukar Barang</span></td>
+                <td><span class="badge-solid">Sudah Diganti</span></td>
+                <td>22 Apr 2026<br/><span style="font-size:7px;color:#888">14:30</span></td>
+                <td style="text-align:right"><div class="act-btns" style="justify-content:flex-end"><div class="act-btn" style="border-color:#555">&#10003;</div></div></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div style="display:flex;gap:5px;align-items:center"><div class="img-ph" style="width:24px;height:24px"><span>&nbsp;</span></div><span style="font-weight:bold">Produk B</span></div></td>
+                <td><span style="font-family:monospace">ORD-2024-015</span><br/><span style="font-size:7px;color:#888">Sari Dewi</span></td>
+                <td>1</td>
+                <td style="font-weight:bold">Rp 18.000</td>
+                <td>Salah kirim</td>
+                <td><span class="badge-dashed">Uang Kembali</span></td>
+                <td><span class="badge-dashed">Menunggu</span></td>
+                <td>20 Apr 2026<br/><span style="font-size:7px;color:#888">09:12</span></td>
+                <td style="text-align:right"><div class="act-btns" style="justify-content:flex-end"><div class="act-btn" style="border-color:#555">&#10003;</div><div class="act-btn">E</div></div></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div style="display:flex;gap:5px;align-items:center"><div class="img-ph" style="width:24px;height:24px"><span>&nbsp;</span></div><span style="font-weight:bold">Produk C</span></div></td>
+                <td><span style="font-family:monospace">ORD-2024-009</span><br/><span style="font-size:7px;color:#888">Andi Pratama</span></td>
+                <td>3</td>
+                <td style="font-weight:bold">Rp 37.500</td>
+                <td>Kedaluwarsa</td>
+                <td><span class="badge-dashed">Uang Kembali</span></td>
+                <td><span class="badge-dashed">Menunggu</span></td>
+                <td>15 Apr 2026<br/><span style="font-size:7px;color:#888">11:00</span></td>
+                <td style="text-align:right"><div class="act-btns" style="justify-content:flex-end"><div class="act-btn" style="border-color:#555">&#10003;</div><div class="act-btn">E</div></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:6px">
+          [&#10003;] kolom Aksi (hijau di sistem) → modal detail retur &bull; [E] (biru) → modal edit retur, hanya tampil bila belum "Diganti Distributor" &bull; Hasil Retur = Tukar Barang (REPLACEMENT) / Uang Kembali (REFUND) &bull; Status = Sudah Diganti / Menunggu penggantian distributor &bull; Tombol "+ Tambah Retur" membuka modal pemilihan item pesanan + alasan + hasil + refund.
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Modal Detail Retur -->
+        <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Detail Retur (dibuka via tombol [&#10003;]):</div>
+          <div class="modal-box" style="max-width:460px">
+            <div class="modal-header">
+              <div class="modal-header-title">Detail Retur</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+
+              <!-- Seksi Detail -->
+              <div style="font-size:7px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:4px">Detail</div>
+              <!-- Info Produk -->
+              <div style="display:flex;gap:7px;padding:6px;background:#f5f5f5;border:1px solid #ddd;margin-bottom:6px;align-items:center">
+                <div class="img-ph" style="width:48px;height:48px;flex-shrink:0"><span>&nbsp;</span></div>
+                <div style="font-size:9px">
+                  <div style="font-weight:bold">Produk A</div>
+                  <div style="color:#666">Qty: 2</div>
+                </div>
+              </div>
+              <!-- Baris info -->
+              <div style="display:flex;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid #f0f0f0"><span style="color:#888">No. Order</span><span style="font-family:monospace">ORD-2024-018</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid #f0f0f0"><span style="color:#888">Pelanggan</span><span>Budi Santoso</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid #f0f0f0"><span style="color:#888">Jumlah Refund</span><span style="font-weight:bold;color:#c00">Rp 51.000</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid #f0f0f0"><span style="color:#888">Hasil Retur</span><span style="font-weight:bold;color:#1a55cc">Tukar Barang</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid #f0f0f0"><span style="color:#888">Alasan</span><span>Kemasan rusak</span></div>
+              <!-- Catatan Admin — tampil bila ada isinya -->
+              <div style="display:flex;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid #f0f0f0;background:#fffbe6">
+                <span style="color:#888">Catatan Admin</span>
+                <span style="font-style:italic;max-width:180px;text-align:right">"Barang akan diganti oleh distributor minggu depan."</span>
+              </div>
+              <div style="font-size:6px;color:#888;margin-top:2px;font-style:italic">[Field adminNotes — muncul bila admin mengisi catatan saat menandai "Diganti Distributor"]</div>
+              <div style="display:flex;justify-content:space-between;font-size:8px;padding:4px 0"><span style="color:#888">Tanggal Retur</span><span>22 Apr 2026, 14:30</span></div>
+
+              <!-- Seksi Foto Bukti -->
+              <div style="font-size:7px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#888;margin:8px 0 4px">Foto Bukti</div>
+              <div style="border:2px solid #ddd;padding:6px;text-align:center">
+                <div class="img-ph" style="width:100%;height:100px"><span>foto retur</span></div>
+                <div style="font-size:7px;color:#888;margin-top:3px">Klik untuk perbesar</div>
+              </div>
+
+              <!-- Seksi Status Penggantian Distributor -->
+              <div style="font-size:7px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#888;margin:8px 0 4px">Status Penggantian Distributor</div>
+              <!-- State A: Sudah Diganti -->
+              <div style="border:1px solid #bde;background:#e8f5e9;padding:6px;font-size:8px;font-weight:bold;color:#2a7a2a;display:flex;align-items:center;gap:4px">&#10003; Sudah Diganti Distributor</div>
+              <div style="font-size:7px;color:#888;margin-top:2px">Diganti pada: 25 Apr 2026, 10:00 &bull; Catatan: "Stok baru sudah dikirim."</div>
+              <!-- State B: Menunggu (input notes + tombol Tandai) -->
+              <div style="border:1px solid #f0c;background:#fff7e6;padding:6px;font-size:8px;font-weight:bold;color:#b85c00;display:flex;align-items:center;gap:4px;margin-top:6px">&#9679; Menunggu Penggantian Distributor</div>
+              <div class="form-input" style="margin-top:4px;font-size:8px;color:#aaa">Catatan penggantian (opsional)...</div>
+              <div style="font-size:6px;color:#888;margin-top:2px">[State B: tampil bila belum diganti — input catatan + tombol "Tandai Diganti Distributor"]</div>
+            </div>
+            <div class="modal-footer" style="gap:6px">
+              <div class="btn btn-sm" style="flex:1;text-align:center">Tutup</div>
+              <div class="btn-primary btn-sm" style="flex:2;text-align:center">&#10003; Tandai Diganti Distributor</div>
+            </div>
+          </div>
+          <div style="font-size:7px;color:#888;margin-top:5px">Field <b>adminNotes</b>: catatan bebas yang disimpan admin bersama data retur. Tampil di bagian "Detail" (selalu, bila tidak kosong). <b>replacementNotes</b>: catatan khusus saat menandai diganti distributor, tampil di seksi Status Penggantian.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

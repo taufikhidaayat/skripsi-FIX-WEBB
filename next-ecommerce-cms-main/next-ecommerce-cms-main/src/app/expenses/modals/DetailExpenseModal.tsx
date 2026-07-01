@@ -66,7 +66,7 @@ export default function DetailExpenseModal({
                     <StateIndicator
                         isLoading={isPending}
                         isError={isError}
-                        className="my-12"
+                        fillParent
                     />
                 ) : (
                     <>
@@ -128,23 +128,15 @@ export default function DetailExpenseModal({
                                     {/* Created Metadata */}
                                     <div className="flex items-center justify-between">
                                         <span className="font-medium text-gray-800">Dibuat:</span>
-                                        <div className="text-right">
-                                            <p className="text-gray-700">{expense.data.createdBy || "Unknown"}</p>
-                                            <p className="text-gray-500">{formatDateAndTime(expense.data.createdAt)}</p>
-                                        </div>
+                                        <p className="text-gray-500 text-right">{formatDateAndTime(expense.data.createdAt)}</p>
                                     </div>
                                     {/* Updated Metadata */}
-                                    <div className="flex items-center justify-between border-t border-gray-200 pt-4">
-                                        <span className="font-medium text-gray-800">Terakhir Diperbarui:</span>
-                                        <div className="text-right">
-                                            <p className="text-gray-700">
-                                                {expense.data.updatedBy || expense.data.createdBy || "Belum ada pembaruan"}
-                                            </p>
-                                            {expense.data.updatedAt && (
-                                                <p className="text-gray-500">{formatDateAndTime(expense.data.updatedAt)}</p>
-                                            )}
+                                    {expense.data.updatedAt && (
+                                        <div className="flex items-center justify-between border-t border-gray-200 pt-4">
+                                            <span className="font-medium text-gray-800">Terakhir Diperbarui:</span>
+                                            <p className="text-gray-500 text-right">{formatDateAndTime(expense.data.updatedAt)}</p>
                                         </div>
-                                    </div>
+                                    )}
                                 </div>
                             </div>
                         )}

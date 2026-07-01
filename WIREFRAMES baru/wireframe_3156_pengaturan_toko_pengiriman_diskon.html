@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Pengaturan Toko: Pengiriman & Diskon</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Pengaturan Toko — Pengaturan Pengiriman dan Diskon Pembelian Pertama</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai komponen Sidebar.tsx — 5 grup menu, halaman ini diakses via URL /store-settings) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">E-Commerce</div>
+      <div class="sidebar-menu">
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Main Menu</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Product Management</div>
+        <div class="sidebar-item">Brand</div>
+        <div class="sidebar-item">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Orders</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Pengeluaran</div>
+        <div class="sidebar-divider"></div>
+        <div style="padding:6px 12px 2px;font-size:7px;color:#888;text-transform:uppercase;letter-spacing:.5px">User Management</div>
+        <div class="sidebar-item">Pengguna</div>
+      </div>
+      <div style="padding:7px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:bold">admin@email.com</div>
+          <div style="color:#888">Admin</div>
+        </div>
+        <div style="border:1px solid #aaa;padding:3px 5px;font-size:8px">⎋</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Pengaturan Toko &rsaquo; Pengiriman & Diskon</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <div class="cms-ph">
+          <div>
+            <div class="cms-page-title">Bagian: Pengaturan Pengiriman & Diskon Pembelian Pertama</div>
+            <div style="font-size:8px;color:#666;margin-top:2px">Section ketiga dan keempat pada halaman Pengaturan Toko, ditampilkan berurutan.</div>
+          </div>
+        </div>
+
+        <!-- Indikator urutan section -->
+        <div style="display:flex;gap:6px;margin-bottom:10px;font-size:8px">
+          <div style="border:1.5px solid #ccc;color:#888;padding:3px 8px">1. Informasi Toko</div>
+          <div style="border:1.5px solid #ccc;color:#888;padding:3px 8px">2. Lokasi Toko</div>
+          <div style="border:1.5px solid #000;background:#000;color:#fff;padding:3px 8px;font-weight:bold">3. Pengiriman</div>
+          <div style="border:1.5px solid #000;background:#000;color:#fff;padding:3px 8px;font-weight:bold">4. Diskon Pembelian Pertama</div>
+        </div>
+
+        <!-- Section: Pengaturan Pengiriman -->
+        <div style="border:2px solid #000;background:#fff;padding:14px;max-width:560px">
+          <div style="display:flex;align-items:center;gap:6px;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:12px">
+            <div style="width:14px;height:14px;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:bold">K</div>
+            <div style="font-size:11px;font-weight:bold">Pengaturan Pengiriman</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="form-group">
+              <div class="form-label">Radius Pengiriman Maksimal (km)</div>
+              <div class="form-input">5</div>
+              <div style="font-size:7px;color:#888;margin-top:3px">Jarak Euclidean maksimal dari toko untuk pengiriman.</div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">Min Pembelian untuk Pengiriman (Rp)</div>
+              <div class="form-input">500000</div>
+              <div style="font-size:7px;color:#888;margin-top:3px">Saat ini: Rp 500.000</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Diskon Pembelian Pertama -->
+        <div style="margin-top:14px;border:2px solid #000;background:#fff;padding:14px;max-width:560px">
+          <div style="display:flex;align-items:center;gap:6px;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:12px">
+            <div style="width:14px;height:14px;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:bold">G</div>
+            <div style="font-size:11px;font-weight:bold">Diskon Pembelian Pertama</div>
+          </div>
+
+          <!-- Toggle aktif/nonaktif -->
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border:1px solid #ccc;padding:8px;margin-bottom:10px">
+            <div style="flex:1">
+              <div style="font-size:9px;font-weight:bold">Aktifkan Diskon Pembelian Pertama</div>
+              <div style="font-size:7px;color:#888;margin-top:2px">Berikan diskon kepada pelanggan pada pesanan pertama mereka.</div>
+            </div>
+            <div style="width:28px;height:14px;background:#000;border-radius:7px;position:relative;flex-shrink:0;margin-left:8px">
+              <div style="position:absolute;right:1px;top:1px;width:12px;height:12px;background:#fff;border-radius:50%"></div>
+            </div>
+          </div>
+
+          <!-- Persen diskon -->
+          <div class="form-group">
+            <div class="form-label">Persentase Diskon</div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div class="form-input" style="width:80px">5</div>
+              <span style="font-size:11px;font-weight:bold">%</span>
+            </div>
+            <div style="font-size:7px;color:#888;margin-top:3px">Rekomendasi: 5–10% untuk pelanggan baru.</div>
+          </div>
+        </div>
+
+        <!-- Tombol Simpan -->
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;max-width:560px">
+          <div class="btn-primary btn-sm">Simpan Pengaturan</div>
+        </div>
+
+        <!-- Catatan Hubungan -->
+        <div style="margin-top:12px;padding:8px;border-left:3px solid #000;background:#f5f5f5;max-width:560px">
+          <div style="font-size:8px;font-weight:bold;margin-bottom:3px">Keterangan</div>
+          <div style="font-size:8px;color:#444">Tombol "Simpan Pengaturan" terletak di bagian paling bawah halaman dan menyimpan semua perubahan pada keempat section sekaligus.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

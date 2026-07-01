@@ -2,7 +2,7 @@ import { OrderType } from "@/enum/orderType";
 import { Order } from "@/types/order/order";
 import { User } from "@/types/user/user";
 import { formatDateAndTimeForUser } from "@/utils/formatDateAndTimeForUser";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { FaStore, FaTruck } from "react-icons/fa";
 
 type Props = {
@@ -13,6 +13,7 @@ type Props = {
 export default function OrderInformation({ order, user }: Props) {
   const t = useTranslations("orderDetail.info");
   const td = useTranslations("delivery");
+  const locale = useLocale();
 
   return (
     <div className="p-4 sm:p-6 bg-white rounded-2xl shadow-md border space-y-6">
@@ -29,12 +30,12 @@ export default function OrderInformation({ order, user }: Props) {
 
         <div className="flex justify-between">
           <span className="font-medium">{t("orderDate")}</span>
-          <span>{formatDateAndTimeForUser(order.createdAt)}</span>
+          <span>{formatDateAndTimeForUser(order.createdAt, locale)}</span>
         </div>
 
         <div className="flex justify-between">
           <span className="font-medium">{t("lastUpdated")}</span>
-          <span>{formatDateAndTimeForUser(order.updatedAt)}</span>
+          <span>{formatDateAndTimeForUser(order.updatedAt, locale)}</span>
         </div>
 
         {user.name && (
@@ -105,7 +106,7 @@ export default function OrderInformation({ order, user }: Props) {
             {order.deliveredAt && (
               <div className="flex justify-between">
                 <span className="font-medium">{td("deliveredAt")}</span>
-                <span className="font-bold">{formatDateAndTimeForUser(order.deliveredAt)}</span>
+                <span className="font-bold">{formatDateAndTimeForUser(order.deliveredAt, locale)}</span>
               </div>
             )}
           </div>

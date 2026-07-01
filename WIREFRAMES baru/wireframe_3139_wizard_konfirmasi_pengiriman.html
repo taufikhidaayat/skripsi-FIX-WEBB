@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Wizard Verifikasi: Konfirmasi Pengiriman</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Manajemen Pesanan — Wizard Verifikasi: Tahap 5 — Konfirmasi Pengiriman (DELIVERY)</span></div>
+<div class="screen">
+  <div style="padding:14px">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:1px;flex:1">
+          <div class="modal-header-title">Konfirmasi Pengiriman</div>
+          <div style="font-size:8px;color:#888">Order: ORD-2024-001</div>
+        </div>
+        <div class="modal-close">&times;</div>
+      </div>
+
+      <!-- Stepper -->
+      <div style="padding:10px 12px;background:#fafafa;border-bottom:1px solid #ddd">
+        <div class="wizard-bar" style="border:none;padding:0;margin:0;background:transparent">
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Menunggu</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Verifikasi</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Diproses</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle done">&#10003;</div><div>Dikirim</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle active">5</div><div>Konfirmasi<br/>Pengiriman</div></div>
+          <div class="wz-line"></div>
+          <div class="wz-step"><div class="wz-circle">6</div><div>Selesai</div></div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Banner status -->
+        <div style="border:1px solid #aaa;background:#f0f0f0;padding:7px 10px;border-radius:4px;margin-bottom:12px">
+          <div style="font-size:9px;font-weight:bold">Konfirmasi Pengiriman Berhasil</div>
+        </div>
+
+        <!-- Upload Foto Bukti -->
+        <div style="margin-bottom:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:4px">Foto Bukti Pengiriman <span style="color:#000">*</span></div>
+          <div style="border:1px solid #aaa;padding:8px;font-size:9px;color:#888;display:flex;align-items:center;gap:8px;border-radius:4px">
+            <div class="btn btn-sm">Pilih Berkas</div>
+            <span style="flex:1">Belum ada berkas dipilih</span>
+          </div>
+          <div style="font-size:8px;color:#000;margin-top:3px;font-style:italic">Wajib upload bukti pengiriman sebelum konfirmasi</div>
+        </div>
+
+        <!-- Checkbox Persetujuan -->
+        <div class="check-row" style="padding:8px;border:1px solid #ddd;background:#fafafa">
+          <div class="check-box">&#10003;</div>
+          <div>Saya setuju untuk mengonfirmasi pengiriman pesanan ini.</div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div style="padding:10px 12px;border-top:1px solid #ddd">
+        <div class="btn-primary btn-full" style="text-align:center;padding:7px">Konfirmasi Terkirim</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div></body>
+</html>

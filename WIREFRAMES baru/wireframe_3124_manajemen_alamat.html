@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Alamat Profil</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Profil Pelanggan — Bagian Manajemen Alamat Pengiriman</span></div>
+
+<!-- Daftar Alamat -->
+<div class="screen" style="margin-bottom:16px">
+  <div style="padding:14px;max-width:560px">
+    <div class="info-card" style="margin-bottom:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #ddd">
+        <div class="info-card-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0">Alamat Pengiriman</div>
+        <div class="btn btn-sm">+ Tambah Alamat</div>
+      </div>
+
+      <!-- Alamat 1 (Default) -->
+      <div class="addr-card">
+        <div class="addr-info">
+          <div class="addr-name">
+            Budi Santoso &bull; 0812-xxxx-xxxx
+            <span class="badge-solid" style="font-size:7px;margin-left:5px">Default</span>
+          </div>
+          <div class="addr-detail">Jl. Contoh No. 12, Kel. Contoh, Kec. Contoh, Kota Yogyakarta, DIY 55281</div>
+        </div>
+        <div class="addr-actions">
+          <div class="act-btn" style="font-size:8px">E</div>
+          <div class="act-btn" style="font-size:8px">H</div>
+        </div>
+      </div>
+
+      <!-- Alamat 2 (bukan default) -->
+      <div class="addr-card">
+        <div class="addr-info">
+          <div class="addr-name">Siti Rahayu &bull; 0821-xxxx-xxxx</div>
+          <div class="addr-detail">Jl. Kedua No. 5, Kel. Lain, Sleman, DIY 55514</div>
+          <div style="margin-top:4px"><span class="btn" style="font-size:7px;padding:1px 5px">Jadikan Default</span></div>
+        </div>
+        <div class="addr-actions">
+          <div class="act-btn" style="font-size:8px">E</div>
+          <div class="act-btn" style="font-size:8px">H</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah/Edit Alamat -->
+<div style="margin-bottom:6px;font-size:10px;font-weight:bold;border-left:3px solid #000;padding-left:8px">Modal Tambah / Edit Alamat</div>
+<div class="screen">
+  <div style="padding:14px">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-title">Tambah Alamat Baru</div>
+        <div class="modal-close">&times;</div>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <div class="form-label">Nama Penerima <span style="color:#888">*</span></div>
+            <div class="form-input">Nama penerima</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <div class="form-label">No. Telepon <span style="color:#888">*</span></div>
+            <div class="form-input">0812-xxxx-xxxx</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-label">Alamat Lengkap <span style="color:#888">*</span></div>
+          <div class="form-textarea" style="min-height:60px">Jl., Kelurahan, Kecamatan, Kota, Provinsi, Kode Pos</div>
+        </div>
+        <div class="check-row" style="margin-top:4px">
+          <div class="check-box">&#10003;</div>
+          <div>Jadikan sebagai alamat default</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="btn btn-sm">Batal</div>
+        <div class="btn-primary btn-sm">Simpan Alamat</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></body>
+</html>

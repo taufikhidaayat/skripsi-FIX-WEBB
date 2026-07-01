@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wireframe – Manajemen Kategori CMS</title>
+<link rel="stylesheet" href="wireframe-shared.css"/>
+</head>
+<body><div class="page-wrapper">
+<div class="page-title-box"><span>Halaman Kelola Kategori — Aplikasi CMS</span></div>
+<div class="screen">
+  <div class="cms-layout">
+
+    <!-- Sidebar (sesuai ui/layout/Sidebar.tsx - 7 grup) -->
+    <div class="cms-sidebar">
+      <div class="sidebar-logo">Logo Toko<br/><span style="font-size:7px;font-weight:normal;letter-spacing:1px">PANEL ADMIN</span></div>
+      <div class="sidebar-menu">
+        <div class="sidebar-group-title">Menu Utama</div>
+        <div class="sidebar-item">Beranda</div>
+        <div class="sidebar-item">Pembayaran</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Konten</div>
+        <div class="sidebar-item">Banner</div>
+        <div class="sidebar-item">Pengumuman</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Produk</div>
+        <div class="sidebar-item">Brands</div>
+        <div class="sidebar-item active">Kategori</div>
+        <div class="sidebar-item">Produk</div>
+        <div class="sidebar-item">Restok</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Keuangan</div>
+        <div class="sidebar-item">Distributor</div>
+        <div class="sidebar-item">Biaya Lain-Lain</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pesanan</div>
+        <div class="sidebar-item">Daftar Pesanan</div>
+        <div class="sidebar-item">Input Pesanan</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Manajemen Pengguna</div>
+        <div class="sidebar-item">Pengguna</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Pengaturan</div>
+        <div class="sidebar-item">Pengaturan Toko</div>
+      </div>
+      <div style="margin-top:auto;padding:8px 10px;border-top:2px solid #000;font-size:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:bold">admin@email.com</div><div style="color:#888;margin-top:1px">Admin</div></div>
+        <div style="border:1px solid #000;width:20px;height:20px;display:flex;align-items:center;justify-content:center">x</div>
+      </div>
+    </div>
+
+    <div class="cms-main">
+      <div class="cms-topbar">
+        <div class="cms-topbar-title">Kelola Kategori</div>
+        <div class="cms-topbar-user">Admin</div>
+      </div>
+      <div class="cms-content">
+
+        <!-- Page Header -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:13px;font-weight:bold">Kelola Kategori</div>
+            <div style="font-size:9px;color:#666;margin-top:1px">Atur dan kelola kategori produk untuk navigasi yang lebih mudah.</div>
+          </div>
+          <div class="btn-primary btn-sm">+ Tambah Kategori</div>
+        </div>
+
+        <!-- Search + Sort Bar -->
+        <div style="border:1px solid #ddd;padding:8px;margin-bottom:10px">
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+            <div class="sf-input" style="flex:1">Cari nama atau deskripsi kategori...</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:8px">
+            <span style="color:#666;font-weight:bold">Urutkan:</span>
+            <div class="btn btn-sm" style="background:#000;color:#fff">Update Terakhir ↑↓</div>
+            <div class="btn btn-sm">Nama</div>
+            <span style="border-left:1px solid #ddd;height:14px;margin:0 3px"></span>
+            <span style="color:#666;font-weight:bold">Tampilkan:</span>
+            <div class="sf-select" style="min-width:55px">5 item</div>
+          </div>
+        </div>
+
+        <!-- Tabel Kategori (6 kolom: #, Nama, Deskripsi, Update Terakhir, Detail, Aksi) -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama Kategori<br/><span style="font-size:7px;font-weight:normal;color:#888">Nama kategori</span></th>
+                <th>Deskripsi<br/><span style="font-size:7px;font-weight:normal;color:#888">Deskripsi kategori</span></th>
+                <th>Pembaruan Terakhir<br/><span style="font-size:7px;font-weight:normal;color:#888">Tanggal modifikasi</span></th>
+                <th>Detail<br/><span style="font-size:7px;font-weight:normal;color:#888">Info kategori</span></th>
+                <th style="text-align:right">Aksi<br/><span style="font-size:7px;font-weight:normal;color:#888">Edit</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><div style="font-weight:bold">Makanan</div></td>
+                <td style="font-size:8px;color:#555;max-width:180px">Berbagai jenis makanan ringan, makanan berat, dan kebutuhan dapur sehari-hari.</td>
+                <td>27 Apr 2026<br/><span style="font-size:7px;color:#888">14:00</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div style="font-weight:bold">Minuman</div></td>
+                <td style="font-size:8px;color:#555;max-width:180px">Berbagai macam minuman: kemasan, dingin, dan tradisional.</td>
+                <td>26 Apr 2026<br/><span style="font-size:7px;color:#888">10:30</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div style="font-weight:bold">Snack</div></td>
+                <td style="font-size:8px;color:#555;max-width:180px">Camilan, keripik, dan snack ringan untuk sehari-hari.</td>
+                <td>25 Apr 2026<br/><span style="font-size:7px;color:#888">09:00</span></td>
+                <td><div class="act-btn" style="background:#fff;border-color:#555">i</div></td>
+                <td style="text-align:right"><div class="act-btn">E</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:7px;color:#888;margin-top:6px">
+          [i] kolom Detail (hijau di sistem) → modal detail kategori. [E] kolom Aksi (biru di sistem) → modal edit kategori. Kategori TIDAK punya gambar/ikon di CMS.
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">&rsaquo;</div>
+        </div>
+
+        <!-- Modal Tambah/Edit Kategori (hanya 2 field) -->
+        <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:10px">
+          <div style="font-size:9px;font-weight:bold;margin-bottom:6px">Modal Tambah / Edit Kategori (hanya 2 field):</div>
+          <div class="modal-box" style="max-width:380px">
+            <div class="modal-header">
+              <div class="modal-header-title">Tambah Kategori</div>
+              <div class="modal-close">&times;</div>
+            </div>
+            <div class="modal-body">
+              <div class="form-group"><div class="form-label">Nama Kategori <span style="color:#000">*</span></div><div class="form-input">Nama kategori</div></div>
+              <div class="form-group"><div class="form-label">Deskripsi</div><div class="form-textarea" style="min-height:60px">Deskripsi kategori (opsional)...</div></div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn btn-sm">Batal</div>
+              <div class="btn-primary btn-sm">Simpan</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body>
+</html>

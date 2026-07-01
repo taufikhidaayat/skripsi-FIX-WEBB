@@ -28,7 +28,6 @@ export const updateOrderSchema = z.object({
       'SHIPPED',
       'ON_DELIVERY',
       'DELIVERED',
-      'DELIVERY_FAILED',
       'COMPLETED',
       'CANCELLED',
     ])

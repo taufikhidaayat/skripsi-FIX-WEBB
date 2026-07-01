@@ -6,22 +6,17 @@ import { locales } from "@/lib/i18n";
 import { HiGlobeAlt } from "react-icons/hi";
 
 const languageLabels: Record<string, { short: string; label: string }> = {
-    ar: { short: "AR", label: "العربية" },
-    cn: { short: "CN", label: "中文" },
-    de: { short: "DE", label: "Deutsch" },
-    en: { short: "EN", label: "English" },
-    es: { short: "ES", label: "Español" },
-    fr: { short: "FR", label: "Français" },
-    hi: { short: "HI", label: "हिन्दी" },
     id: { short: "ID", label: "Indonesia" },
-    jp: { short: "JP", label: "日本語" },
+    en: { short: "EN", label: "English" },
     jv: { short: "JV", label: "Basa Jawa" },
-    ko: { short: "KO", label: "한국어" },
-    ms: { short: "MS", label: "Melayu" },
-    pt: { short: "PT", label: "Português" },
 };
 
-export default function LanguageSwitcher() {
+type Props = {
+    onOpenChange?: (open: boolean) => void;
+    forceClose?: boolean;
+};
+
+export default function LanguageSwitcher({ onOpenChange, forceClose }: Props) {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
     const pathname = usePathname();
@@ -39,6 +34,14 @@ export default function LanguageSwitcher() {
         document.addEventListener("click", handleClickOutside);
         return () => document.removeEventListener("click", handleClickOutside);
     }, [isOpen]);
+
+    useEffect(() => {
+        onOpenChange?.(isOpen);
+    }, [isOpen, onOpenChange]);
+
+    useEffect(() => {
+        if (forceClose) setIsOpen(false);
+    }, [forceClose]);
 
     const handleSwitch = (locale: string) => {
         const segments = pathname.split("/");

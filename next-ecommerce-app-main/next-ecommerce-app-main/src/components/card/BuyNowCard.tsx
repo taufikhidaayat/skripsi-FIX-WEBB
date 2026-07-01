@@ -7,6 +7,7 @@ import { calculateSubtotalPrice } from "@/utils/productPricing";
 type BuyNowCardProps = {
     onIncrease?: (id: string) => void;
     onDecrease?: (id: string) => void;
+    onQuantityChange?: (id: string, qty: number) => void;
     isPending?: boolean;
     productData: Product;
     quantity: number;
@@ -16,6 +17,7 @@ type BuyNowCardProps = {
 export default function BuyNowCard({
     onIncrease,
     onDecrease,
+    onQuantityChange,
     isPending,
     productData,
     quantity,
@@ -41,6 +43,7 @@ export default function BuyNowCard({
 
     const handleIncrease = isDisable ? undefined : onIncrease;
     const handleDecrease = isDisable ? undefined : onDecrease;
+    const handleQuantityChange = isDisable ? undefined : onQuantityChange;
 
     return (
         <div className="relative">
@@ -60,6 +63,7 @@ export default function BuyNowCard({
                     <CartItemView
                         onIncrease={handleIncrease}
                         onDecrease={handleDecrease}
+                        onQuantityChange={handleQuantityChange}
                         cartItems={cartItems}
                         showLess={true}
                         isBuyNow={true}

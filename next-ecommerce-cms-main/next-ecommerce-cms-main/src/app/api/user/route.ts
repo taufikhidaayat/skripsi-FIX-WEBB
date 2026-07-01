@@ -3,7 +3,7 @@ import { api } from "@/lib/axios";
 import { cookies } from "next/headers";
 
 export async function GET(req: NextRequest) {
-    const token = (await cookies()).get("token")?.value;
+    const token = (await cookies()).get("cms_token")?.value;
 
     if (!token) {
         return NextResponse.json({ message: "Unauthorized" }, { status: 401 });

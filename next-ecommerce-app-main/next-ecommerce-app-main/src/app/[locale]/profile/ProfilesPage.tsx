@@ -10,6 +10,9 @@ import ProfileSkeleton from "@/components/skeletons/profile/ProfileSkeleton";
 import AvatarSection from "./AvatarSection";
 import PersonalSection from "./PersonalSection";
 import AddressSection from "./AddressSection";
+import PasswordSection from "./PasswordSection";
+import PointsCard from "./PointsCard";
+import WishlistCard from "./WishlistCard";
 import { profileSchema } from "@/types/schemas/profileSchema";
 import { useTranslations } from "next-intl";
 
@@ -25,7 +28,7 @@ export default function Profiles() {
         phone: "",
         address: "",
         birthDate: "",
-        gender: Gender.MALE,
+        gender: Gender.OTHER,
     });
 
     const { data: user, isPending, isError, refetch } = useUser();
@@ -40,7 +43,7 @@ export default function Profiles() {
                 phone: user.data.phone || "",
                 address: user.data.address || "",
                 birthDate: user.data.birthDate?.slice(0, 10) || "",
-                gender: user.data.gender || Gender.MALE,
+                gender: user.data.gender || Gender.OTHER,
             });
 
             if (user.data.profileImageUrl) {
@@ -54,7 +57,7 @@ export default function Profiles() {
         formData.phone !== (user?.data.phone || "") ||
         formData.address !== (user?.data.address || "") ||
         formData.birthDate !== (user?.data.birthDate?.slice(0, 10) || "") ||
-        formData.gender !== (user?.data.gender || Gender.MALE);
+        formData.gender !== (user?.data.gender || Gender.OTHER);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -99,12 +102,23 @@ export default function Profiles() {
         });
     };
 
+    const handleDeleteAvatar = () => {
+        updateAvatar(new FormData(), {
+            onSuccess: () => {
+                setPreviewUrl("/images/default-profile.png");
+                toast.success(tBtn("avatarDeleteSuccess"));
+                refetch();
+            },
+            onError: () => toast.error(tBtn("avatarFail")),
+        });
+    };
+
     if (isError) return <ErrorComponent />;
 
     return (
         <>
-            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-2">
-                <div className="container w-full px-4 py-5 mx-auto">
+            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="w-full pt-3 pb-5">
                     <Breadcrumbs
                         items={[
                             { label: t("breadcrumb.dashboard"), href: "/" },
@@ -113,8 +127,8 @@ export default function Profiles() {
                     />
 
                     {/* Header */}
-                    <div className="mb-5">
-                        <h2 className="text-3xl font-extrabold text-green-800 mb-2">
+                    <div className="mb-5 mt-3">
+                        <h2 className="text-4xl font-extrabold text-green-800 mb-2">
                             {t("title")}
                         </h2>
                         <p className="text-gray-600">
@@ -129,12 +143,16 @@ export default function Profiles() {
                             {/* Avatar Section */}
                             <AvatarSection
                                 previewUrl={previewUrl}
+                                userName={user.data.name}
                                 isPendingUpdateAvatar={isPendingUpdateAvatar}
                                 handleUploadAvatar={handleUploadAvatar}
+                                handleDeleteAvatar={handleDeleteAvatar}
                             />
 
                             {/* Form + Address */}
-                            <div className="md:w-3/4 w-full">
+                            <div className="md:w-4/5 w-full">
+                                <PointsCard />
+                                <WishlistCard />
                                 <PersonalSection
                                     userEmail={user.data.email || ""}
                                     formData={formData}
@@ -145,6 +163,8 @@ export default function Profiles() {
                                 >
                                     <AddressSection />
                                 </PersonalSection>
+
+                                <PasswordSection />
                             </div>
                         </div>
                     ) : (

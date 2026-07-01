@@ -50,7 +50,7 @@ export default function Brands() {
         hasNextPage,
         isFetchingNextPage,
     } = useAllBrands({
-        limit: 10,
+        limit: 12,
         sortOrder: sortOrder,
         sortField: "name",
         search: debouncedSearch,
@@ -93,8 +93,8 @@ export default function Brands() {
     if (isError) return <ErrorComponent />;
 
     return (
-        <div className="w-full max-w-screen-2xl mx-auto px-2 sm:px-4 lg:px-8 mt-2">
-            <div className="container w-full px-2 py-4 sm:px-4 sm:py-5 mx-auto">
+        <div className="w-full max-w-screen-2xl mx-auto px-2 sm:px-4 lg:px-8">
+            <div className="container w-full px-2 sm:px-4 pt-3 pb-5 mx-auto">
                 <Breadcrumbs
                     items={[
                         { label: t("breadcrumb.dashboard"), href: "/" },
@@ -104,7 +104,7 @@ export default function Brands() {
                 {/* Header */}
                 <div className="mb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h2 className="text-xl md:text-3xl font-extrabold text-green-800 mb-1 md:mb-2">{t("title")}</h2>
+                        <h2 className="text-2xl md:text-4xl font-extrabold text-green-800 mb-1 md:mb-2">{t("title")}</h2>
                         <p className="text-base md:text-lg text-gray-600">
                             {t("subtitle")}
                         </p>
